@@ -36,8 +36,8 @@ const base=process.argv[2]||'http://127.0.0.1:4174/'
      if(m==='D'&&await l('.flight').count()){
        const photos=await l('.film button').count()
        const labels=await l('.film button').allTextContents()
-       assert.equal(labels[0],'数字画集/游戏立绘')
-       assert.match(await l('.caption').innerText(),/^数字画集\/游戏立绘\s+1 \/ /)
+       assert.equal(labels[0],'游戏立绘')
+       assert.match(await l('.caption').innerText(),/^数字画集 \/ 游戏立绘\s+1 \/ /)
        assert.ok(await l('.film button:first-child').evaluate(el=>el.scrollWidth<=el.clientWidth))
        assert.doesNotMatch(await l('dialog').innerText(),/展翼原画|神兽立绘/)
        assert.equal(new Set(labels).size,photos)
@@ -47,8 +47,10 @@ const base=process.argv[2]||'http://127.0.0.1:4174/'
        for(let i=0;i<photos;i++){
          await l('[data-art]').nth(i).click()
          await l('.artstage img').evaluate(im=>im.decode())
+         assert.equal((await l('.caption').innerText()).replace(/\s+/g,' '),'数字画集 / '+labels[i]+' '+(i+1)+' / '+photos)
+         assert.equal(await l('[data-art]').nth(i).getAttribute('aria-label'),labels[i])
          assert.equal(await l('[data-art]').nth(i).getAttribute('aria-pressed'),'true')
-         if(i===0&&width===949)await page.screenshot({path:'D-gallery.jpg',quality:92})
+         if(i===0&&[949,320].includes(width))await page.screenshot({path:width+'D-gallery.jpg',quality:92})
        }
        await page.keyboard.press('ArrowRight')
        assert.equal(await l('[data-art]').first().getAttribute('aria-pressed'),'true')

@@ -304,9 +304,7 @@ nav a{font-size:10px}nav a b{font-size:11px}.D .cardName h2{font-size:17px}
 .D .caption{text-align:center;color:#f8deac;font-size:14px;margin:12px auto}
 .D .film{display:flex;justify-content:center;gap:10px;padding:0 8px 15px}
 .D .film button{width:min(23vw,126px);border:1px solid var(--line);font-size:13px;line-height:28px;color:#c3b6a2}
-.D .film button:first-child{width:min(39vw,150px)}
 .D .film button span{white-space:nowrap}
-@media(max-width:370px){.D .film button:first-child span{font-size:10.5px}}
 .D .film button[aria-pressed=true]{border-color:#e3b168;color:#ffe3af}
 .D .film img{height:clamp(38px,7.5vh,72px);object-fit:contain;background:#3d3025}
 @media(min-width:721px) and (max-width:865px){

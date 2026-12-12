@@ -72,8 +72,7 @@ const gallery=[
   ['sketch','造型设定','数字画集','art_132.png'],
   ['scene','场景原画','数字画集','art_005.png']
 ].filter(([id])=>local[id])
-const artLabel=([,name,source])=>source+'/'+name
-const thumbLabel=item=>item[0]==='flight'?artLabel(item):item[1]
+const artLabel=([,name,source])=>source+' / '+name
 const localHero=local.flight
 function cover(b){
   if(b!==z||!localHero)return img(b)
@@ -106,7 +105,7 @@ function showArtwork(index){
 }
 function openGallery(index=0){
   popup(`<div class="artstage"><img alt=""></div><div class="caption" aria-live="polite"></div>
-    <div class="film">${gallery.map((item,i)=>`<button data-art="${i}" aria-label="${thumbLabel(item)}"><img src="${local[item[0]]}" alt=""><span>${thumbLabel(item)}</span></button>`).join('')}</div>`,true)
+    <div class="film">${gallery.map(([id,name],i)=>`<button data-art="${i}" aria-label="${name}"><img src="${local[id]}" alt=""><span>${name}</span></button>`).join('')}</div>`,true)
   showArtwork(index)
 }
 modal.addEventListener('keydown',e=>{
