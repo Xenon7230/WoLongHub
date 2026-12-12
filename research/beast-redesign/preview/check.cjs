@@ -1,0 +1,71 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const sharp=require('sharp')
+const base=process.argv[2]||'http://127.0.0.1:4174/'
+;(async()=>{
+ const browser=await chromium.launch({channel:'msedge',headless:true})
+ try{
+ const page=await browser.newPage()
+ const errors=[]
+ page.on('pageerror',e=>errors.push('ERR '+e.message))
+ page.on('response',r=>{if(r.status()>=400)errors.push('ERR '+r.url())})
+ page.setDefaultTimeout(3000)
+ const l=s=>page.locator(s)
+ await page.goto(base+'#A/zhuque')
+ const visit=async(m,p)=>{
+  await page.goto(base+'#'+m+'/'+p)
+  await l('body.'+m+' '+(m==='all'?'.sample':p==='list'?'.shelf':'.dossier')).first().waitFor()
+  await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()))})
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),m+p+' overflow '+page.viewportSize().width)
+ }
+ for(const width of [949,390,320,720,768,1024,1366]){
+  await page.setViewportSize({width,height:width===949?930:844})
+  for(const m of ['A','B','C'])for(const p of ['zhuque','list']){
+    await visit(m,p)
+    if(width===949){
+     const height=990
+     await page.setViewportSize({width,height:height+65})
+     await page.mouse.move(0,0)
+     await page.screenshot({path:m+'-'+p+'.jpg',type:'jpeg',quality:91,clip:{x:0,y:65,width,height}})
+     await page.setViewportSize({width,height:930})
+    }
+    if(width===390||width===320)await page.screenshot({path:width+m+'-'+p+'.jpg',type:'jpeg',quality:85})
+    if(p==='zhuque'){
+     await l('[data-zoom]').click()
+     await l('dialog[open]').waitFor()
+     await page.keyboard.press('Escape')
+     await l('.unlock summary').click()
+     assert.match(await l('.unlock').innerText(),/恶宦终伏诛/)
+     await l('.path [data-jump=myth]').click()
+     assert.equal(await page.evaluate(()=>document.activeElement.id),'myth')
+     await l('[data-jump=dispute]').click()
+     assert.equal(await page.evaluate(()=>document.activeElement.id),'dispute')
+    }else{
+     assert.equal(await l('.entry').count(),13)
+     await l('[data-phase=fire]').click()
+     assert.equal(await l('.entry').count(),2)
+     await l('[data-peek=xiezhi]').click()
+     await l('dialog[open]').waitFor()
+     await l('.close').click()
+     await l('input').fill('范围')
+     assert.equal(await l('.entry').count(),1)
+     await l('a.entry').click()
+     await l('.dossier').waitFor()
+     await l('.path a').click()
+     await l('.shelf').waitFor()
+     assert.equal(await l('input').inputValue(),'范围')
+     await l('input').fill('')
+     await l('[data-phase=""]').click()
+    }
+  }
+  for(const p of ['zhuque','list'])await visit('all',p)
+  if(width===949)await page.screenshot({path:'overview.jpg'})
+  console.log(width,errors)
+ }
+ assert.deepEqual(errors,[])
+ for(const p of ['zhuque','list']){
+  let tiles=await Promise.all(['A','B','C'].map(async (m,i)=>({input:await sharp(m+'-'+p+'.jpg').resize(465).toBuffer(),left:i*480,top:0})))
+  await sharp({create:{width:1425,height:486,channels:3,background:'#dedace'}}).composite(tiles).jpeg({quality:90}).toFile('check-'+p+'.jpg')
+ }
+ } finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
