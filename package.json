@@ -1,0 +1,17 @@
+{
+  "name": "wolonghub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "data:build": "node scripts/compile.mjs",
+    "data:check": "node scripts/compile.mjs --check",
+    "build": "npm run data:build",
+    "test": "node --test test/*.test.mjs",
+    "start": "node server.mjs",
+    "test:browser": "node test/browser.mjs"
+  }
+}

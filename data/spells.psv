@@ -1,0 +1,29 @@
+id|zh|en|virtue|jp|pp|role|summary|extra|note
+absorb|摄活术|Absorb Vitality|wood|3|3|回复|造成伤害时，自己和附近同伴可恢复体力。|democn demoen|
+breath|灵息术|Inner Breath|wood|4|4|增益|加快神兽量表的积累，适合准备召唤时使用。||
+fervor|昂势法术|Spirit Fervor|wood|6|6|增益|提升自己与同伴攻击时取得的气势。||
+guard|护体法阵|Guard Formation|wood|10|10|防护|布下区域，阵内友方承受的伤害降低。||
+lightning|雷仗术|Lightning Weapon|wood|12|12|附魔|暂时为当前近战武器附加雷属性。|thread|两份攻略写 12，社区指出另有 1 的说法。暂不计入配点。
+rage|九天怒雷咒|Heaven's Rage|wood|25|25|攻击|在前方引下多道雷电，打击范围内目标。|systemcn systemen|
+restore|完璧归元术|Perfect Restoral|wood|30|30|防护|自己与附近同伴可抵挡一次敌方攻击。||
+flare|烈焰咒|Blasting Flare|fire|1|1|攻击|在面前爆发火焰，攻击前方敌人。|systemcn systemen|
+bolt|飞炎咒|Fire Bolt|fire|2|2|攻击|向前方抛射一团火焰。||
+amplify|火炼七伤术|Amplify Damage|fire|8|8|增益|提高输出的同时也会增加自身受到的伤害。||
+flame|炎仗术|Flame Weapon|fire|12|12|附魔|暂时为当前近战武器附加炎属性。||
+inferno|崩炎柱咒|Engulfing Inferno|fire|25|25|攻击|召出多道火柱打击敌人。||
+rock|突岩咒|Rock Spike|earth|1|1|攻击|前方岩柱接触敌人后炸开并击退目标。||
+defense|强防术|Enhanced Defense|earth|2|2|防护|暂时减轻所受伤害，并抵抗部分攻击造成的硬直。|democn demoen|
+stone|岩仗术|Stone Weapon|earth|12|12|附魔|暂时为当前近战武器附加岩属性。||
+bog|冥沼阵|Deathly Bog|earth|15|15|牵制|在附近铺设沼泽，使接触者持续受伤并减速。||
+sand|流沙涡咒|Sandsink|earth|15|15|牵制|生成沙涡，把敌人往中心牵引。||
+poison|毒沫咒|Poison Bubbles|metal|1|1|攻击|毒泡碰到地形或敌人后形成持续造成伤害的毒沼。||
+crush|衰势诀|Repression Crush|metal|2|2|牵制|命中后干扰敌人的气势恢复。|democn demoen|
+corrosion|蚀毒咒|Poison Corrosion|metal|3|3|攻击|释放毒雾，接触雾气的敌人持续受到伤害。||
+toxin|毒仗术|Toxin Weapon|metal|12|12|附魔|暂时为当前近战武器附加毒属性。||
+thorn|大蒺藜阵|Thorny Ground|metal|20|20|牵制|在地面布下尖刺，减慢踩中它们的敌人。||
+lance|冰枪咒|Frost Lance|water|1|1|攻击|发出尖冰，可射向施术前锁定的目标。|democn demoen|
+cloud|云体术|Cloud Stance|water|2|2|增益|暂时减少化解时的气势消耗。||
+trap|伏冰枪阵|Frozen Spear Trap|water|3|3|牵制|脚下布置寒冰陷阱，踩中者受到冰刺攻击。||
+unseen|幻身隐雾术|Unseeable Form|water|8|8|增益|短时间隐去身形，避开敌人的侦察。||
+ice|冰仗术|Ice Weapon|water|12|12|附魔|暂时为当前近战武器附加冰属性。|systemcn systemen|
+chill|漫天冰雨咒|Ominous Chill|water|40|40|攻击|锁定目标或朝前方指定区域降下连续冰锥。||

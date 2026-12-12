@@ -1,0 +1,18 @@
+id|type|zh|en|scope|version|summary|links|sources|note
+zhongyuan|dlc|逐鹿中原|Battle of Zhongyuan|DLC1|1.10|曹操势力在中原扩张。取得扩展后，需先完成贼臣夜笙歌才能进入追加剧情。|剧情前置:banquet,新类别:cestus,武将:dian|dlccn dlcen patchcn patchen|
+jiangdong|dlc|称霸江东|Conqueror of Jiangdong|DLC2|1.200|孙坚去世后的孙家故事。取得扩展并完成襄樊黑云乱后开放剧情。|剧情前置:river,新类别:sword,武将:gan,武将:taishi|dlccn dlcen patchcn patchen|
+jingxiang|dlc|风起荆襄|Upheaval in Jingxiang|DLC3|1.300|刘备军对抗荆州丹药之祸。取得扩展并通关碧空卧龙吟后开放剧情。|剧情前置:roar,新类别:whip,武将:ping,武将:mi,装备:stratagem|dlccn dlcen patchcn patchen|
+stratagem|system|机略|Stratagem|DLC3|DLC3|追加的装备系统，达成特定条件时可发动效果。|资料片:jingxiang|dlccn dlcen|
+banquet|field|贼臣夜笙歌|Tyrant's Final Banquet|本篇|1.10|逐鹿中原要求先攻克的本篇主战场。|解锁剧情:zhongyuan|patchcn patchen|
+river|field|襄樊黑云乱|Darkness over the Hanshui River|本篇|1.200|称霸江东的本篇主战场前置，长剑可早于剧情使用。|解锁剧情:jiangdong|patchcn patchen|
+roar|field|碧空卧龙吟|The Crouching Dragon Roars|本篇|1.300|风起荆襄的本篇主战场前置，不限制已生效扩展的长鞭领取。|解锁剧情:jingxiang|patchcn patchen|
+village|field|山村遇劫难|Village of Calamity|本篇|1.305|首次攻略时，张梁战神兽量表更易积累。战后回满体力和龙愈之壶。|头目:liang,补给:pot|patchcn patchen|
+liang|boss|张梁|Zhang Liang|本篇|1.305|首战调整覆盖普通与妖魔形态。两种形态受到的气势伤害提高，造成的气势伤害降低。|战场:village,调整:spirit|patchcn patchen systemcn systemen|
+pot|item|龙愈之壶|Dragon's Cure Pot|本篇|1.305|初次攻略山村遇劫难时，张梁战后使用次数会恢复至持有上限。|战场:village|patchcn patchen|
+soar|difficulty|飞龙之道|Path of the Soaring Dragon|进阶|1.10|升龙之道的战场通关达到一定次数后可解锁。具体次数未标明。|后续:heaven|patchcn patchen|另见 1.200 对天龙之道的前置说明。
+heaven|difficulty|天龙之道|Path of the Heavenly Dragon|进阶|1.200|需至少两部付费 DLC 或季票，且飞龙之道战场通关达一定次数。装备稀有度和强化上限继续提高。|前置:soar|patchcn patchen|
+king|difficulty|龙王之道|Path of the Dragon King|进阶|1.300|三部付费 DLC 或季票，加上天龙之道战场通关达到一定次数。补丁未给具体次数。|前置:heaven|patchcn patchen|
+journey|system|千里走单骑|The Thousand-Mile Journey|进阶|1.200 / 1.300|入口要求至少两部付费 DLC 或季票，飞龙战场通关达一定次数。101 里起要求三部或季票。|入口难度:soar|patchcn patchen|1.300 的 101 里条件有分歧，简中列飞龙，英文列天龙。暂不判定。
+cestus|weapon|拳套|Cestus|DLC1|1.10|资料片生效后从初期即可用，可在牙旗的寄赠中领取。也进入掉落和报酬池。|来自:zhongyuan,领取:flag|patchcn patchen dlccn dlcen|
+sword|weapon|长剑|Long Sword|DLC2|1.200|资料片生效后从初期即可用，可在牙旗的寄赠中领取。也进入掉落和报酬池。|来自:jiangdong,领取:flag|patchcn patchen dlccn dlcen|
+whip|weapon|长鞭|Whip|DLC3|1.300|资料片生效后从初期即可用，可在牙旗的寄赠中领取。也进入掉落和报酬池。|来自:jingxiang,领取:flag|patchcn patchen dlccn dlcen|

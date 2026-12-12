@@ -1,0 +1,63 @@
+id|type|zh|en|scope|version|summary|links|sources|note
+goal-zhao|goal|肝胆相照|Vow of the Stalwart|本篇|1.306|与赵云结义。|涉及:zhao|patchcn patchen|
+goal-brothers|goal|万人之敌|Will of the Loyal|本篇|1.306|与关羽和张飞都结义。|涉及:guan,涉及:zhang|patchcn patchen|
+goal-sun|goal|猛虎霸气|Ambition of the Tiger|本篇|1.306|与孙坚结义。|涉及:sun|patchcn patchen|
+goal-cao|goal|奸雄腾飞|Awakening of the Unscrupulous Hero|本篇|1.306|与曹操结义。|涉及:cao|patchcn patchen|
+goal-hong|goal|天柱之红|Familial Ties|本篇|1.306|与红晶结义。|涉及:hong|patchcn patchen|
+goal-liao|goal|登锋陷阵|Fearless Warrior|本篇|1.306|与张辽结义。|涉及:liao|patchcn patchen|
+goal-lu|goal|托付重任|Entrusted Legacy|本篇|1.306|与吕布结义。仅击退他是另一项目标。|涉及:lu|patchcn patchen|
+goal-liu|goal|青云之志|Aspiration and Amity|本篇|1.306|与刘备结义。|涉及:liu|patchcn patchen|
+goal-jewel|goal|宝玉珠玑|All That Glitters|本篇|1.306|在铁匠铺初次镶嵌宝珠。|涉及:embed|patchcn patchen|
+goal-learn|goal|奇术入门|Wizardry Beginner|本篇|1.306|第一次习得奇术。|涉及:wizardry|patchcn patchen|
+goal-phase|goal|五徳终始|First Phase|本篇|1.306|触发一次五行相克。|涉及:affinity|patchcn patchen|
+goal-morale|goal|锐不可当|Unstoppable|本篇|1.306|首次将士气升到 20。|涉及:morale|patchcn patchen|
+goal-heal|goal|药到病除|Pots and Potions|本篇|1.306|将龙愈之壶的效果与次数都强化到顶。|涉及:pot|patchcn patchen|
+goal-flag|goal|旗开得胜|Best Flag Forward|本篇|1.306|首次立起牙旗。|涉及:flag|patchcn patchen|
+goal-deflect|goal|见招拆招|Sharp Reflexes|本篇|1.306|累计成功化解 10 次杀招。|涉及:deflect|patchcn patchen|
+goal-fatal|goal|攻其不备|Vulnerable Moments|本篇|1.306|完成 50 次绝脉。|涉及:fatal|patchcn patchen|
+goal-glory|goal|云蒸龙变|Heroes Will Rise|本篇|1.306|在荣华付一炬击退邪龙。|涉及:glory|patchcn patchen|
+goal-valley|goal|邪门歪道|Staunching Heresy|本篇|1.306|清除暗渡鬼哭谷所有正在施术的巫士。|涉及:valley|patchcn patchen|
+goal-eunuch|goal|义无反顾|Dogged Justice|本篇|1.306|在恶宦终伏诛救出遭囚禁的天柱门人。|涉及:eunuch|patchcn patchen|
+goal-pass|goal|拔刃张弩|Strung Bow|本篇|1.306|在虎牢众鏖战用床弩累计击败 5 名敌人。|涉及:pass|patchcn patchen|
+goal-dian|goal|恶来之死|Death of Elai|DLC1|1.306|与典韦结义。|涉及:dian|patchcn patchen|
+goal-ambition|goal|乱世奸雄|The Unscrupulous Hero|DLC1|1.306|两种语言列出的逐鹿中原战场要求不一致。|涉及:zhongyuan|patchcn patchen|简中为完成全部主副战场，英文写 5 个。请在游戏中核对。
+goal-cestus|goal|拳与意合|Don't Think, Feel|DLC1|1.306|用拳套累计击败 100 名敌人。|涉及:cestus|patchcn patchen|
+goal-wind|goal|飞廉追风|Chasing the Wind|DLC1|1.306|完成飞廉的第一次召唤。|涉及:feilian|patchcn patchen|
+goal-gan|goal|锦帆水贼|Avast Ye!|DLC2|1.306|击退甘宁。|涉及:gan|patchcn patchen|
+goal-taishi|goal|志存高远|Ambition of the Brave|DLC2|1.306|与太史慈结义。|涉及:taishi|patchcn patchen|
+goal-jiangdong|goal|王霸之业|Overlord's Achievement|DLC2|1.306|在称霸江东立起全部牙旗。|涉及:jiangdong,涉及:flag|patchcn patchen|
+goal-sword|goal|一剑之任|Art of Swordsmanship|DLC2|1.306|用长剑累计击败 100 名敌人。|涉及:sword|patchcn patchen|
+goal-wings|goal|扶摇直上|Kunpeng's Flight|DLC2|1.306|完成鲲鹏的第一次召唤。|涉及:kunpeng|patchcn patchen|
+goal-tide|goal|焚舟燃舰|Fireship Attack|DLC2|1.306|在碧波卷暗潮用火船击沉全部敌船。|涉及:tide|patchcn patchen|
+goal-ping|goal|血气方刚|Full of Youthful Vigor|DLC3|1.306|与关平并肩作战。|涉及:ping|patchcn patchen|
+goal-mi|goal|刁蛮千金|Once an Unruly Girl|DLC3|1.306|安抚麋氏。|涉及:mi|patchcn patchen|
+goal-guan|goal|超群绝伦|The Preeminent Warrior|DLC3|1.306|在切磋中胜过关羽。|涉及:guan|patchcn patchen|
+goal-jingxiang|goal|荆州恩人|Benefactor of Jing Province|DLC3|1.306|在风起荆襄立起全部牙旗。|涉及:jingxiang,涉及:flag|patchcn patchen|
+goal-whip|goal|鞭笞天下|Whip of the Heaven|DLC3|1.306|用长鞭累计击败 100 名敌人。|涉及:whip|patchcn patchen|
+goal-rise|goal|飞黄腾达|A Meteoric Rise|DLC3|1.306|完成乘黄的第一次召唤。|涉及:cheng|patchcn patchen|
+goal-waterside|goal|虾荒蟹乱|Premonition of War|DLC3|1.306|在水畔空然村击败所有污染水源的虾兵。|涉及:waterside|patchcn patchen|
+goal-emperor|goal|拨云见日|The Dark Clouds Part|DLC3|1.306|在魔殿悍鬼狂破坏全部共鸣结晶。|涉及:emperor|patchcn patchen|官方补获说明附有不继承压制状况的限制。
+zhao|person|赵云|Zhao Yun|本篇|1.306|「肝胆相照」与赵云结义。|关联成就:goal-zhao|patchcn patchen|
+guan|person|关羽|Guan Yu|本篇|1.306|「万人之敌」与关羽和张飞都结义。 「超群绝伦」在切磋中胜过关羽。|关联成就:goal-brothers,关联成就:goal-guan|patchcn patchen|
+zhang|person|张飞|Zhang Fei|本篇|1.306|「万人之敌」与关羽和张飞都结义。|关联成就:goal-brothers|patchcn patchen|
+sun|person|孙坚|Sun Jian|本篇|1.306|「猛虎霸气」与孙坚结义。|关联成就:goal-sun|patchcn patchen|
+cao|person|曹操|Cao Cao|本篇|1.306|「奸雄腾飞」与曹操结义。|关联成就:goal-cao|patchcn patchen|
+hong|person|红晶|Hong Jing|本篇|1.306|「天柱之红」与红晶结义。|关联成就:goal-hong|patchcn patchen|
+liao|person|张辽|Zhang Liao|本篇|1.306|「登锋陷阵」与张辽结义。|关联成就:goal-liao|patchcn patchen|
+lu|person|吕布|Lu Bu|本篇|1.306|「托付重任」与吕布结义。仅击退他是另一项目标。|关联成就:goal-lu|patchcn patchen|
+liu|person|刘备|Liu Bei|本篇|1.306|「青云之志」与刘备结义。|关联成就:goal-liu|patchcn patchen|
+dian|person|典韦|Dian Wei|DLC1|1.306|「恶来之死」与典韦结义。|关联成就:goal-dian|patchcn patchen|
+gan|person|甘宁|Gan Ning|DLC2|1.306|「锦帆水贼」击退甘宁。|关联成就:goal-gan|patchcn patchen|
+taishi|person|太史慈|Taishi Ci|DLC2|1.306|「志存高远」与太史慈结义。|关联成就:goal-taishi|patchcn patchen|
+ping|person|关平|Guan Ping|DLC3|1.306|「血气方刚」与关平并肩作战。|关联成就:goal-ping|patchcn patchen|
+mi|person|麋氏|Lady Mi|DLC3|1.306|「刁蛮千金」安抚麋氏。|关联成就:goal-mi|patchcn patchen|
+feilian|beast|飞廉|Feilian|DLC1|1.306|「飞廉追风」完成飞廉的第一次召唤。|关联成就:goal-wind|patchcn patchen|
+kunpeng|beast|鲲鹏|Kunpeng|DLC2|1.306|「扶摇直上」完成鲲鹏的第一次召唤。|关联成就:goal-wings|patchcn patchen|
+cheng|beast|乘黄|Chenghuang|DLC3|1.306|「飞黄腾达」完成乘黄的第一次召唤。|关联成就:goal-rise|patchcn patchen|
+glory|field|荣华付一炬|Centuries of Glory Burned Away|本篇|1.306|「云蒸龙变」在荣华付一炬击退邪龙。|关联成就:goal-glory|patchcn patchen|
+valley|field|暗渡鬼哭谷|The Valley of Crying Wraiths|本篇|1.306|「邪门歪道」清除暗渡鬼哭谷所有正在施术的巫士。|关联成就:goal-valley|patchcn patchen|
+eunuch|field|恶宦终伏诛|Fall of the Corrupted Eunuch|本篇|1.306|「义无反顾」在恶宦终伏诛救出遭囚禁的天柱门人。|关联成就:goal-eunuch|patchcn patchen|
+pass|field|虎牢众鏖战|The Battle of Hulaoguan Pass|本篇|1.306|「拔刃张弩」在虎牢众鏖战用床弩累计击败 5 名敌人。|关联成就:goal-pass|patchcn patchen|
+tide|field|碧波卷暗潮|A Dark Tide Rolls In|DLC2|1.306|「焚舟燃舰」在碧波卷暗潮用火船击沉全部敌船。|关联成就:goal-tide|patchcn patchen|
+waterside|field|水畔空然村|Desolate Waterside Village|DLC3|1.306|「虾荒蟹乱」在水畔空然村击败所有污染水源的虾兵。|关联成就:goal-waterside|patchcn patchen|
+emperor|field|魔殿悍鬼狂|The Rampant Demon Emperor|DLC3|1.306|「拨云见日」在魔殿悍鬼狂破坏全部共鸣结晶。|关联成就:goal-emperor|patchcn patchen|官方补获说明附有不继承压制状况的限制。

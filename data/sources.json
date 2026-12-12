@@ -1,0 +1,128 @@
+{
+  "patchcn": {
+    "title": "Team NINJA · 更新公告",
+    "language": "简中",
+    "edition": "按条目版本",
+    "url": "https://teamninja-studio.com/wolong/sch/update/",
+    "locator": "搜索双语条目名。1.306 限 Xbox 三平台，成就采用原始达成栏",
+    "publisher": "kt",
+    "checked": "2026-12-12"
+  },
+  "dlccn": {
+    "title": "Team NINJA · 追加内容",
+    "language": "简中",
+    "edition": "季票三章",
+    "url": "https://teamninja-studio.com/wolong/sch/dlc/",
+    "locator": "各章的武器与武将清单",
+    "publisher": "kt",
+    "checked": "2026-12-12"
+  },
+  "systemcn": {
+    "title": "Team NINJA · 系统介绍",
+    "language": "简中",
+    "edition": "官网介绍",
+    "url": "https://teamninja-studio.com/wolong/sch/system/",
+    "locator": "Action · Playstyle · Online",
+    "publisher": "kt",
+    "checked": "2026-12-12"
+  },
+  "democn": {
+    "title": "Team NINJA · 体验版攻略",
+    "language": "简中",
+    "edition": "2023-02-24",
+    "url": "https://teamninja-studio.com/wolong/sch/news/20230224.html",
+    "locator": "推荐奇术，仅用于核对名称与德值",
+    "publisher": "kt",
+    "checked": "2026-12-12"
+  },
+  "patchen": {
+    "title": "Team NINJA · 更新公告",
+    "language": "英语",
+    "edition": "按条目版本",
+    "url": "https://teamninja-studio.com/wolong/us/update/",
+    "locator": "搜索双语条目名。1.306 限 Xbox 三平台，成就采用原始达成栏",
+    "publisher": "kt",
+    "checked": "2026-12-12"
+  },
+  "dlcen": {
+    "title": "Team NINJA · 追加内容",
+    "language": "英语",
+    "edition": "季票三章",
+    "url": "https://teamninja-studio.com/wolong/us/dlc/",
+    "locator": "各章的武器与武将清单",
+    "publisher": "kt",
+    "checked": "2026-12-12"
+  },
+  "systemen": {
+    "title": "Team NINJA · 系统介绍",
+    "language": "英语",
+    "edition": "官网介绍",
+    "url": "https://teamninja-studio.com/wolong/us/system/",
+    "locator": "Action · Playstyle · Online",
+    "publisher": "kt",
+    "checked": "2026-12-12"
+  },
+  "demoen": {
+    "title": "Team NINJA · 体验版攻略",
+    "language": "英语",
+    "edition": "2023-02-24",
+    "url": "https://teamninja-studio.com/wolong/us/news/20230224.html",
+    "locator": "推荐奇术，仅用于核对名称与德值",
+    "publisher": "kt",
+    "checked": "2026-12-12"
+  },
+  "combat": {
+    "title": "完全版说明书 · 战斗",
+    "language": "英语",
+    "edition": "完全版",
+    "url": "https://www.gamecity.ne.jp/manual/wolong/en/3000.html",
+    "locator": "Wizardry Spells → Five Phases Affinities、Deflect、Fatal Strikes",
+    "publisher": "kt",
+    "checked": "2026-12-12"
+  },
+  "growth": {
+    "title": "完全版说明书 · 成长",
+    "language": "英语",
+    "edition": "完全版",
+    "url": "https://www.koeitecmoamerica.com/manual/wolong/en/6000.html",
+    "locator": "Level Up、Learn Wizardry Spells（八槽）、Embedment",
+    "publisher": "kt",
+    "checked": "2026-12-12"
+  },
+  "cn": {
+    "title": "游侠网 · 奇术目录",
+    "language": "简中",
+    "edition": "本篇索引，补丁未标",
+    "url": "https://gl.ali213.net/z/68039/",
+    "locator": "奇术大全 → 分行检索中文名",
+    "publisher": "ali",
+    "checked": "2026-12-12"
+  },
+  "jp": {
+    "title": "Game8 · 仙術の一覧",
+    "language": "日语",
+    "edition": "本篇，补丁未标",
+    "url": "https://game8.jp/wolong/515318",
+    "locator": "令木／火／土／金／水，核对必要徳値和效果",
+    "publisher": "game8",
+    "checked": "2026-12-12"
+  },
+  "pp": {
+    "title": "PowerPyx · Wizardry Spells",
+    "language": "英语",
+    "edition": "2023 年发售期",
+    "url": "https://www.powerpyx.com/wo-long-fallen-dynasty-all-wizardry-spells/",
+    "locator": "按英文术名核对效果与 Virtue level，不沿用旧士气限制",
+    "publisher": "powerpyx",
+    "checked": "2026-12-12"
+  },
+  "thread": {
+    "title": "Reddit · 雷仗术争议",
+    "language": "英语",
+    "edition": "2024 讨论",
+    "url": "https://www.reddit.com/r/wolongfallendynasty/comments/1btinnm",
+    "locator": "Lightning Weapon 回帖提及 1 与 12 的差异，仅作线索",
+    "publisher": "reddit",
+    "checked": "2026-12-12"
+  }
+}

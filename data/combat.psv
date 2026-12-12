@@ -1,0 +1,19 @@
+id|type|zh|en|scope|version|summary|links|sources|note
+wood|virtue|木德|Wood Virtue|本篇|完全版|关乎体力和受击损失的气势。相克时，木行可抵消土行。|克制:earth,影响:spirit|growth combat democn demoen|
+fire|virtue|火德|Fire Virtue|本篇|完全版|影响攻击所得气势和绝技耗气。火行可抵消金行。|克制:metal,影响:arts|growth combat democn demoen|
+earth|virtue|土德|Earth Virtue|本篇|完全版|影响装备重量上限以及化解时获得的气势。土行可抵消水行。|克制:water,影响:deflect|growth combat democn demoen|
+metal|virtue|金德|Metal Virtue|本篇|完全版|影响高气势的维持时间与奇术消耗。金行可抵消木行。|克制:wood,影响:wizardry|growth combat democn demoen|
+water|virtue|水德|Water Virtue|本篇|完全版|影响隐蔽性与化解所需的气势。水行可抵消火行。|克制:fire,影响:deflect|growth combat democn demoen|
+spirit|system|气势|Spirit|本篇|完全版|普通攻击命中能恢复气势。绝技与奇术都会消耗这一战斗资源。|消耗方式:arts,消耗方式:wizardry|systemcn systemen combat|
+deflect|system|化解|Deflect|本篇|完全版|成功化解可削弱敌方气势，同时提升自身气势。|改变:spirit|systemcn systemen combat|
+fatal|system|绝脉|Fatal Strike|本篇|完全版|敌人气势受挫或未察觉时可施展，命中可削减对方士气。|时机:spirit,降低:morale|systemcn systemen combat|
+morale|system|士气级别|Morale Rank|本篇|完全版|影响奇术的强化表现。完全版手册将士气列作强化要求，不能照搬早期攻略的施放限制。|强化:wizardry|combat patchcn patchen|
+arts|system|绝技|Martial Arts|本篇|官网介绍|不同武器对应不同绝技，施展消耗气势。|资源:spirit|systemcn systemen growth|
+wizardry|system|奇术|Wizardry Spells|本篇|完全版|在牙旗处消耗对应行的修习点学习，最多同时设置八种。士气影响强化。|设置:flag,相性:affinity|combat growth systemcn systemen patchcn patchen|
+affinity|system|五行相克|Five Phases Affinities|本篇|完全版|用相克属性的术抵消敌方术式、有利效果或自身受到的不利效果。敌人也能抵消你的术。|五行:wood,五行:fire,五行:earth,五行:metal,五行:water|combat growth patchcn patchen|
+flag|system|牙旗|Battle Flag|本篇|完全版|可在牙旗菜单中学习并调整出战奇术。|功能:wizardry|growth patchcn patchen|
+embed|system|镶嵌|Embedment|本篇|完全版|宝珠能为装备增加特殊效果。槽位数与稀有度有关，取出宝珠可获得碎片。||growth patchcn patchen|
+qinglong|beast|青龙|Qinglong|本篇|官网介绍|召唤时为同伴恢复体力并强化附近同伴，适合协作支援。||systemcn systemen|
+straight|weapon|直刀|Straight Sabre|本篇|官网介绍|官网展示的武器类型之一。绝技因武器而异，尚未收录具体型号面板。|系统:arts|systemcn systemen|
+glaive|weapon|大刀|Glaive|本篇|官网介绍|官网以大刀展示近战类别。可与直刀、双剑对照中英文分类。|系统:arts|systemcn systemen|
+dual|weapon|双剑|Dual Swords|本篇|官网介绍|系统页列出的双持类别，检索英文攻略时可用 Dual Swords。|系统:arts|systemcn systemen|
