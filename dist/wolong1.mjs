@@ -8,13 +8,16 @@ export function search(all,{type,scope,query='',tag,missing},done=new Set()){
   const words=clean(query).trim().split(/\s+/)
   return all.filter(e=>{
     if(type && type!==e.type || scope && scope!==e.scope || tag && e.role!==tag && e.virtue!==tag || missing && done.has(e.id)) return false
-    const hay=clean([e.zh,e.en,types[e.type],e.role,e.scope,e.summary,e.version,e.note,...e.links.map(([,id])=>all.find(x=>x.id===id)?.zh),e.virtue&&all.find(x=>x.id===e.virtue).zh].join(' '))
+    const b=e.beast
+    const hay=clean([e.zh,e.en,b?.ja,b?.tags.join(' '),b?.summon,b?.favor,b?.resonate,b?.unlock,b?.title,b?.phase&&all.find(x=>x.id===b.phase)?.zh,b?.id==='xiezhi'?'解豸':'',types[e.type],e.role,e.scope,e.summary,e.version,e.note,...e.links.map(([,id])=>all.find(x=>x.id===id)?.zh),e.virtue&&all.find(x=>x.id===e.virtue).zh].join(' '))
     return words.every(w=>hay.includes(w))
   })
 }
 export function relatives(e,rows){
   const list=e.links.map(([label,id])=>[label,rows.find(x=>x.id===id)])
+  if(e.beast?.field)list.push(['获取战场',rows.find(x=>x.id===e.beast.field)])
   for(const row of rows){
+    if(row.beast?.field===e.id)list.push(['可获神兽',row])
     if(!list.some(([,x])=>x.id===row.id)&&row.links.some(([,id])=>id===e.id))list.push([types[row.type],row])
   }
   return list

@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>卧龙图鉴 · WolongHub</title><link rel="stylesheet" href="./site.css"><script type="module" src="./app.mjs"></script>
+<title>卧龙图鉴 · WolongHub</title><link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./atlas.css"><script type="module" src="./app.mjs"></script>
 </head><body>
 <header><div class="wrap bar"><a class="brand" href="#"><b>卧</b>WolongHub</a>
-<nav aria-label="主导航"><a href="#" id="atlas">综合图鉴</a><a href="#view=plan" id="plan">奇术配点</a><a href="#view=list" id="list">成就清单</a></nav><small class="edition">卧龙：苍天陨落　 /　ALPHA 01</small></div></header>
+<button id="menuToggle" aria-expanded="false" aria-controls="sections">目录 ☰</button>
+<nav id="sections" aria-label="主导航"></nav>
+<form class="search global" role="search"><svg class="ico" aria-hidden="true"><use href="./icons.svg#search"/></svg><input aria-label="全站检索" type="search" placeholder="搜索图鉴" maxlength="90"><button>搜索</button></form></div></header>
 <section class="banner"><div class="wrap"><h1>卧龙图鉴</h1><div id="subtitle">卧龙：苍天陨落</div></div></section>
 <main class="wrap" id="app">正在载入本地图鉴…</main>
 <footer class="wrap">WolongHub　 ·　 非官方资料库　 /　 仅收录部分资料，版本和出处见各条详情</footer>

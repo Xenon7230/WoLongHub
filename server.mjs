@@ -1,6 +1,7 @@
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
-const allowed={'index.html':'text/html','app.mjs':'text/javascript','wolong1.mjs':'text/javascript','site.css':'text/css','catalog.json':'application/json','mountains.svg':'image/svg+xml','icons.svg':'image/svg+xml'}
+const allowed={'beasts.mjs':'text/javascript','atlas.css':'text/css','index.html':'text/html','app.mjs':'text/javascript','wolong1.mjs':'text/javascript','site.css':'text/css','catalog.json':'application/json','mountains.svg':'image/svg+xml','icons.svg':'image/svg+xml'}
+for(const id of 'qinglong zhuque baihu xuanwu qilin baize tengshe xiezhi bixie yinglong feilian kunpeng cheng'.split(' '))allowed[id+'.webp']='image/webp'
 export const server=createServer(async(req,res)=>{
   const key=req.url.split('?')[0].slice(1)||'index.html'
   if(!Object.hasOwn(allowed,key)||!['HEAD','GET'].includes(req.method))return res.writeHead(404).end()

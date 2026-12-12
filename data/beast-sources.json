@@ -1,0 +1,423 @@
+{
+  "beManual": {
+    "title": "完全版 · 官方手册",
+    "language": "英语",
+    "edition": "完全版",
+    "url": "https://www.gamecity.ne.jp/manual/wolong/en/3000.html",
+    "locator": "Divine Beast Summons & Resonation，量表满时的两种行动与备战入口",
+    "publisher": "kt",
+    "checked": "2026-12-12"
+  },
+  "beCn": {
+    "title": "游民星空 · 神兽图鉴",
+    "language": "简中",
+    "edition": "2023-03-03",
+    "url": "https://www.gamersky.com/handbook/202302/1570682.shtml",
+    "locator": "按分页目录校对本篇简中名及獬豸写法",
+    "publisher": "gamersky",
+    "checked": "2026-12-12",
+    "mediaType": "图鉴"
+  },
+  "beList": {
+    "title": "游民星空 · 属性与召唤",
+    "language": "简中",
+    "edition": "2023 年 3 月",
+    "url": "https://www.gamersky.com/handbook/202303/1573291.shtml",
+    "locator": "分页目录核对本篇各行，第十页写作解豸，异文保留",
+    "publisher": "gamersky",
+    "checked": "2026-12-12"
+  },
+  "beEn": {
+    "title": "PowerPyx · All Divine Beasts",
+    "language": "英语",
+    "edition": "2023-03-02",
+    "url": "https://www.powerpyx.com/wo-long-fallen-dynasty-all-divine-beasts/",
+    "locator": "按英文名查 Favor、Summon 和 Resonation。核对本篇名称、士气变化和共鸣效果",
+    "publisher": "pp",
+    "checked": "2026-12-12"
+  },
+  "beJa": {
+    "title": "攻略データ · 神獣",
+    "language": "日语",
+    "edition": "2023-05-17",
+    "url": "https://dswiipspwikips3.jp/game-walkthroughs/wo-long-fallen-dynasty/beast.html",
+    "locator": "各神兽分节的入手、招来、士气、共鸣与加护",
+    "publisher": "dsw",
+    "checked": "2026-12-12"
+  },
+  "bePhase": {
+    "title": "Game8 · 神獣一覧",
+    "language": "日语",
+    "edition": "2025-11-21",
+    "url": "https://game8.jp/wolong/510769",
+    "locator": "按名称核对属性、解放关卡与加护",
+    "publisher": "game8",
+    "checked": "2026-12-12"
+  },
+  "beRoute": {
+    "title": "神ゲー攻略 · 神獣一覧",
+    "language": "日语",
+    "edition": "2025-03-06",
+    "url": "https://kamigame.jp/wo-long/page/253551273847091749.html",
+    "locator": "神獣の効果一覧，核对关卡、日文名和主要加护，包含三部 DLC",
+    "publisher": "kami",
+    "checked": "2026-12-12"
+  },
+  "beField": {
+    "title": "灰机 Wiki · 战场",
+    "language": "简中",
+    "edition": "本篇章节表，补丁未知",
+    "url": "https://wolong.huijiwiki.com/wiki/战场",
+    "locator": "按章节主战场顺序对读简中名称，未单独验证关卡触发点",
+    "publisher": "huiji",
+    "checked": "2026-12-12"
+  },
+  "beRide": {
+    "title": "神ゲー攻略 · 乗黄",
+    "language": "日语",
+    "edition": "DLC3，补丁未知",
+    "url": "https://kamigame.jp/wo-long/page/299503193371481170.html",
+    "locator": "乗黄の性能と解放条件及飛黄伏皁，核对属性、共鸣、士气与骑乘",
+    "publisher": "kami",
+    "checked": "2026-12-12"
+  },
+  "be0": {
+    "title": "Wo Long Wiki · Feilian",
+    "language": "英语",
+    "edition": "DLC1，补丁未知",
+    "url": "https://wo-long-fallen-dynasty.fandom.com/wiki/Feilian",
+    "locator": "按 Basic Info、Favor、Summon 和 Resonation 核对。单站内容不计作独立复核",
+    "publisher": "fandom",
+    "checked": "2026-12-12"
+  },
+  "be1": {
+    "title": "Wo Long Wiki · Kunpeng",
+    "language": "英语",
+    "edition": "DLC2，补丁未知",
+    "url": "https://wo-long-fallen-dynasty.fandom.com/wiki/Kunpeng",
+    "locator": "按 Basic Info、Favor、Summon 和 Resonation 核对。单站内容不计作独立复核",
+    "publisher": "fandom",
+    "checked": "2026-12-12"
+  },
+  "be2": {
+    "title": "Wo Long Wiki · Chenghuang",
+    "language": "英语",
+    "edition": "DLC3，补丁未知",
+    "url": "https://wo-long-fallen-dynasty.fandom.com/wiki/Chenghuang",
+    "locator": "按 Basic Info、Favor、Summon 和 Resonation 核对。单站内容不计作独立复核",
+    "publisher": "fandom",
+    "checked": "2026-12-12"
+  },
+  "sky": {
+    "title": "《淮南子·天文训》",
+    "language": "古汉语",
+    "edition": "维基文库电子本",
+    "url": "https://zh.wikisource.org/wiki/淮南子/天文訓",
+    "locator": "何謂五星段，五方、时令与兽名。中央记黄龙",
+    "publisher": "wikisource",
+    "checked": "2026-12-12"
+  },
+  "lit0": {
+    "title": "《山海经·海外西经》",
+    "language": "古汉语",
+    "edition": "维基文库电子本",
+    "url": "https://zh.wikisource.org/zh-hant/山海經/海外西經",
+    "locator": "白民之国，乘黄的形貌、骑乘与寿数",
+    "publisher": "wikisource",
+    "checked": "2026-12-12"
+  },
+  "lit1": {
+    "title": "《庄子·逍遥游》",
+    "language": "古汉语",
+    "edition": "维基文库电子本",
+    "url": "https://zh.wikisource.org/zh-hant/莊子/逍遙遊",
+    "locator": "篇首北冥，鲲化鹏及南徙",
+    "publisher": "wikisource",
+    "checked": "2026-12-12"
+  },
+  "lit2": {
+    "title": "《山海经·大荒东经》",
+    "language": "古汉语",
+    "edition": "维基文库电子本",
+    "url": "https://zh.wikisource.org/zh-hant/山海經/大荒東經",
+    "locator": "凶犁土丘段，应龙与旱时祈雨",
+    "publisher": "wikisource",
+    "checked": "2026-12-12"
+  },
+  "lit3": {
+    "title": "《步出夏门行》",
+    "language": "古汉语",
+    "edition": "维基文库电子本",
+    "url": "https://zh.wikisource.org/zh-hant/步出夏門行_(曹操)",
+    "locator": "曹操，龟虽寿段，腾蛇与螣字异文",
+    "publisher": "wikisource",
+    "checked": "2026-12-12"
+  },
+  "lit4": {
+    "title": "《古今图书集成·禽虫典卷五》",
+    "language": "古汉语",
+    "edition": "维基文库电子本",
+    "url": "https://zh.wikisource.org/zh-hant/欽定古今圖書集成/博物彙編/禽蟲典/第005卷",
+    "locator": "引礼运，麟凤龟龙四灵",
+    "publisher": "wikisource",
+    "checked": "2026-12-12"
+  },
+  "lit5": {
+    "title": "《太平御览卷八九〇》",
+    "language": "古汉语",
+    "edition": "维基文库电子本",
+    "url": "https://zh.wikisource.org/zh-hant/太平御覽/0890",
+    "locator": "獬豸条对列说文、论衡所引的牛羊之说",
+    "publisher": "wikisource",
+    "checked": "2026-12-12"
+  },
+  "lit6": {
+    "title": "《古今图书集成·乾象典卷六十八》",
+    "language": "古汉语",
+    "edition": "维基文库电子本",
+    "url": "https://zh.wikisource.org/zh-hant/欽定古今圖書集成/曆象彙編/乾象典/第068卷",
+    "locator": "引离骚，飞廉奔属",
+    "publisher": "wikisource",
+    "checked": "2026-12-12"
+  },
+  "lit7": {
+    "title": "《古今图书集成·禽虫典卷五十八》",
+    "language": "古汉语",
+    "edition": "维基文库电子本",
+    "url": "https://zh.wikisource.org/zh-hant/欽定古今圖書集成/博物彙編/禽蟲典/第058卷",
+    "locator": "引云笈七签，黄帝问白泽。另检天禄辟邪石刻记述",
+    "publisher": "wikisource",
+    "checked": "2026-12-12"
+  },
+  "wind": {
+    "title": "游民星空 · 逐鹿中原发布介绍",
+    "language": "简中",
+    "edition": "202306，补丁未知",
+    "url": "https://www.gamersky.com/news/202306/1612558.shtml",
+    "locator": "新增神兽段，风旋与追击",
+    "publisher": "gamersky",
+    "checked": "2026-12-12"
+  },
+  "wave": {
+    "title": "游民星空 · 称霸江东发布介绍",
+    "language": "简中",
+    "edition": "202309，补丁未知",
+    "url": "https://www.gamersky.com/news/202309/1648659.shtml",
+    "locator": "鲲鹏段，吸收气势与巨浪",
+    "publisher": "gamersky",
+    "checked": "2026-12-12"
+  },
+  "getWind": {
+    "title": "游民星空 · 逐鹿中原奖杯",
+    "language": "简中",
+    "edition": "202306，补丁未知",
+    "url": "https://www.gamersky.com/handbook/202306/1612800.shtml",
+    "locator": "飞廉追风段，武将辟万军",
+    "publisher": "gamersky",
+    "checked": "2026-12-12"
+  },
+  "getRide": {
+    "title": "游民星空 · 风起荆襄奖杯",
+    "language": "简中",
+    "edition": "202312，补丁未知",
+    "url": "https://www.gamersky.com/handbook/202312/1683943.shtml",
+    "locator": "飞黄腾达段，魔殿悍鬼狂",
+    "publisher": "gamersky",
+    "checked": "2026-12-12"
+  },
+  "getWave": {
+    "title": "PowerPyx · 称霸江东奖杯",
+    "language": "英语",
+    "edition": "DLC2，补丁未知",
+    "url": "https://www.powerpyx.com/wo-long-fallen-dynasty-dlc-2-conqueror-of-jiangdong-trophy-guide-roadmap/",
+    "locator": "Kunpeng’s Flight，第三个主战场英文名与获取方式",
+    "publisher": "pp",
+    "checked": "2026-12-12"
+  },
+  "waveCn": {
+    "title": "游民星空 · 称霸江东战场",
+    "language": "简中",
+    "edition": "202309，补丁未知",
+    "url": "https://www.gamersky.com/handbook/202309/1650703_9.shtml",
+    "locator": "目录第 7、8 页，第三个主战场简中标题写作仗剑震雄师",
+    "publisher": "gamersky",
+    "checked": "2026-12-12"
+  },
+  "waveAlt": {
+    "title": "Steam 社区 · 全成就指南",
+    "language": "简中",
+    "edition": "DLC2，补丁未知",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2942812482",
+    "locator": "扶摇直上写作仗剑震雄狮，保留简中字形分歧",
+    "publisher": "steam-community",
+    "checked": "2026-12-12"
+  },
+  "balancecn": {
+    "title": "Team NINJA · 更新公告",
+    "language": "简中",
+    "edition": "Ver1.200",
+    "url": "https://teamninja-studio.com/wolong/sch/update/",
+    "locator": "Ver1.200 神兽平衡调整，按中英文名称核对量表与召唤变化",
+    "publisher": "kt",
+    "checked": "2026-12-12"
+  },
+  "balanceen": {
+    "title": "Team NINJA · 更新公告",
+    "language": "英语",
+    "edition": "Ver1.200",
+    "url": "https://teamninja-studio.com/wolong/us/update/",
+    "locator": "Ver1.200 神兽平衡调整，按中英文名称核对量表与召唤变化",
+    "publisher": "kt",
+    "checked": "2026-12-12"
+  },
+  "artBook": {
+    "title": "KADOKAWA · 官方画集介绍",
+    "language": "日语",
+    "edition": "2023-07-13",
+    "url": "https://group.kadokawa.co.jp/information/promotional_topics/article-8046.html",
+    "locator": "第二章介绍提及麒麟与青龙。仅作画集目录索引。",
+    "publisher": "kadokawa",
+    "checked": "2026-12-12",
+    "mediaType": "出版"
+  },
+  "artTiger": {
+    "title": "3DM · 白虎概念图报道",
+    "language": "简中",
+    "edition": "2022-12-23",
+    "url": "https://www.3dmgame.com/news/202212/3859022.html",
+    "locator": "限定版美术集公开内容，白虎概念设计。",
+    "publisher": "3dm",
+    "checked": "2026-12-12",
+    "mediaType": "报道"
+  },
+  "artWind": {
+    "title": "PlayStation · 飞廉介绍",
+    "language": "日语",
+    "edition": "2023-06-29",
+    "url": "https://blog.ja.playstation.com/2023/06/29/20230629-wolong/",
+    "locator": "光荣特库摩撰文，新たな神獣「飛廉」一节。",
+    "publisher": "kt",
+    "checked": "2026-12-12",
+    "mediaType": "官站"
+  },
+  "artRide": {
+    "title": "PlayStation · 乘黄介绍",
+    "language": "日语",
+    "edition": "2023-12-12",
+    "url": "https://blog.ja.playstation.com/2023/12/12/20231212-wolong/",
+    "locator": "光荣特库摩撰文，新たな神獣「乗黄」一节。",
+    "publisher": "kt",
+    "checked": "2026-12-12",
+    "mediaType": "官站"
+  },
+  "artWave": {
+    "title": "游民星空 · 鲲鹏形态介绍",
+    "language": "简中",
+    "edition": "2023-10-04",
+    "url": "https://www.gamersky.com/news/202310/1652849.shtml",
+    "locator": "鲲、鹏两种形貌与神兽介绍。",
+    "publisher": "gamersky",
+    "checked": "2026-12-12",
+    "mediaType": "报道"
+  },
+  "videoBase": {
+    "title": "Hopezera Gaming · 神兽演示",
+    "language": "英语",
+    "edition": "2023-03-03 · 补丁未知",
+    "url": "https://www.youtube.com/watch?v=zZNdIU6T4PA",
+    "locator": "作者说明列出本篇十只神兽起点。仅据章节导航，未逐帧核查。",
+    "publisher": "hopezera",
+    "checked": "2026-12-12",
+    "mediaType": "视频"
+  },
+  "artqinglong": {
+    "title": "游民星空 · 青龙图鉴",
+    "language": "简中",
+    "edition": "2023-03-03",
+    "url": "https://www.gamersky.com/handbook/202302/1570682_2.shtml",
+    "locator": "神兽图鉴第 2 页，青龙专页。",
+    "publisher": "gamersky",
+    "checked": "2026-12-12",
+    "mediaType": "图鉴"
+  },
+  "artbaihu": {
+    "title": "游民星空 · 白虎图鉴",
+    "language": "简中",
+    "edition": "2023-03-03",
+    "url": "https://www.gamersky.com/handbook/202302/1570682_3.shtml",
+    "locator": "神兽图鉴第 3 页，白虎专页。",
+    "publisher": "gamersky",
+    "checked": "2026-12-12",
+    "mediaType": "图鉴"
+  },
+  "artbaize": {
+    "title": "游民星空 · 白泽图鉴",
+    "language": "简中",
+    "edition": "2023-03-03",
+    "url": "https://www.gamersky.com/handbook/202302/1570682_4.shtml",
+    "locator": "神兽图鉴第 4 页，白泽专页。",
+    "publisher": "gamersky",
+    "checked": "2026-12-12",
+    "mediaType": "图鉴"
+  },
+  "artzhuque": {
+    "title": "游民星空 · 朱雀图鉴",
+    "language": "简中",
+    "edition": "2023-03-03",
+    "url": "https://www.gamersky.com/handbook/202302/1570682_5.shtml",
+    "locator": "神兽图鉴第 5 页，朱雀专页。",
+    "publisher": "gamersky",
+    "checked": "2026-12-12",
+    "mediaType": "图鉴"
+  },
+  "arttengshe": {
+    "title": "游民星空 · 腾蛇图鉴",
+    "language": "简中",
+    "edition": "2023-03-03",
+    "url": "https://www.gamersky.com/handbook/202302/1570682_6.shtml",
+    "locator": "神兽图鉴第 6 页，腾蛇专页。",
+    "publisher": "gamersky",
+    "checked": "2026-12-12",
+    "mediaType": "图鉴"
+  },
+  "artxiezhi": {
+    "title": "游民星空 · 獬豸图鉴",
+    "language": "简中",
+    "edition": "2023-03-03",
+    "url": "https://www.gamersky.com/handbook/202302/1570682_7.shtml",
+    "locator": "神兽图鉴第 7 页，獬豸专页。",
+    "publisher": "gamersky",
+    "checked": "2026-12-12",
+    "mediaType": "图鉴"
+  },
+  "artbixie": {
+    "title": "游民星空 · 辟邪图鉴",
+    "language": "简中",
+    "edition": "2023-03-03",
+    "url": "https://www.gamersky.com/handbook/202302/1570682_8.shtml",
+    "locator": "神兽图鉴第 8 页，辟邪专页。",
+    "publisher": "gamersky",
+    "checked": "2026-12-12",
+    "mediaType": "图鉴"
+  },
+  "artxuanwu": {
+    "title": "游民星空 · 玄武图鉴",
+    "language": "简中",
+    "edition": "2023-03-03",
+    "url": "https://www.gamersky.com/handbook/202302/1570682_9.shtml",
+    "locator": "神兽图鉴第 9 页，玄武专页。",
+    "publisher": "gamersky",
+    "checked": "2026-12-12",
+    "mediaType": "图鉴"
+  },
+  "artyinglong": {
+    "title": "游民星空 · 应龙图鉴",
+    "language": "简中",
+    "edition": "2023-03-03",
+    "url": "https://www.gamersky.com/handbook/202302/1570682_10.shtml",
+    "locator": "神兽图鉴第 10 页，应龙专页。",
+    "publisher": "gamersky",
+    "checked": "2026-12-12",
+    "mediaType": "图鉴"
+  }
+}

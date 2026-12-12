@@ -127,6 +127,427 @@
       "locator": "仅检索摘要可读，原帖直访受限。Lightning Weapon 回帖提及 1 与 12 的差异，仅作线索",
       "publisher": "reddit",
       "checked": "2026-12-12"
+    },
+    "beManual": {
+      "title": "完全版 · 官方手册",
+      "language": "英语",
+      "edition": "完全版",
+      "url": "https://www.gamecity.ne.jp/manual/wolong/en/3000.html",
+      "locator": "Divine Beast Summons & Resonation，量表满时的两种行动与备战入口",
+      "publisher": "kt",
+      "checked": "2026-12-12"
+    },
+    "beCn": {
+      "title": "游民星空 · 神兽图鉴",
+      "language": "简中",
+      "edition": "2023-03-03",
+      "url": "https://www.gamersky.com/handbook/202302/1570682.shtml",
+      "locator": "按分页目录校对本篇简中名及獬豸写法",
+      "publisher": "gamersky",
+      "checked": "2026-12-12",
+      "mediaType": "图鉴"
+    },
+    "beList": {
+      "title": "游民星空 · 属性与召唤",
+      "language": "简中",
+      "edition": "2023 年 3 月",
+      "url": "https://www.gamersky.com/handbook/202303/1573291.shtml",
+      "locator": "分页目录核对本篇各行，第十页写作解豸，异文保留",
+      "publisher": "gamersky",
+      "checked": "2026-12-12"
+    },
+    "beEn": {
+      "title": "PowerPyx · All Divine Beasts",
+      "language": "英语",
+      "edition": "2023-03-02",
+      "url": "https://www.powerpyx.com/wo-long-fallen-dynasty-all-divine-beasts/",
+      "locator": "按英文名查 Favor、Summon 和 Resonation。核对本篇名称、士气变化和共鸣效果",
+      "publisher": "pp",
+      "checked": "2026-12-12"
+    },
+    "beJa": {
+      "title": "攻略データ · 神獣",
+      "language": "日语",
+      "edition": "2023-05-17",
+      "url": "https://dswiipspwikips3.jp/game-walkthroughs/wo-long-fallen-dynasty/beast.html",
+      "locator": "各神兽分节的入手、招来、士气、共鸣与加护",
+      "publisher": "dsw",
+      "checked": "2026-12-12"
+    },
+    "bePhase": {
+      "title": "Game8 · 神獣一覧",
+      "language": "日语",
+      "edition": "2025-11-21",
+      "url": "https://game8.jp/wolong/510769",
+      "locator": "按名称核对属性、解放关卡与加护",
+      "publisher": "game8",
+      "checked": "2026-12-12"
+    },
+    "beRoute": {
+      "title": "神ゲー攻略 · 神獣一覧",
+      "language": "日语",
+      "edition": "2025-03-06",
+      "url": "https://kamigame.jp/wo-long/page/253551273847091749.html",
+      "locator": "神獣の効果一覧，核对关卡、日文名和主要加护，包含三部 DLC",
+      "publisher": "kami",
+      "checked": "2026-12-12"
+    },
+    "beField": {
+      "title": "灰机 Wiki · 战场",
+      "language": "简中",
+      "edition": "本篇章节表，补丁未知",
+      "url": "https://wolong.huijiwiki.com/wiki/战场",
+      "locator": "按章节主战场顺序对读简中名称，未单独验证关卡触发点",
+      "publisher": "huiji",
+      "checked": "2026-12-12"
+    },
+    "beRide": {
+      "title": "神ゲー攻略 · 乗黄",
+      "language": "日语",
+      "edition": "DLC3，补丁未知",
+      "url": "https://kamigame.jp/wo-long/page/299503193371481170.html",
+      "locator": "乗黄の性能と解放条件及飛黄伏皁，核对属性、共鸣、士气与骑乘",
+      "publisher": "kami",
+      "checked": "2026-12-12"
+    },
+    "be0": {
+      "title": "Wo Long Wiki · Feilian",
+      "language": "英语",
+      "edition": "DLC1，补丁未知",
+      "url": "https://wo-long-fallen-dynasty.fandom.com/wiki/Feilian",
+      "locator": "按 Basic Info、Favor、Summon 和 Resonation 核对。单站内容不计作独立复核",
+      "publisher": "fandom",
+      "checked": "2026-12-12"
+    },
+    "be1": {
+      "title": "Wo Long Wiki · Kunpeng",
+      "language": "英语",
+      "edition": "DLC2，补丁未知",
+      "url": "https://wo-long-fallen-dynasty.fandom.com/wiki/Kunpeng",
+      "locator": "按 Basic Info、Favor、Summon 和 Resonation 核对。单站内容不计作独立复核",
+      "publisher": "fandom",
+      "checked": "2026-12-12"
+    },
+    "be2": {
+      "title": "Wo Long Wiki · Chenghuang",
+      "language": "英语",
+      "edition": "DLC3，补丁未知",
+      "url": "https://wo-long-fallen-dynasty.fandom.com/wiki/Chenghuang",
+      "locator": "按 Basic Info、Favor、Summon 和 Resonation 核对。单站内容不计作独立复核",
+      "publisher": "fandom",
+      "checked": "2026-12-12"
+    },
+    "sky": {
+      "title": "《淮南子·天文训》",
+      "language": "古汉语",
+      "edition": "维基文库电子本",
+      "url": "https://zh.wikisource.org/wiki/淮南子/天文訓",
+      "locator": "何謂五星段，五方、时令与兽名。中央记黄龙",
+      "publisher": "wikisource",
+      "checked": "2026-12-12"
+    },
+    "lit0": {
+      "title": "《山海经·海外西经》",
+      "language": "古汉语",
+      "edition": "维基文库电子本",
+      "url": "https://zh.wikisource.org/zh-hant/山海經/海外西經",
+      "locator": "白民之国，乘黄的形貌、骑乘与寿数",
+      "publisher": "wikisource",
+      "checked": "2026-12-12"
+    },
+    "lit1": {
+      "title": "《庄子·逍遥游》",
+      "language": "古汉语",
+      "edition": "维基文库电子本",
+      "url": "https://zh.wikisource.org/zh-hant/莊子/逍遙遊",
+      "locator": "篇首北冥，鲲化鹏及南徙",
+      "publisher": "wikisource",
+      "checked": "2026-12-12"
+    },
+    "lit2": {
+      "title": "《山海经·大荒东经》",
+      "language": "古汉语",
+      "edition": "维基文库电子本",
+      "url": "https://zh.wikisource.org/zh-hant/山海經/大荒東經",
+      "locator": "凶犁土丘段，应龙与旱时祈雨",
+      "publisher": "wikisource",
+      "checked": "2026-12-12"
+    },
+    "lit3": {
+      "title": "《步出夏门行》",
+      "language": "古汉语",
+      "edition": "维基文库电子本",
+      "url": "https://zh.wikisource.org/zh-hant/步出夏門行_(曹操)",
+      "locator": "曹操，龟虽寿段，腾蛇与螣字异文",
+      "publisher": "wikisource",
+      "checked": "2026-12-12"
+    },
+    "lit4": {
+      "title": "《古今图书集成·禽虫典卷五》",
+      "language": "古汉语",
+      "edition": "维基文库电子本",
+      "url": "https://zh.wikisource.org/zh-hant/欽定古今圖書集成/博物彙編/禽蟲典/第005卷",
+      "locator": "引礼运，麟凤龟龙四灵",
+      "publisher": "wikisource",
+      "checked": "2026-12-12"
+    },
+    "lit5": {
+      "title": "《太平御览卷八九〇》",
+      "language": "古汉语",
+      "edition": "维基文库电子本",
+      "url": "https://zh.wikisource.org/zh-hant/太平御覽/0890",
+      "locator": "獬豸条对列说文、论衡所引的牛羊之说",
+      "publisher": "wikisource",
+      "checked": "2026-12-12"
+    },
+    "lit6": {
+      "title": "《古今图书集成·乾象典卷六十八》",
+      "language": "古汉语",
+      "edition": "维基文库电子本",
+      "url": "https://zh.wikisource.org/zh-hant/欽定古今圖書集成/曆象彙編/乾象典/第068卷",
+      "locator": "引离骚，飞廉奔属",
+      "publisher": "wikisource",
+      "checked": "2026-12-12"
+    },
+    "lit7": {
+      "title": "《古今图书集成·禽虫典卷五十八》",
+      "language": "古汉语",
+      "edition": "维基文库电子本",
+      "url": "https://zh.wikisource.org/zh-hant/欽定古今圖書集成/博物彙編/禽蟲典/第058卷",
+      "locator": "引云笈七签，黄帝问白泽。另检天禄辟邪石刻记述",
+      "publisher": "wikisource",
+      "checked": "2026-12-12"
+    },
+    "wind": {
+      "title": "游民星空 · 逐鹿中原发布介绍",
+      "language": "简中",
+      "edition": "202306，补丁未知",
+      "url": "https://www.gamersky.com/news/202306/1612558.shtml",
+      "locator": "新增神兽段，风旋与追击",
+      "publisher": "gamersky",
+      "checked": "2026-12-12"
+    },
+    "wave": {
+      "title": "游民星空 · 称霸江东发布介绍",
+      "language": "简中",
+      "edition": "202309，补丁未知",
+      "url": "https://www.gamersky.com/news/202309/1648659.shtml",
+      "locator": "鲲鹏段，吸收气势与巨浪",
+      "publisher": "gamersky",
+      "checked": "2026-12-12"
+    },
+    "getWind": {
+      "title": "游民星空 · 逐鹿中原奖杯",
+      "language": "简中",
+      "edition": "202306，补丁未知",
+      "url": "https://www.gamersky.com/handbook/202306/1612800.shtml",
+      "locator": "飞廉追风段，武将辟万军",
+      "publisher": "gamersky",
+      "checked": "2026-12-12"
+    },
+    "getRide": {
+      "title": "游民星空 · 风起荆襄奖杯",
+      "language": "简中",
+      "edition": "202312，补丁未知",
+      "url": "https://www.gamersky.com/handbook/202312/1683943.shtml",
+      "locator": "飞黄腾达段，魔殿悍鬼狂",
+      "publisher": "gamersky",
+      "checked": "2026-12-12"
+    },
+    "getWave": {
+      "title": "PowerPyx · 称霸江东奖杯",
+      "language": "英语",
+      "edition": "DLC2，补丁未知",
+      "url": "https://www.powerpyx.com/wo-long-fallen-dynasty-dlc-2-conqueror-of-jiangdong-trophy-guide-roadmap/",
+      "locator": "Kunpeng’s Flight，第三个主战场英文名与获取方式",
+      "publisher": "pp",
+      "checked": "2026-12-12"
+    },
+    "waveCn": {
+      "title": "游民星空 · 称霸江东战场",
+      "language": "简中",
+      "edition": "202309，补丁未知",
+      "url": "https://www.gamersky.com/handbook/202309/1650703_9.shtml",
+      "locator": "目录第 7、8 页，第三个主战场简中标题写作仗剑震雄师",
+      "publisher": "gamersky",
+      "checked": "2026-12-12"
+    },
+    "waveAlt": {
+      "title": "Steam 社区 · 全成就指南",
+      "language": "简中",
+      "edition": "DLC2，补丁未知",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2942812482",
+      "locator": "扶摇直上写作仗剑震雄狮，保留简中字形分歧",
+      "publisher": "steam-community",
+      "checked": "2026-12-12"
+    },
+    "balancecn": {
+      "title": "Team NINJA · 更新公告",
+      "language": "简中",
+      "edition": "Ver1.200",
+      "url": "https://teamninja-studio.com/wolong/sch/update/",
+      "locator": "Ver1.200 神兽平衡调整，按中英文名称核对量表与召唤变化",
+      "publisher": "kt",
+      "checked": "2026-12-12"
+    },
+    "balanceen": {
+      "title": "Team NINJA · 更新公告",
+      "language": "英语",
+      "edition": "Ver1.200",
+      "url": "https://teamninja-studio.com/wolong/us/update/",
+      "locator": "Ver1.200 神兽平衡调整，按中英文名称核对量表与召唤变化",
+      "publisher": "kt",
+      "checked": "2026-12-12"
+    },
+    "artBook": {
+      "title": "KADOKAWA · 官方画集介绍",
+      "language": "日语",
+      "edition": "2023-07-13",
+      "url": "https://group.kadokawa.co.jp/information/promotional_topics/article-8046.html",
+      "locator": "第二章介绍提及麒麟与青龙。仅作画集目录索引。",
+      "publisher": "kadokawa",
+      "checked": "2026-12-12",
+      "mediaType": "出版"
+    },
+    "artTiger": {
+      "title": "3DM · 白虎概念图报道",
+      "language": "简中",
+      "edition": "2022-12-23",
+      "url": "https://www.3dmgame.com/news/202212/3859022.html",
+      "locator": "限定版美术集公开内容，白虎概念设计。",
+      "publisher": "3dm",
+      "checked": "2026-12-12",
+      "mediaType": "报道"
+    },
+    "artWind": {
+      "title": "PlayStation · 飞廉介绍",
+      "language": "日语",
+      "edition": "2023-06-29",
+      "url": "https://blog.ja.playstation.com/2023/06/29/20230629-wolong/",
+      "locator": "光荣特库摩撰文，新たな神獣「飛廉」一节。",
+      "publisher": "kt",
+      "checked": "2026-12-12",
+      "mediaType": "官站"
+    },
+    "artRide": {
+      "title": "PlayStation · 乘黄介绍",
+      "language": "日语",
+      "edition": "2023-12-12",
+      "url": "https://blog.ja.playstation.com/2023/12/12/20231212-wolong/",
+      "locator": "光荣特库摩撰文，新たな神獣「乗黄」一节。",
+      "publisher": "kt",
+      "checked": "2026-12-12",
+      "mediaType": "官站"
+    },
+    "artWave": {
+      "title": "游民星空 · 鲲鹏形态介绍",
+      "language": "简中",
+      "edition": "2023-10-04",
+      "url": "https://www.gamersky.com/news/202310/1652849.shtml",
+      "locator": "鲲、鹏两种形貌与神兽介绍。",
+      "publisher": "gamersky",
+      "checked": "2026-12-12",
+      "mediaType": "报道"
+    },
+    "videoBase": {
+      "title": "Hopezera Gaming · 神兽演示",
+      "language": "英语",
+      "edition": "2023-03-03 · 补丁未知",
+      "url": "https://www.youtube.com/watch?v=zZNdIU6T4PA",
+      "locator": "作者说明列出本篇十只神兽起点。仅据章节导航，未逐帧核查。",
+      "publisher": "hopezera",
+      "checked": "2026-12-12",
+      "mediaType": "视频"
+    },
+    "artqinglong": {
+      "title": "游民星空 · 青龙图鉴",
+      "language": "简中",
+      "edition": "2023-03-03",
+      "url": "https://www.gamersky.com/handbook/202302/1570682_2.shtml",
+      "locator": "神兽图鉴第 2 页，青龙专页。",
+      "publisher": "gamersky",
+      "checked": "2026-12-12",
+      "mediaType": "图鉴"
+    },
+    "artbaihu": {
+      "title": "游民星空 · 白虎图鉴",
+      "language": "简中",
+      "edition": "2023-03-03",
+      "url": "https://www.gamersky.com/handbook/202302/1570682_3.shtml",
+      "locator": "神兽图鉴第 3 页，白虎专页。",
+      "publisher": "gamersky",
+      "checked": "2026-12-12",
+      "mediaType": "图鉴"
+    },
+    "artbaize": {
+      "title": "游民星空 · 白泽图鉴",
+      "language": "简中",
+      "edition": "2023-03-03",
+      "url": "https://www.gamersky.com/handbook/202302/1570682_4.shtml",
+      "locator": "神兽图鉴第 4 页，白泽专页。",
+      "publisher": "gamersky",
+      "checked": "2026-12-12",
+      "mediaType": "图鉴"
+    },
+    "artzhuque": {
+      "title": "游民星空 · 朱雀图鉴",
+      "language": "简中",
+      "edition": "2023-03-03",
+      "url": "https://www.gamersky.com/handbook/202302/1570682_5.shtml",
+      "locator": "神兽图鉴第 5 页，朱雀专页。",
+      "publisher": "gamersky",
+      "checked": "2026-12-12",
+      "mediaType": "图鉴"
+    },
+    "arttengshe": {
+      "title": "游民星空 · 腾蛇图鉴",
+      "language": "简中",
+      "edition": "2023-03-03",
+      "url": "https://www.gamersky.com/handbook/202302/1570682_6.shtml",
+      "locator": "神兽图鉴第 6 页，腾蛇专页。",
+      "publisher": "gamersky",
+      "checked": "2026-12-12",
+      "mediaType": "图鉴"
+    },
+    "artxiezhi": {
+      "title": "游民星空 · 獬豸图鉴",
+      "language": "简中",
+      "edition": "2023-03-03",
+      "url": "https://www.gamersky.com/handbook/202302/1570682_7.shtml",
+      "locator": "神兽图鉴第 7 页，獬豸专页。",
+      "publisher": "gamersky",
+      "checked": "2026-12-12",
+      "mediaType": "图鉴"
+    },
+    "artbixie": {
+      "title": "游民星空 · 辟邪图鉴",
+      "language": "简中",
+      "edition": "2023-03-03",
+      "url": "https://www.gamersky.com/handbook/202302/1570682_8.shtml",
+      "locator": "神兽图鉴第 8 页，辟邪专页。",
+      "publisher": "gamersky",
+      "checked": "2026-12-12",
+      "mediaType": "图鉴"
+    },
+    "artxuanwu": {
+      "title": "游民星空 · 玄武图鉴",
+      "language": "简中",
+      "edition": "2023-03-03",
+      "url": "https://www.gamersky.com/handbook/202302/1570682_9.shtml",
+      "locator": "神兽图鉴第 9 页，玄武专页。",
+      "publisher": "gamersky",
+      "checked": "2026-12-12",
+      "mediaType": "图鉴"
+    },
+    "artyinglong": {
+      "title": "游民星空 · 应龙图鉴",
+      "language": "简中",
+      "edition": "2023-03-03",
+      "url": "https://www.gamersky.com/handbook/202302/1570682_10.shtml",
+      "locator": "神兽图鉴第 10 页，应龙专页。",
+      "publisher": "gamersky",
+      "checked": "2026-12-12",
+      "mediaType": "图鉴"
     }
   },
   "entities": [
@@ -504,7 +925,66 @@
       "sources": [
         "systemcn",
         "systemen"
-      ]
+      ],
+      "beast": {
+        "id": "qinglong",
+        "zh": "青龙",
+        "en": "Qinglong",
+        "ja": "青龍",
+        "scope": "本篇",
+        "phase": "wood",
+        "tags": [
+          "治疗",
+          "支援"
+        ],
+        "summon": "为自己与同伴恢复体力，青龙停留时附近还能持续恢复。",
+        "boost": "可让等待救援的同伴归队。",
+        "resonate": "雷 · 攻击获得更多气势，承伤降低",
+        "favor": "体力与体力回复提升",
+        "unlock": "第二节 · 暗渡鬼哭谷",
+        "field": "valley",
+        "tip": "救援倒地同伴前先看士气。想减少承伤时可留给共鸣，救援效果要用召唤触发。",
+        "book": "sky",
+        "title": "东方为何写作苍龙？",
+        "story": "《天文训》把东方、木、春与苍龙列在一起。游戏写作青龙，仍归木行。对读时要保留“苍”与“青”的字面差异，这段文字也没有谈到恢复体力。",
+        "note": "",
+        "refs": {
+          "identity": [
+            "beCn",
+            "beEn",
+            "beJa",
+            "beList",
+            "bePhase"
+          ],
+          "summon": [
+            "beJa",
+            "beEn"
+          ],
+          "favor": [
+            "beJa",
+            "beEn",
+            "beRoute"
+          ],
+          "unlock": [
+            "beJa",
+            "beRoute",
+            "bePhase",
+            "beField"
+          ]
+        },
+        "media": [
+          {
+            "source": "artBook"
+          },
+          {
+            "source": "artqinglong"
+          },
+          {
+            "source": "videoBase",
+            "start": 63
+          }
+        ]
+      }
     },
     {
       "id": "straight",
@@ -2483,7 +2963,63 @@
       "sources": [
         "patchcn",
         "patchen"
-      ]
+      ],
+      "beast": {
+        "id": "feilian",
+        "zh": "飞廉",
+        "en": "Feilian",
+        "ja": "飛廉",
+        "scope": "DLC1",
+        "phase": null,
+        "tags": [
+          "聚敌",
+          "追击"
+        ],
+        "summon": "用旋风将附近敌人聚到一起，随后可追击。",
+        "boost": null,
+        "resonate": null,
+        "favor": "气势伤害与装备重量上限提高",
+        "unlock": "逐鹿中原 · 武将辟万军",
+        "field": null,
+        "tip": "敌人分散在近处时，可用旋风把目标聚在一起再追击。远处是否生效仍待测。",
+        "book": "lit6",
+        "title": "是谁在天上奔行？",
+        "story": "《古今图书集成》乾象典收录《离骚》里使飞廉奔走随从的句子。编者把这一句放在写风的材料里。游戏中的旋风与这条线索相照应。",
+        "note": "英文资料把共鸣主体写成辟邪。五行和士气变化仅见单源，共鸣与两项信息均待复核。",
+        "refs": {
+          "identity": [
+            "patchcn",
+            "patchen",
+            "beRoute"
+          ],
+          "summon": [
+            "wind",
+            "be0"
+          ],
+          "favor": [
+            "beRoute",
+            "be0"
+          ],
+          "unlock": [
+            "getWind",
+            "beRoute",
+            "be0"
+          ]
+        },
+        "balance": {
+          "version": "1.200",
+          "summary": "量表更易积累，召唤持续时间延长。",
+          "sources": [
+            "balancecn",
+            "balanceen"
+          ]
+        },
+        "media": [
+          {
+            "source": "artWind"
+          }
+        ]
+      }
     },
     {
       "id": "kunpeng",
@@ -2504,7 +3040,57 @@
       "sources": [
         "patchcn",
         "patchen"
-      ]
+      ],
+      "beast": {
+        "id": "kunpeng",
+        "zh": "鲲鹏",
+        "en": "Kunpeng",
+        "ja": "鯤鵬",
+        "scope": "DLC2",
+        "phase": null,
+        "tags": [
+          "气势",
+          "范围"
+        ],
+        "summon": "吸取附近敌人的气势，再掀起巨浪。",
+        "boost": null,
+        "resonate": null,
+        "favor": "近战气势伤害和绝脉伤害提高",
+        "unlock": "称霸江东 · 第三个主战场「仗剑震雄师」",
+        "field": null,
+        "tip": "想同时影响多名敌人的气势时可考虑召唤。浪的威力与吸取量之间尚无可用公式。",
+        "book": "lit1",
+        "title": "鲲和鹏是两只神兽吗？",
+        "story": "《逍遥游》从北方海里的巨鱼写起。鲲化成鸟后才有鹏这个名字，鹏又要乘风远往南方。鱼与鸟是一次变化的前后两幕，图中选了展翅的一幕。",
+        "note": "五行、士气变化与共鸣目前只有英文单源。关卡名在游民星空写作“仗剑震雄师”，Steam 社区写作“仗剑震雄狮”，简中字形待核。",
+        "refs": {
+          "identity": [
+            "patchcn",
+            "patchen",
+            "beRoute"
+          ],
+          "summon": [
+            "wave",
+            "be1"
+          ],
+          "favor": [
+            "beRoute",
+            "be1"
+          ],
+          "unlock": [
+            "beRoute",
+            "getWave",
+            "waveCn",
+            "waveAlt",
+            "be1"
+          ]
+        },
+        "media": [
+          {
+            "source": "artWave"
+          }
+        ]
+      }
     },
     {
       "id": "cheng",
@@ -2525,7 +3111,57 @@
       "sources": [
         "patchcn",
         "patchen"
-      ]
+      ],
+      "beast": {
+        "id": "cheng",
+        "zh": "乘黄",
+        "en": "Chenghuang",
+        "ja": "乗黄",
+        "scope": "DLC3",
+        "phase": "metal",
+        "tags": [
+          "骑乘",
+          "生存"
+        ],
+        "summon": "骑乘疾驰，暂时提高体力上限。",
+        "boost": "攻击威力与体力上限的增幅提高。",
+        "resonate": "毒 · 造成更多伤害，其余增益待核",
+        "favor": "伤害和体力回复提高",
+        "unlock": "风起荆襄 · 魔殿悍鬼狂",
+        "field": "emperor",
+        "tip": "需要移动并短时提高体力上限时可选召唤。想为同伴附毒时可选共鸣。",
+        "book": "lit0",
+        "title": "背上长角的坐骑",
+        "story": "《山海经·海外西经》在白民之国写到一种像狐狸、角长在背上的动物。乘它可以延寿的传说，和游戏中骑乘时短暂增加体力上限的效果颇有呼应。",
+        "note": "神ゲー攻略称攻击获得更多气势，英文 Wiki 称承伤降低。只列双方相合的附毒和增伤。",
+        "refs": {
+          "identity": [
+            "patchcn",
+            "patchen",
+            "beRoute",
+            "beRide",
+            "be2"
+          ],
+          "summon": [
+            "beRide",
+            "be2"
+          ],
+          "favor": [
+            "beRoute",
+            "be2"
+          ],
+          "unlock": [
+            "getRide",
+            "beRide",
+            "be2"
+          ]
+        },
+        "media": [
+          {
+            "source": "artRide"
+          }
+        ]
+      }
     },
     {
       "id": "glory",
@@ -3500,6 +4136,718 @@
       ],
       "status": "community-verified",
       "cost": 40
+    },
+    {
+      "id": "zhuque",
+      "zh": "朱雀",
+      "en": "Zhuque",
+      "scope": "本篇",
+      "type": "beast",
+      "version": "本篇攻略",
+      "summary": "向周身放出火浪，灼烧附近敌人。",
+      "links": [],
+      "sources": [
+        "beCn",
+        "beEn",
+        "beJa",
+        "beList",
+        "bePhase"
+      ],
+      "status": "community-verified",
+      "beast": {
+        "id": "zhuque",
+        "zh": "朱雀",
+        "en": "Zhuque",
+        "ja": "朱雀",
+        "scope": "本篇",
+        "phase": "fire",
+        "tags": [
+          "范围",
+          "追击"
+        ],
+        "summon": "向周身放出火浪，灼烧附近敌人。",
+        "boost": "火浪之后追加攻击。",
+        "resonate": "炎 · 造成更多伤害，更快积累异常",
+        "favor": "普通攻击的气势收益提高",
+        "unlock": "第三节 · 恶宦终伏诛",
+        "field": "eunuch",
+        "tip": "敌人从几面逼近时可用火浪。需要持续积累异常时，留意共鸣的效果。",
+        "book": "sky",
+        "title": "朱鸟和朱雀，先看方位",
+        "story": "在《天文训》的五方次序里，南方配火，主管夏季，兽名用的是朱鸟。这里把它与火行朱雀并读，保留古籍的称谓，也不把所有火鸟都归作凤凰。",
+        "note": "神ゲー攻略总览首项写木术，日文攻略与 PowerPyx 写火术，该条加护暂缓。",
+        "refs": {
+          "identity": [
+            "beCn",
+            "beEn",
+            "beJa",
+            "beList",
+            "bePhase"
+          ],
+          "summon": [
+            "beJa",
+            "beEn"
+          ],
+          "favor": [
+            "beJa",
+            "beEn",
+            "beRoute"
+          ],
+          "unlock": [
+            "beJa",
+            "beRoute",
+            "bePhase",
+            "beField"
+          ]
+        },
+        "balance": {
+          "version": "1.200",
+          "summary": "召唤时射出的羽毛增多。",
+          "sources": [
+            "balancecn",
+            "balanceen"
+          ]
+        },
+        "media": [
+          {
+            "source": "artzhuque"
+          },
+          {
+            "source": "videoBase",
+            "start": 224
+          }
+        ]
+      }
+    },
+    {
+      "id": "baihu",
+      "zh": "白虎",
+      "en": "Baihu",
+      "scope": "本篇",
+      "type": "beast",
+      "version": "本篇攻略",
+      "summary": "白虎现身，短时间内与你同行作战。",
+      "links": [],
+      "sources": [
+        "beCn",
+        "beEn",
+        "beJa",
+        "beList",
+        "bePhase"
+      ],
+      "status": "community-verified",
+      "beast": {
+        "id": "baihu",
+        "zh": "白虎",
+        "en": "Baihu",
+        "ja": "白虎",
+        "scope": "本篇",
+        "phase": "metal",
+        "tags": [
+          "协战",
+          "异常"
+        ],
+        "summon": "白虎现身，短时间内与你同行作战。",
+        "boost": "同行时间延长。",
+        "resonate": "毒 · 异常积累加快，攻击获得更多气势",
+        "favor": "气势伤害提高",
+        "unlock": "第二节 · 黄天凶妖寨",
+        "field": null,
+        "tip": "想让白虎跟上移动的战斗可选召唤。若目标是积累异常，重点看共鸣。",
+        "book": "sky",
+        "title": "白虎与秋天有什么关系？",
+        "story": "《天文训》用西方、金、秋、白虎组成一组。白虎在这段话里既标记空间，也帮助定位一年中的时节。游戏保留了金行的对应。",
+        "note": "神ゲー攻略总览首项写木术，日文攻略与 PowerPyx 写金术，该条加护暂缓。",
+        "refs": {
+          "identity": [
+            "beCn",
+            "beEn",
+            "beJa",
+            "beList",
+            "bePhase"
+          ],
+          "summon": [
+            "beJa",
+            "beEn"
+          ],
+          "favor": [
+            "beJa",
+            "beEn",
+            "beRoute"
+          ],
+          "unlock": [
+            "beJa",
+            "beRoute",
+            "bePhase",
+            "beField"
+          ]
+        },
+        "media": [
+          {
+            "source": "artTiger"
+          },
+          {
+            "source": "artbaihu"
+          },
+          {
+            "source": "videoBase",
+            "start": 115
+          }
+        ]
+      }
+    },
+    {
+      "id": "xuanwu",
+      "zh": "玄武",
+      "en": "Xuanwu",
+      "scope": "本篇",
+      "type": "beast",
+      "version": "本篇攻略",
+      "summary": "停在原地持续释放寒气，向近处敌人发射冰弹。",
+      "links": [],
+      "sources": [
+        "beCn",
+        "beEn",
+        "beJa",
+        "beList",
+        "bePhase"
+      ],
+      "status": "community-verified",
+      "beast": {
+        "id": "xuanwu",
+        "zh": "玄武",
+        "en": "Xuanwu",
+        "ja": "玄武",
+        "scope": "本篇",
+        "phase": "water",
+        "tags": [
+          "范围",
+          "持续"
+        ],
+        "summon": "停在原地持续释放寒气，向近处敌人发射冰弹。",
+        "boost": "攻击范围扩大。",
+        "resonate": "冰 · 气势自动恢复加快，造成更多伤害",
+        "favor": "远程伤害提高，可感知敌人",
+        "unlock": "第六节 · 两雄决生死",
+        "field": null,
+        "tip": "敌人在身边停留时更容易持续受寒气影响。战线经常移动时留意召唤位置。",
+        "book": "sky",
+        "title": "玄武在五方中的位置",
+        "story": "《天文训》将北方、冬季与水列在一起，玄武正是这组的代表。这一段给出了方位和时令，却没有描绘龟蛇如何相绕。图中的姿态属于创作。",
+        "note": "",
+        "refs": {
+          "identity": [
+            "beCn",
+            "beEn",
+            "beJa",
+            "beList",
+            "bePhase"
+          ],
+          "summon": [
+            "beJa",
+            "beEn"
+          ],
+          "favor": [
+            "beJa",
+            "beEn",
+            "beRoute"
+          ],
+          "unlock": [
+            "beJa",
+            "beRoute",
+            "bePhase",
+            "beField"
+          ]
+        },
+        "balance": {
+          "version": "1.200",
+          "summary": "量表更易积累，召唤持续时间延长。",
+          "sources": [
+            "balancecn",
+            "balanceen"
+          ]
+        },
+        "media": [
+          {
+            "source": "artxuanwu"
+          },
+          {
+            "source": "videoBase",
+            "start": 456
+          }
+        ]
+      }
+    },
+    {
+      "id": "qilin",
+      "zh": "麒麟",
+      "en": "Qilin",
+      "scope": "本篇",
+      "type": "beast",
+      "version": "本篇攻略",
+      "summary": "在前方升起多根岩柱。",
+      "links": [],
+      "sources": [
+        "beCn",
+        "beEn",
+        "beJa",
+        "beList",
+        "bePhase"
+      ],
+      "status": "community-verified",
+      "beast": {
+        "id": "qilin",
+        "zh": "麒麟",
+        "en": "Qilin",
+        "ja": "麒麟",
+        "scope": "本篇",
+        "phase": "earth",
+        "tags": [
+          "范围",
+          "减伤"
+        ],
+        "summon": "在前方升起多根岩柱。",
+        "boost": "出现更多岩柱。",
+        "resonate": "岩 · 承伤降低，气势自动恢复加快",
+        "favor": "防御消耗的气势减少",
+        "unlock": "第二节 · 边城现侠影，击败朱厌后",
+        "field": null,
+        "tip": "岩柱出现在前方，适合敌人集中于正面时使用。承伤压力较大时可考虑共鸣。",
+        "book": "lit4",
+        "title": "麒麟属于哪一组“四灵”？",
+        "story": "《古今图书集成》转引《礼运》，将麟、凤、龟、龙列为四灵。它和按方位排列的四象有不同的成员。读到“麟”时，尤其要分清两套名单。",
+        "note": "",
+        "refs": {
+          "identity": [
+            "beCn",
+            "beEn",
+            "beJa",
+            "beList",
+            "bePhase"
+          ],
+          "summon": [
+            "beJa",
+            "beEn"
+          ],
+          "favor": [
+            "beJa",
+            "beEn",
+            "beRoute"
+          ],
+          "unlock": [
+            "beJa",
+            "beRoute",
+            "bePhase",
+            "beField"
+          ]
+        },
+        "balance": {
+          "version": "1.200",
+          "summary": "量表更易积累，召唤生成的岩柱增多。",
+          "sources": [
+            "balancecn",
+            "balanceen"
+          ]
+        },
+        "media": [
+          {
+            "source": "artBook"
+          },
+          {
+            "source": "beCn"
+          },
+          {
+            "source": "videoBase",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "baize",
+      "zh": "白泽",
+      "en": "Baize",
+      "scope": "本篇",
+      "type": "beast",
+      "version": "本篇攻略",
+      "summary": "探知周围的敌人，并向探查范围内的目标发射冰柱。",
+      "links": [],
+      "sources": [
+        "beCn",
+        "beEn",
+        "beJa",
+        "beList",
+        "bePhase"
+      ],
+      "status": "community-verified",
+      "beast": {
+        "id": "baize",
+        "zh": "白泽",
+        "en": "Baize",
+        "ja": "白澤",
+        "scope": "本篇",
+        "phase": "water",
+        "tags": [
+          "索敌",
+          "范围"
+        ],
+        "summon": "探知周围的敌人，并向探查范围内的目标发射冰柱。",
+        "boost": "扩大搜索范围。",
+        "resonate": "冰 · 气势自动恢复加快，承伤降低",
+        "favor": "绝脉伤害增加",
+        "unlock": "第三节 · 天山觅仙踪",
+        "field": null,
+        "tip": "进入视野受限的区域时可以兼顾探查和攻击。可探查的距离受范围限制。",
+        "book": "lit7",
+        "title": "白泽为何能答鬼神之问？",
+        "story": "《古今图书集成》所引《云笈七签》写黄帝在海滨遇见会说话的白泽，向它询问鬼神。古书写它能知万物，游戏让它探知敌人，两处的“知”值得对读。",
+        "note": "日文攻略将化解消耗写作正值，PowerPyx 与神ゲー攻略写作负值。正负号待查，部分总览的术系也有出入。",
+        "refs": {
+          "identity": [
+            "beCn",
+            "beEn",
+            "beJa",
+            "beList",
+            "bePhase"
+          ],
+          "summon": [
+            "beJa",
+            "beEn"
+          ],
+          "favor": [
+            "beJa",
+            "beEn",
+            "beRoute"
+          ],
+          "unlock": [
+            "beJa",
+            "beRoute",
+            "bePhase",
+            "beField"
+          ]
+        },
+        "balance": {
+          "version": "1.200",
+          "summary": "量表更易积累。被召唤探知的敌人会受到更多伤害。",
+          "sources": [
+            "balancecn",
+            "balanceen"
+          ]
+        },
+        "media": [
+          {
+            "source": "artbaize"
+          },
+          {
+            "source": "videoBase",
+            "start": 170
+          }
+        ]
+      }
+    },
+    {
+      "id": "tengshe",
+      "zh": "腾蛇",
+      "en": "Tengshe",
+      "scope": "本篇",
+      "type": "beast",
+      "version": "本篇攻略",
+      "summary": "在周围散布毒，给范围内的敌人施加异常。",
+      "links": [],
+      "sources": [
+        "beCn",
+        "beEn",
+        "beJa",
+        "beList",
+        "bePhase"
+      ],
+      "status": "community-verified",
+      "beast": {
+        "id": "tengshe",
+        "zh": "腾蛇",
+        "en": "Tengshe",
+        "ja": "騰蛇",
+        "scope": "本篇",
+        "phase": "metal",
+        "tags": [
+          "异常",
+          "范围"
+        ],
+        "summon": "在周围散布毒，给范围内的敌人施加异常。",
+        "boost": "覆盖更广，可施加的异常种类增多。",
+        "resonate": "毒 · 造成更多伤害，更快积累异常",
+        "favor": "对已有不利效果的敌人造成更多气势伤害",
+        "unlock": "第四节 · 荣华付一炬",
+        "field": "glory",
+        "tip": "要同时影响多个敌人可选召唤。加护对目标有条件，先看对方是否已有不利效果。",
+        "book": "lit3",
+        "title": "乘雾之后，曹操写了什么？",
+        "story": "《步出夏门行》的龟虽寿一节先写神龟，再写乘雾的腾蛇，落笔处却是寿命终有尽时。该本还标出“螣”的异文，检索古籍时可两字并查。",
+        "note": "加护后续条目在日文攻略与 PowerPyx 间不一致，暂列共同的第一项。",
+        "refs": {
+          "identity": [
+            "beCn",
+            "beEn",
+            "beJa",
+            "beList",
+            "bePhase"
+          ],
+          "summon": [
+            "beJa",
+            "beEn"
+          ],
+          "favor": [
+            "beJa",
+            "beEn",
+            "beRoute"
+          ],
+          "unlock": [
+            "beJa",
+            "beRoute",
+            "bePhase",
+            "beField"
+          ]
+        },
+        "media": [
+          {
+            "source": "arttengshe"
+          },
+          {
+            "source": "videoBase",
+            "start": 273
+          }
+        ]
+      }
+    },
+    {
+      "id": "xiezhi",
+      "zh": "獬豸",
+      "en": "Xiezhi",
+      "scope": "本篇",
+      "type": "beast",
+      "version": "本篇攻略",
+      "summary": "獬豸加入战斗，短时间跟随你作战。",
+      "links": [],
+      "sources": [
+        "beCn",
+        "beEn",
+        "beJa",
+        "beList",
+        "bePhase"
+      ],
+      "status": "community-verified",
+      "beast": {
+        "id": "xiezhi",
+        "zh": "獬豸",
+        "en": "Xiezhi",
+        "ja": "獬豸",
+        "scope": "本篇",
+        "phase": "fire",
+        "tags": [
+          "协战",
+          "持续"
+        ],
+        "summon": "獬豸加入战斗，短时间跟随你作战。",
+        "boost": "同行时间延长。",
+        "resonate": "炎 · 气势自动恢复加快，造成更多伤害",
+        "favor": "绝技伤害提高，绝技消耗的气势减少",
+        "unlock": "第四节 · 贼臣夜笙歌",
+        "field": "banquet",
+        "tip": "需要跟随作战时可对照白虎。两者都能延长同行，区别可从共鸣属性和加护入手。",
+        "book": "lit5",
+        "title": "断狱的独角兽像牛还是羊？",
+        "story": "《太平御览》把两段描述放在一起。引《说文》说它似牛，引《论衡》却说它是能辨罪的一角羊，并讲到皋繇断狱。独角是两说相合的地方。",
+        "note": "游民星空两份目录分别写獬豸、解豸。正文取与日文资料相合的獬豸，保留异写供检索。",
+        "refs": {
+          "identity": [
+            "beCn",
+            "beEn",
+            "beJa",
+            "beList",
+            "bePhase"
+          ],
+          "summon": [
+            "beJa",
+            "beEn"
+          ],
+          "favor": [
+            "beJa",
+            "beEn",
+            "beRoute"
+          ],
+          "unlock": [
+            "beJa",
+            "beRoute",
+            "bePhase",
+            "beField"
+          ]
+        },
+        "media": [
+          {
+            "source": "artxiezhi"
+          },
+          {
+            "source": "videoBase",
+            "start": 333
+          }
+        ]
+      }
+    },
+    {
+      "id": "bixie",
+      "zh": "辟邪",
+      "en": "Bixie",
+      "scope": "本篇",
+      "type": "beast",
+      "version": "本篇攻略",
+      "summary": "停留并反复降雷，波及周围的敌人。",
+      "links": [],
+      "sources": [
+        "beCn",
+        "beEn",
+        "beJa",
+        "beList",
+        "bePhase"
+      ],
+      "status": "community-verified",
+      "beast": {
+        "id": "bixie",
+        "zh": "辟邪",
+        "en": "Bixie",
+        "ja": "辟邪",
+        "scope": "本篇",
+        "phase": "wood",
+        "tags": [
+          "范围",
+          "持续"
+        ],
+        "summon": "停留并反复降雷，波及周围的敌人。",
+        "boost": "雷击覆盖更广。",
+        "resonate": "雷 · 攻击获得更多气势，更快积累异常",
+        "favor": "附有属性的武器伤害提高",
+        "unlock": "第五节 · 弃身锋刃端",
+        "field": null,
+        "tip": "想在一片区域反复引雷时可选召唤。需要靠攻击积累气势时可选共鸣。",
+        "book": "lit7",
+        "title": "石刻上的辟邪",
+        "story": "《古今图书集成》收录了一段访求石兽铭文的记录。记述者让人拓取天禄、辟邪的刻字，还讨论字形近篆或近隶。读这则材料，先从名字如何保存下来入手。",
+        "note": "",
+        "refs": {
+          "identity": [
+            "beCn",
+            "beEn",
+            "beJa",
+            "beList",
+            "bePhase"
+          ],
+          "summon": [
+            "beJa",
+            "beEn"
+          ],
+          "favor": [
+            "beJa",
+            "beEn",
+            "beRoute"
+          ],
+          "unlock": [
+            "beJa",
+            "beRoute",
+            "bePhase",
+            "beField"
+          ]
+        },
+        "media": [
+          {
+            "source": "artbixie"
+          },
+          {
+            "source": "videoBase",
+            "start": 385
+          }
+        ]
+      }
+    },
+    {
+      "id": "yinglong",
+      "zh": "应龙",
+      "en": "Yinglong",
+      "scope": "本篇",
+      "type": "beast",
+      "version": "本篇攻略",
+      "summary": "量表全满时阵亡可获复生。主动召唤则横扫周围。",
+      "links": [],
+      "sources": [
+        "beCn",
+        "beEn",
+        "beJa",
+        "beList",
+        "bePhase"
+      ],
+      "status": "community-verified",
+      "beast": {
+        "id": "yinglong",
+        "zh": "应龙",
+        "en": "Yinglong",
+        "ja": "応龍",
+        "scope": "本篇",
+        "phase": "earth",
+        "tags": [
+          "复生",
+          "范围"
+        ],
+        "summon": "量表全满时阵亡可获复生。主动召唤则横扫周围。",
+        "boost": "主动横扫的威力提高。",
+        "resonate": "岩 · 承伤降低，攻击获得更多气势",
+        "favor": "化解获得更多气势",
+        "unlock": "第七节 · 碧空卧龙吟",
+        "field": "roar",
+        "tip": "想保留复生机会就留意量表是否全满。打算主动清场时，先权衡失去满量表的风险。",
+        "book": "lit2",
+        "title": "旱时为何要仿应龙之形？",
+        "story": "《山海经·大荒东经》把应龙不得返回天上和人间屡次干旱连起来。篇中又说，天旱时仿造它的形貌便能求得大雨。这是古书解释旱雨的故事。",
+        "note": "",
+        "refs": {
+          "identity": [
+            "beCn",
+            "beEn",
+            "beJa",
+            "beList",
+            "bePhase"
+          ],
+          "summon": [
+            "beJa",
+            "beEn"
+          ],
+          "favor": [
+            "beJa",
+            "beEn",
+            "beRoute"
+          ],
+          "unlock": [
+            "beJa",
+            "beRoute",
+            "bePhase",
+            "beField"
+          ]
+        },
+        "balance": {
+          "version": "1.200",
+          "summary": "量表积累放缓，自动复生时的体力回复量下调至 50%，主动召唤的威力提高。",
+          "sources": [
+            "balancecn",
+            "balanceen"
+          ]
+        },
+        "media": [
+          {
+            "source": "artyinglong"
+          },
+          {
+            "source": "videoBase",
+            "start": 513
+          }
+        ]
+      }
     }
   ]
 }

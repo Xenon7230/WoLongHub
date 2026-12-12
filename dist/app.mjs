@@ -1,4 +1,5 @@
 import {types,labels,phases,scopes,search,relatives,plan,rank,eligible} from './wolong1.mjs'
+import {setup,showHome,showBeasts} from './beasts.mjs'
 const $=s=>document.querySelector(s)
 const app=$('#app')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -26,7 +27,7 @@ function copyLink(){
   }
 }
 function detail(e,p){
-  if(!e)return '<h2>暂未找到资料</h2><p>试试其他关键词或移除筛选。</p><a href="#">清空筛选</a>'
+  if(!e)return '<h2>暂未找到资料</h2><p>试试其他关键词或移除筛选。</p><a href="#view=atlas">清空筛选</a>'
   const related=relatives(e,rows)
   const refs=e.sources.map(k=>{
     const s=sources[k]
@@ -36,7 +37,8 @@ function detail(e,p){
   const extras=x=>x.type==='spell'?[by(x.virtue).zh,x.role,x.cost??'待核']: [x.scope,x.version]
   return `<div class="titleline"><span class="eyebrow">${types[e.type]}　/　${e.scope}</span>${button(icon('link')+'复制链接','copy')}</div>
     <div class="profile">${sign(e)}<div><h2>${e.zh}</h2><small>${e.en}</small></div></div>
-    <p>${e.summary}</p>${e.note?'<p class="warning">'+e.note+'</p>':''}
+    <p>${e.summary}</p>
+    ${e.beast?`<a class="preview" href="#view=beasts&id=${e.id}"><img src="./${e.id}.webp" alt="AI 神话示意插画"><span>查看神兽档案　→</span></a>`:''}${e.note?'<p class="warning">'+e.note+'</p>':''}
     <dl>${(e.type==='spell'?['所需五德','用途','德值门槛']:['内容范围','依据版本']).map((n,i)=>`<div><dt>${n}</dt><dd>${extras(e)[i]}</dd></div>`).join('')}</dl>
     ${e.type==='spell'&&eligible(e)||['virtue'].includes(e.type)||e.id==='affinity'?`<a class="primary" href="${hash({view:'plan',sp:e.type==='spell'?e.id:'',target:e.links.find(([k])=>k==='克制')?.[1]})}">进入奇术配点　→</a>`:''}
     ${e.type==='goal'?`<p class="hint">按 Xbox 系列、One 与 Xbox on PC 1.306 公告的原始达成条件整理。</p>${p.view==='list'?`<button class="primary" id="toggleDone">${done.has(e.id)?'取消勾选':'标记已完成'}</button>`:`<a class="primary" href="${hash({view:'list',id:e.id})}">打开成就清单　→</a>`}`:''}
@@ -47,7 +49,7 @@ function detail(e,p){
 function catalog(p){
   const checklist=p.view==='list',type=checklist?'goal':p.type||''
   const count=k=>rows.filter(e=>!k||e.type===k).length
-  const categories=['',...Object.keys(types)].map(k=>`<a class="${k===type?'current':''}" href="${hash({type:k})}">${icon(k||'all')}${types[k]||'全部条目'}<small>${count(k)}</small></a>`).join('')
+  const categories=['',...Object.keys(types)].map(k=>`<a class="${k===type?'current':''}" href="${k==='beast'?'#view=beasts':k?hash({type:k}):'#view=atlas'}">${icon(k||'all')}${types[k]||'全部条目'}<small>${count(k)}</small></a>`).join('')
   app.innerHTML=`<div class="grid ${checklist?'checklist':''}">
     ${checklist?'':`<aside><h2>图鉴分类</h2><nav aria-label="图鉴分类">${categories}</nav></aside>`}
     <section class="results"><div class="tools"><label class="search">${icon('search')}<input id="query" aria-label="搜索" type="search" placeholder="${type?'搜索'+(types[type]||''):'搜索中英文名、效果或机制'}" value="${esc(p.query||'')}"></label>
@@ -65,7 +67,7 @@ function catalog(p){
     }
     if(p.query){
       const q=p.query.trim().toLowerCase()
-      const score=x=>[x.zh,x.en.toLowerCase()].includes(q)?0:x.zh.includes(q)||x.en.toLowerCase().includes(q)?1:2
+      const score=x=>[x.zh,x.en.toLowerCase(),x.beast?.ja].includes(q)?0:x.zh.includes(q)||x.en.toLowerCase().includes(q)?1:2
       matches.sort((a,b)=>score(a)-score(b))
     }
     const size=9, pages=Math.max(1,Math.ceil(matches.length/size))
@@ -167,14 +169,23 @@ function planner(p){
   refresh();copyLink()
 }
 function render(){
+  app.onclick=null
   const p=params()
   if(!Object.hasOwn(types,p.type))delete p.type
-  const view=['plan','list'].includes(p.view)?p.view:'atlas'
+  const view=['plan','list','beasts','study','home'].includes(p.view)?p.view:location.hash?'atlas':'home'
+  document.body.dataset.view=view
+  for(const a of document.querySelectorAll('header [data-section]')){
+    a.classList.toggle('active',a.dataset.section===(view==='beasts'&&p.compare?'plan':view==='beasts'?'atlas':view))
+  }
   for(const a of document.querySelectorAll('header nav a'))a.classList.toggle('active',a.id===view)
-  $('h1').textContent={atlas:'卧龙图鉴',plan:'奇术配点',list:'成就清单'}[view]
+  $('h1').textContent={home:'卧龙图鉴',beasts:p.compare?'神兽对比':by(p.id)?.beast?by(p.id).zh+' · 神兽':'神兽图鉴',study:p.library?'神兽原型索引':'四象与五行',atlas:'全部图鉴',plan:'奇术配点',list:'成就清单'}[view]
   document.title=$('h1').textContent+' · WolongHub'
-  $('#subtitle').textContent={atlas:'苍天陨落　 /　 本篇与三部 DLC　 ·　 '+rows.length+' 条资料',plan:'五行反查　 /　 计算所选奇术的最低德值',list:'成就与战场　 /　 进度仅保存在当前浏览器'}[view]
-  if(view==='plan')planner(p);else catalog(p)
+  $('#subtitle').textContent={home:'苍天陨落　 /　 本篇与三部 DLC',beasts:p.id?'神兽档案　 /　 玩法与传说':'苍天陨落　 /　 本篇与三部 DLC　 ·　 '+rows.filter(e=>e.beast).length+' 只神兽',study:p.library?'典籍对读　 /　 神兽传说':'典籍对读　 /　 天文训',atlas:'苍天陨落　 /　 本篇与三部 DLC　 ·　 '+rows.length+' 条资料',plan:'五行反查　 /　 计算所选奇术的最低德值',list:'成就与战场　 /　 进度仅保存在当前浏览器'}[view]
+  const ctx={app,rows,by,sources,p,icon,esc,hash,copyLink}
+  if(view==='home')showHome(ctx)
+  else if(view==='beasts'||view==='study')showBeasts(ctx)
+  else if(view==='plan')planner(p)
+  else catalog(p)
 }
 async function init(){
   const data=await (await fetch('./catalog.json')).json()
@@ -183,6 +194,7 @@ async function init(){
   sources=data.sources
   byId=new Map(rows.map(e=>[e.id,e]))
   try{done=new Set(JSON.parse(localStorage.getItem(storage)||'[]').filter(id=>by(id)?.type==='goal'))}catch{}
+  setup(rows,hash,icon)
   window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render()})
   render()
 }
