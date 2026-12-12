@@ -57,8 +57,47 @@ const base=process.argv[2]||'http://127.0.0.1:4174/'
        assert.ok(await l('dialog').evaluate(el=>el.scrollWidth<=el.clientWidth))
      }
      await page.keyboard.press('Escape')
-     await l('.unlock summary').click()
-     assert.match(await l('.unlock').innerText(),/恶宦终伏诛/)
+     await l('.unlock summary').first().click()
+     assert.match(await l('.unlock').first().innerText(),/恶宦终伏诛/)
+     if(m==='D'){
+       assert.match(await l('.unlock').first().innerText(),/张让/)
+       await l('.unlock summary').last().click()
+       assert.match(await l('.unlock').last().innerText(),/濮水烽烟起[\s\S]*夏侯惇/)
+       const jump=async id=>{
+         await l('.chapters [data-jump='+id+']').click()
+         assert.equal(await page.evaluate(()=>document.activeElement.id),id)
+         await l('.chapters [data-jump='+id+'][aria-current]').waitFor()
+         assert.ok(await page.evaluate(id=>{
+           const bar=document.querySelector('#bar').getBoundingClientRect()
+           const menu=document.querySelector('.chapters').getBoundingClientRect()
+           const top=document.getElementById(id).getBoundingClientRect().top
+           return Math.abs(bar.bottom-menu.top)<=1&&top>=menu.bottom-1&&top<innerHeight&&document.documentElement.scrollWidth<=innerWidth
+         },id),'chapter layout '+id+' '+width)
+       }
+       await jump('obtain')
+       await jump('skills')
+       for(const [pad,keys] of [['PS',['△ + ○','□ + ×']],['Xbox',['Y + B','X + A']],['键鼠',['Z','X']]]){
+         await l('[data-pad="'+pad+'"]').click()
+         assert.deepEqual(await l('.choices kbd').allTextContents(),keys)
+       }
+       await l('.mechanics summary').click()
+       assert.match(await l('.mechanics').innerText(),/变更神兽/)
+       await jump('favor')
+       assert.equal(await l('.favorLine').count(),4)
+       await jump('story')
+       assert.equal(await l('.chronicle details[open]').count(),0)
+       for(const item of await l('.chronicle summary').all())await item.click()
+       assert.match(await l('.chronicle').innerText(),/朱雀阙[\s\S]*夏侯渊[\s\S]*左眼/)
+       for(const item of await l('.insetArt').all()){
+         await item.click()
+         assert.equal(await l('.artstage img').getAttribute('src'),await item.locator('img').getAttribute('src'))
+         await page.keyboard.press('Escape')
+       }
+       await jump('patches')
+       await jump('refs')
+       for(const item of await l('#refs summary').all())await item.click()
+       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+     }
      await l('.path [data-jump=myth]').click()
      assert.equal(await page.evaluate(()=>document.activeElement.id),'myth')
      if(m==='D'){
@@ -67,11 +106,12 @@ const base=process.argv[2]||'http://127.0.0.1:4174/'
        assert.ok(await page.evaluate(()=>document.querySelector('.lead').getBoundingClientRect().bottom<=document.querySelector('.essay').getBoundingClientRect().top))
        await page.reload()
        await l('#myth').waitFor()
-       assert.ok(await l('#myth').evaluate(el=>el.getBoundingClientRect().top>=60&&el.getBoundingClientRect().top<140))
+       assert.ok(await l('#myth').evaluate(el=>Math.abs(el.getBoundingClientRect().top-document.querySelector('.chapters').getBoundingClientRect().bottom)<=16))
        if([390,949].includes(width))await page.screenshot({path:width+'D-myth.jpg',quality:93})
      }
      await l('[data-jump=dispute]').click()
      assert.equal(await page.evaluate(()=>document.activeElement.id),'dispute')
+     if(m==='D')assert.equal(await l('.favorLine[open]').count(),4)
     }else{
      assert.equal(await l('.entry').count(),13)
      await l('[data-phase=fire]').click()

@@ -89,7 +89,7 @@ function panorama(){
     <span>${icon('grid')} 画集原图 · ${gallery.length} 张</span><i>${icon('expand')}</i></button>`:picture
   return `<div class="hero">${layer}
     <div class="inscription">${heading}<p>${short.zhuque}</p><button data-jump="skills">查阅能力 ↓</button></div>
-    </div><div class="ribbon">${unlock}</div>`
+    </div><div class="ribbon" id="obtain" tabindex="-1">${dUnlock}</div>`
 }
 let currentArt=0
 function showArtwork(index){
@@ -139,39 +139,167 @@ const myth=`<section id="myth" tabindex="-1"><div class="sectionHead"><h2>神话
 const four='https://www.dpm.org.cn/lemmas/244012.html'
 const mansions='https://www.dpm.org.cn/lemmas/239601.html'
 const well='https://gaj.beijing.gov.cn/jcbwg/zgdc/gjdjc/202007/t20200710_1945169.html'
-const expandedMyth=`<section id="myth" tabindex="-1" aria-labelledby="mythTitle">
- <div class="sectionHead"><h2 id="mythTitle">神话原型</h2><small>四象　 /　 南方</small></div>
- <article class="lead">
-  <h3>朱雀，南方的守护神</h3>
-  <p>朱雀是中国古代四象之一，与青龙、白虎、玄武分守四方。古人把南方七宿想象成一只展翅的赤鸟。《淮南子·天文训》称它为「朱鸟」，将它与南方、夏季和火联系在一起。</p>
-  <div class="citations">${ext(four,'故宫博物院 · 四神')} ${ext(mansions,'故宫博物院 · 四神将')} ${ref('sky')}</div>
- </article>
- <div class="lodges"><span>南方七宿</span><ol aria-label="南方七宿">${[...'井鬼柳星张翼轸'].map(x=>`<li>${x}</li>`).join('')}</ol></div>
- <div class="essay">
-  <article><small>星宿　 /　 天官书</small><h3>天上的朱雀，鸟喙在哪里？</h3>
-   <p>沿着七宿从井、鬼数到柳，就找到了朱雀的喙。《史记·天官书》的《索隐》引《尔雅》解释了这层联系。再往后读，正文里的「七星」是鸟颈，翼宿是飞羽。一只鸟的轮廓就这样显现出来。</p>
-   ${ref('southSky','《史记·天官书》及《索隐》')}</article>
-  <article><small>器物　 /　 东汉</small><h3>朱雀为何出现在救火图里？</h3>
-   <p>北京警察博物馆展出的一件东汉陶井栏复制品上，提水救火的人身旁站着朱雀。井栏上的「东井」指七宿之首的井宿。按馆方的解释，古人在属火的朱雀身上找到一口天井，寄托了以水制火的愿望。</p>
-   ${ext(well,'北京警察博物馆 · 戒火东井陶井栏')}</article>
+// D only: research notes. Keep this independent of the published catalog.
+const manualCN='https://www.gamecity.com.tw/manual/wolong/sc/'
+const guideCN='https://www.gamersky.com/handbook/202302/1571115_'
+const textCN='https://zh.wikisource.org/zh-hans/'
+const extraDocs={
+ controls:['官方说明书 · 动作详情',manualCN+'3000.html','简中 · 完全版','神兽召唤／神兽共鸣的操作表与消耗'],
+ meter:['官方说明书 · 游戏系统',manualCN+'4000.html','简中 · 完全版','战斗画面中的神兽量表，四种累积方式'],
+ flag:['官方说明书 · 牙旗选单',manualCN+'5000.html','简中 · 完全版','备战中的变更神兽与结义'],
+ specs:['Game8 · 朱雀', 'https://game8.jp/wolong/516142','日语 · 2025-11-21','性能と効果、解放条件と加護追加'],
+ variant:['神ゲー攻略 · 朱雀','https://kamigame.jp/wo-long/page/255871929905338927.html','日语 · 2025-03-06','朱雀の性能と解放条件，第一项术系异文'],
+ journey:['游民星空 · 同行',guideCN+'22.shtml','简中 · 2023-03-02','第三节，救出甄宓后的同行者'],
+ first:['游民星空 · 第三节',guideCN+'23.shtml','简中 · 2023-03-02','恶宦终伏诛，首领战末尾的解锁提示'],
+ rescue:['游民星空 · 濮阳救援',guideCN+'52.shtml','简中 · 2023-03-02','濮水烽烟起开场，援救被困的夏侯惇'],
+ fourth:['游民星空 · 第五节',guideCN+'55.shtml','简中 · 2023-03-02','濮水烽烟起，首领战前后与追加加护'],
+ oath:['攻略データ · 第三节','https://dswiipspwikips3.jp/game-walkthroughs/wo-long-fallen-dynasty/missions/chapter3-3.html','日语 · 2024-10-29','王朝の澱み，关底奖励与结义成就'],
+ oath2:['攻略データ · 第五节','https://dswiipspwikips3.jp/game-walkthroughs/wo-long-fallen-dynasty/missions/chapter5-1.html','日语 · 2023-05-09','水都に潜む暗流，首领战结尾的加护'],
+ palace:['《后汉书·何进传》',textCN+'後漢書/卷69','古汉语 · 维基文库','卷六十九，何苗、袁绍屯兵朱雀阙下'],
+ eye:['《三国志·夏侯惇传》',textCN+'三國志/卷09','古汉语 · 维基文库','卷九，太祖自徐州还段，左目负伤'],
+ tailFeathers:['《梦溪笔谈》卷七','https://zh.wikisource.org/wiki/夢溪筆談_(四庫全書本)/卷07','古汉语 · 四库全书本','四方取象段，沈括讨论朱鸟的喙、嗉、翼和尾'],
+ four:['故宫博物院 · 四神',four,'简中 · 馆方词条','四方、五行与守护寓意'],
+ stars:['故宫博物院 · 四神将',mansions,'简中 · 馆方词条','南方朱雀七宿的次序'],
+ well:['北京警察博物馆 · 戒火东井陶井栏',well,'简中 · 馆方说明','东汉陶井栏复制品，前壁图案与东井释义']
+}
+function doc(key){
+  if(extraDocs[key])return extraDocs[key]
+  const s=sources[key]
+  return [s.title,s.url,s.language+' · '+s.edition,s.locator]
+}
+const cite=(key,label)=>ext(doc(key)[1],label||doc(key)[0])
+const dChapters=[
+ ['obtain','获取方式','获取'],['skills','战斗能力','战斗'],['favor','神兽加护','加护'],['story','故事背景','故事'],
+ ['myth','神话原型','原型'],['patches','官方调整','调整'],['refs','资料来源','来源']
+]
+const dNav=`<div class="path chapters" role="navigation" aria-label="朱雀章节">
+ <a href="#D/list">${icon('back')}神兽图鉴</a>
+ <div>${dChapters.map(([id,label,short])=>`<button data-jump="${id}" aria-label="${label}"><span>${label}</span><i>${short}</i></button>`).join('')}</div></div>`
+const dUnlock=`<details class="unlock"><summary>首次获得 <b>第三节 · 恶宦终伏诛</b></summary>
+ <p>击败张让后获得朱雀。在牙旗选择「备战 → 变更神兽」即可装备。</p>
+ <div>${ext('http://127.0.0.1:4173/#type=field&id='+z.field,'战场详情')} ${cite('first','流程攻略')}</div></details>
+ <details class="unlock"><summary>追加加护 <b>第五节 · 濮水烽烟起</b></summary>
+ <p>击败夏侯惇后解锁第四项加护。绝技命中时获得威力提升。</p>
+ <div><button class="external" data-jump="favor">查看加护 ↓</button> ${cite('fourth','流程攻略')}</div></details>`
+const pads={'键鼠':['Z','X'],'PS':['△ + ○','□ + ×'],'Xbox':['Y + B','X + A']}
+let controller='键鼠'
+function combatGuide(){
+ return `<section id="skills" tabindex="-1">
+ <div class="sectionHead"><h2>战斗能力</h2>
+ <div class="inputs" role="group" aria-label="查看不同平台的默认按键"><small>默认按键</small>${Object.keys(pads).map(key=>`<button data-pad="${key}" aria-pressed="${key===controller}">${key}</button>`).join('')}</div></div>
+ <div class="meter"><p>神兽量表蓄满后，可选<strong>召唤或共鸣</strong>，两者都会清空量表。</p>${videoLink}</div>
+ <div class="choices">
+ <article><div><h3>神兽召唤</h3><kbd aria-live="polite">${pads[controller][0]}</kbd></div>
+ <h4>陷入包围时，用火浪扫过四周</h4>
+ <p>火浪从你所在的位置向外扩散，能同时打到身前和身后的敌人。</p>
+ <p class="effect"><b>士气 ≥ 10</b>追加攻击。低于 10 级仍可召唤。</p></article>
+ <article><div><h3>神兽共鸣</h3><kbd aria-live="polite">${pads[controller][1]}</kbd></div>
+ <h4>准备连续进攻时，为全队附炎</h4>
+ <p>你和友军武将的武器获得炎属性。等敌人露出破绽、同伴能一起出手时再发动。</p>
+ <p class="effect"><b>共鸣期间</b>提高造成的伤害，加快异常状态累积。</p></article>
  </div>
- </section>`
-const tail=()=>`<section id="patches" tabindex="-1"><div class="sectionHead"><h2>官方调整</h2>${ref('balancecn','官方公告')}</div>
+ <details class="mechanics"><summary>怎么装备朱雀、积累神兽量表？</summary>
+ <p>在牙旗打开「备战 → 变更神兽」，选择朱雀。攻击命中、被击中、击败敌人或成功发动绝脉都能积累神兽量表。</p>
+ <p>士气影响朱雀的追加攻击。据社区资料，朱雀的召唤与共鸣不会被五行相克抵消。若改过键位，以游戏内设置为准。</p>
+ <div class="citations">${cite('flag','变更神兽')} ${cite('meter','量表规则')} ${cite('controls','操作说明')} ${cite('specs','士气与共鸣')} ${ref('beEn','五行相克')}</div></details></section>`
+}
+const favors=[
+ ['施放奇术','火术耗气降低，另有木术一说','术系分歧',`${cite('specs','Game8')}、${ref('beEn','PowerPyx')} 和 ${ref('beJa','攻略データ')} 记为火术，消耗减少 3% 至 6%。${ref('zhuqueCheck','游侠网')} 记为火术减少 20%。${cite('variant','神ゲー攻略')} 记为木术。`],
+ ['普通攻击命中','获得更多气势','增幅分歧',`${ref('beEn','PowerPyx')} 和 ${cite('specs','Game8')} 记为增加 3.5%，${ref('zhuqueCheck','游侠网')} 记为增加 8% 至 16%。`],
+ ['攻击动作中','所受气势伤害降低','减伤类型有分歧',`${cite('specs','Game8')} 和 ${ref('beEn','PowerPyx')} 记为所受气势伤害减少 3.5%。${ref('zhuqueCheck','游侠网')} 写作所受伤害减少 10%，不能据此认定体力伤害也会降低。`],
+ ['绝技命中','触发威力上升','第五节追加',`通关第五节「濮水烽烟起」后追加。${ref('beJa','攻略データ')} 和 ${cite('specs','Game8')} 都把它列为第四项。${ref('zhuqueCheck','游侠网')} 另列绝技伤害增加 8%，两种效果的触发条件不能等同。`]
+]
+const dFavor=`<section id="favor" tabindex="-1">
+ <div class="sectionHead"><h2>神兽加护</h2>${cite('specs','社区资料')}</div>
+ <p class="hint">装备朱雀后，加护随对应动作生效，无需发动召唤或共鸣。前三项为初始加护，第四项随主线解锁。</p>
+ <div id="dispute" tabindex="-1">${favors.map(([when,effect,note,detail],i)=>`<details class="favorLine"><summary><span><i>0${i+1}</i>${when}</span><strong>${effect}</strong><small>${note}</small></summary><p>${detail}</p></details>`).join('')}</div>
+ <small class="caveat"><button data-jump="dispute">展开全部加护说明</button>　各攻略的测试版本与条件不完整。配装前可在「变更神兽」中核对当前数值。</small></section>`
+function artInset(id,caption){
+ const index=gallery.findIndex(row=>row[0]===id)
+ if(!localHero||index<0)return ''
+ return `<button class="insetArt" data-gallery="${index}" aria-label="放大朱雀${gallery[index][1]}"><img src="${local[id]}" alt="朱雀 · ${gallery[index][1]}"><span>${caption} ${icon('expand')}</span></button>`
+}
+const dStory=`<section id="story" tabindex="-1">
+ <div class="sectionHead"><h2>故事背景</h2><small>展开含剧情细节</small></div>
+ <div class="chronicle">
+ ${artInset('scene','场景原画')}
+ <div><h3>从曹操到夏侯兄弟</h3>
+ <p>在《卧龙》里，与武将结义能让你获得神兽相助。朱雀初次助战与曹操有关，新的加护则要等到濮阳之战。</p>
+ <details><summary><b>第三节</b>追查妖丹，与曹操结义</summary>
+ <p>救出甄宓后，袁绍护送她离开。你与曹操继续追查妖丹，深入张让府邸。击败张让后，你与曹操结义，朱雀也从此能为你助战。</p>
+ <aside><b>史书里的「朱雀」</b>《后汉书·何进传》写到何苗、袁绍领兵讨伐宦官，曾在朱雀阙下驻军。这里的「朱雀」是宫阙名，和游戏中出现的神兽同名。</aside>
+ <div class="citations">${ext('http://127.0.0.1:4173/#type=person&id=cao','曹操档案')} ${cite('oath','结义与朱雀')} ${cite('palace')}</div></details>
+ <details><summary><b>第五节</b>濮阳城中的一箭</summary>
+ <p>夏侯惇孤军深入，被困濮阳。你和夏侯渊进城救他，却发现他被带有魔气的箭射中眼睛，已经失去神志。你不得不与他交手，击败他后才将他唤醒。朱雀也在此时多了一项加护，让绝技命中后能提升威力。</p>
+ <aside><b>史书里的眼伤</b>《三国志》记载，夏侯惇跟随曹操征讨吕布时，被流矢射伤左眼。游戏保留了这处眼伤，又让箭上的魔气引出了这场战斗。</aside>
+ <div class="citations">${cite('rescue','入城救援')} ${cite('fourth','夏侯惇之战')} ${cite('eye')}</div></details></div>
+ </div></section>`
+const dMyth=`<section id="myth" tabindex="-1">
+ <div class="sectionHead"><h2>神话原型</h2><small>四象　 /　 南方</small></div>
+ <article class="lead">
+ <h3>朱雀，南方的守护神</h3>
+ <p>朱雀是中国古代四象之一，与青龙、白虎、玄武分守四方。古人将南方七宿连成鸟形，称作「朱鸟」。《淮南子·天文训》把朱鸟与南方、夏季和火写在一起。《卧龙》里的朱雀属火，召唤时向四周放出火浪，也呼应了这层联系。</p>
+ <div class="citations">${cite('four')} ${cite('stars')} ${ref('sky')}</div></article>
+ <div class="feathers">${artInset('sketch','造型设定')}
+ <article><small>从游戏造型看古人的疑问</small><h3>朱雀就是凤凰吗？</h3>
+ <p>${localHero&&local.sketch?'画中的朱雀拖着长长的尾羽，弯出一道弧线。':''}宋代沈括记下过把朱鸟看作凤鸟的说法，却恰好对尾巴起了疑心。</p>
+ <p>他在《梦溪笔谈》里写道，南方七宿有喙、有嗉、有翼，偏偏看不见尾巴。他由此猜想，古人取象的会不会是鹌鹑？单凭长尾和羽色，很难断定古人说的朱鸟就是凤凰。</p>
+ ${cite('tailFeathers','沈括《梦溪笔谈》卷七')}</article></div>
+ <div class="lodges"><span>南方七宿</span><ol aria-label="南方七宿，按次序排列">${[...'井鬼柳星张翼轸'].map((x,i)=>`<li>${x}<small>${['','','鸟喙','鸟颈','嗉囊','飞羽',''][i]}</small></li>`).join('')}</ol></div>
+ <div class="essay">
+ <article><small>星宿　 /　 天官书</small><h3>从鸟喙到双翼</h3>
+ <p>《史记·天官书》把这片天空叫作「南宫朱鸟」。书中的「七星」就是上图的星宿，对应鸟颈，翼宿则对应飞羽。《索隐》又引《尔雅》解释，柳是鸟喙，张是储存食物的嗉囊。</p>${ref('southSky','《史记·天官书》及《索隐》')}</article>
+ <article><small>器物　 /　 东汉</small><h3>属火的朱雀，为什么在救火图里？</h3>
+ <p>北京警察博物馆展出的一件东汉陶井栏复制品上，朱雀站在提水救火的人身旁。七宿之首的井宿又叫「东井」。按馆方的解释，人们在属火的朱雀身上找到一口天井，寄托了以水制火的愿望。</p>${cite('well')}</article>
+ </div></section>`
+const books=[
+ ['操作与战斗',['controls','meter','flag','specs','beEn','videoBase']],
+ ['加护与分歧',['beJa','bePhase','variant','zhuqueCheck']],
+ ['战场与结义',['journey','first','oath','rescue','fourth','oath2']],
+ ['史书与神话',['palace','eye','sky','southSky','tailFeathers','four','stars','well']],
+ ['形象与属性',z.refs.identity.filter(k=>!['beJa','beEn','bePhase'].includes(k))]
+]
+const dEnd=`<section id="patches" tabindex="-1"><div class="sectionHead"><h2>官方调整</h2>${ref('balancecn','Team NINJA 公告')}</div>
+ <div class="patchRow"><b>Ver. ${z.balance.version}</b><time>${z.balance.date}</time><span>神兽召唤释放的羽毛数量增加。</span></div></section>
+ <section id="refs" tabindex="-1"><div class="sectionHead"><h2>资料来源</h2><small>按主题查阅</small></div>
+ <p class="hint">操作依据完全版官方说明书。关卡与加护参考玩家攻略，尚未实机复核。攻略日期为文章发布或更新日期。</p>
+ ${books.map(([name,keys])=>`<details><summary>${name}</summary>${keys.map(key=>`<div class="record">${cite(key)} <small>${doc(key)[2]}<br>${doc(key)[3]}</small></div>`).join('')}</details>`).join('')}
+ ${localHero?`<details><summary>朱雀画集与立绘</summary>${gallery.map((item,i)=>`<div class="record"><button class="external" data-gallery="${i}">${artLabel(item)} ⤢</button><small>${item[3]}</small></div>`).join('')}<p><small>原画仅供本机预览。${local.backdrop?'横幅的城景来自 art_040.png，仅作装饰。':''}场景原画不对应特定剧情节点。</small></p></details>`:'<small>本站插画为 AI 神话示意。</small>'}
+ </section>
+ <footer><button data-peek="xiezhi">同为火行 · 獬豸 →</button>${ext('http://127.0.0.1:4173/#view=beasts&compare=1&pick=zhuque,xiezhi','对比朱雀与獬豸')}</footer>`
+function highlightChapter(){
+ if(mode!=='D'||page!=='zhuque')return
+ const edge=$('.chapters').getBoundingClientRect().bottom+24
+ const active=dChapters.filter(([key])=>document.getElementById(key).getBoundingClientRect().top<=edge).at(-1)
+ const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2
+ const key=atEnd?(document.activeElement.id==='patches'?'patches':'refs'):active?.[0]
+ for(const btn of document.querySelectorAll('.chapters button')){
+  if(btn.dataset.jump===key)btn.setAttribute('aria-current','location')
+  else btn.removeAttribute('aria-current')
+ }
+}
+addEventListener('scroll',highlightChapter,{passive:true})
+new ResizeObserver(([entry])=>{
+ document.body.style.setProperty('--bar-height',entry.target.offsetHeight+'px')
+ highlightChapter()
+}).observe($('#bar'))
+const comparisonTail=()=>`<section id="patches" tabindex="-1"><div class="sectionHead"><h2>官方调整</h2>${ref('balancecn','官方公告')}</div>
  <p><b>Ver. ${z.balance.version}</b>　<small>${z.balance.date}</small>　${z.balance.summary}</p></section>
  <section id="refs" tabindex="-1"><div class="sectionHead"><h2>资料来源</h2></div>
  <p id="dispute" tabindex="-1"><b>加护分歧</b>　${z.note}</p>
  ${[['形象与属性',z.refs.identity],['首次获得',z.refs.unlock],['召唤与共鸣',['beManual',...z.refs.summon]],['加护摘选',z.refs.favor],['神话原型',[z.book,'southSky']]].map(([s,keys])=>`<details><summary>${s}</summary>${keys.map(k=>`<div>${ref(k)} <small>${sources[k].language} · ${sources[k].edition}</small></div>`).join('')}</details>`).join('')}
- ${mode==='D'?'<details><summary>四象与汉代图像</summary><div>'+ext(four,'故宫博物院 · 四神')+'</div><div>'+ext(mansions,'故宫博物院 · 四神将')+'</div><div>'+ext(well,'北京警察博物馆 · 戒火东井陶井栏')+'</div></details>':''}
- ${mode==='D'&&localHero?`<details><summary>朱雀画集与立绘</summary>${local.backdrop?'<div><small>横幅以游戏立绘叠加画集城景（art_040.png）。背景仅作装饰，不指代获取战场。</small></div>':''}${gallery.map((item,i)=>`<div><button class="external" data-gallery="${i}">${artLabel(item)}　⤢</button>　<small>${item[3]}</small></div>`).join('')}</details>`:''}
- <p><small>玩法按社区资料整理，尚待实机验证。${mode==='D'&&localHero?'原画及立绘来自本机素材库，仅作本地预览。':'本站插画为 AI 神话示意。'}演示链接为玩家视频，版本未知。</small></p></section>
+ <p><small>玩法按社区资料整理，尚待实机验证。本站插画为 AI 神话示意。演示链接为玩家视频，版本未知。</small></p></section>
  <footer><button data-peek="xiezhi">同为火行 · 獬豸 →</button>${ext('http://127.0.0.1:4173/#view=beasts&compare=1&pick=zhuque,xiezhi','在原站对比两只神兽')}</footer>`
 function detail(){
+  if(mode==='D'){
+    main.innerHTML=`<div class="wrap dossier">${dNav}${panorama()}${combatGuide()}${dFavor}${dStory}${dMyth}${dEnd}</div>`
+    return
+  }
   const head=mode==='A'?`<div class="hero">${picture}<div class="inscription">${title}<p>${short.zhuque}</p><button data-jump="skills">查阅能力 ↓</button></div></div>
   <div class="ribbon">${unlock}</div>${myth}${abilities}`:mode==='B'?
   `<div class="spread"><aside>${picture}${title}${unlock}${mythLink}</aside><div class="quick">${abilities}<div class="decision"><b>实战选择</b><p>${z.tip}</p></div></div></div>${myth}`:
-  mode==='D'?`${panorama()}${abilities}${expandedMyth}`:
   `<div class="folio">${picture}<div class="intro">${title}${summary}${unlock}${mythLink}</div></div>${abilities}${myth}`
-  main.innerHTML=`<div class="wrap dossier">${tinyNav.replace('#scheme/','#'+mode+'/')}${head}${tail()}</div>`
+  main.innerHTML=`<div class="wrap dossier">${tinyNav.replace('#scheme/','#'+mode+'/')}${head}${comparisonTail()}</div>`
 }
 function render(){
   if(modal.open)modal.close()
@@ -187,11 +315,13 @@ function render(){
   else if(page==='list')list()
   else detail()
   window.scrollTo(0,page==='list'&&mode!=='all'?listScroll:0)
-  if(page==='zhuque'&&mode!=='all'&&['skills','myth','patches','refs','dispute'].includes(anchor)){
+  if(page==='zhuque'&&mode!=='all'&&['skills','myth','patches','refs','dispute',...(mode==='D'?['story','favor','obtain']:[])].includes(anchor)){
     const section=document.getElementById(anchor)
+    if(mode==='D'&&anchor==='dispute')section.querySelectorAll('details').forEach(row=>row.open=true)
     section.focus({preventScroll:true})
     section.scrollIntoView()
   }
+  highlightChapter()
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button')
@@ -201,11 +331,19 @@ document.addEventListener('click',e=>{
   if(d.art!==undefined)return showArtwork(Number(d.art))
   if(d.gallery!==undefined)return openGallery(Number(d.gallery))
   if(d.zoom!==undefined&&mode==='D'&&localHero)return openGallery()
+  if(d.pad){
+    controller=d.pad
+    document.querySelectorAll('[data-pad]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.pad===controller))
+    document.querySelectorAll('.choices kbd').forEach((key,i)=>key.textContent=pads[controller][i])
+    return
+  }
   if(d.jump){
     if(mode==='D')history.replaceState(null,'',route(mode,page)+'/'+d.jump)
     const block=document.getElementById(d.jump)
+    if(mode==='D'&&d.jump==='dispute')block.querySelectorAll('details').forEach(row=>row.open=true)
     block.focus({preventScroll:true})
     block.scrollIntoView({block:'start'})
+    highlightChapter()
     block.animate([{backgroundColor:'rgba(204,154,70,.22)'},{backgroundColor:'transparent'}],{duration:1100})
   }else if(d.zoom!==undefined)popup(`${img(z)}<p>朱雀　·　AI 神话示意插画　 ${ref('artzhuque','查看游戏图鉴')}</p>`,true)
   else if(d.phase!==undefined){filter=d.phase;paint()}
