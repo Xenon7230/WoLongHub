@@ -72,10 +72,12 @@ const gallery=[
   ['sketch','造型设定','数字画集','art_132.png'],
   ['scene','场景原画','数字画集','art_005.png']
 ].filter(([id])=>local[id])
+const artLabel=([,name,source])=>source+'/'+name
+const thumbLabel=item=>item[0]==='flight'?artLabel(item):item[1]
 const localHero=local.flight
 function cover(b){
   if(b!==z||!localHero)return img(b)
-  return `<img class="nativeCover" src="${localHero}" alt="朱雀 · 数字画集游戏立绘">`
+  return `<img class="nativeCover" src="${localHero}" alt="朱雀 · ${artLabel(gallery[0])}">`
 }
 function panorama(){
   const crest=local.crest?`<img class="crest" src="${local.crest}" alt="朱雀纹章">`:''
@@ -93,17 +95,18 @@ function panorama(){
 let currentArt=0
 function showArtwork(index){
   currentArt=(index+gallery.length)%gallery.length
-  const [id,name,source]=gallery[currentArt]
+  const [id]=gallery[currentArt]
+  const label=artLabel(gallery[currentArt])
   const photo=$('.artstage img')
   photo.src=local[id]
-  photo.alt='朱雀 · '+name
+  photo.alt='朱雀 · '+label
   photo.className=id
-  $('.caption').textContent=source+'　/　'+name+'　 '+(currentArt+1)+' / '+gallery.length
+  $('.caption').textContent=label+'　 '+(currentArt+1)+' / '+gallery.length
   modal.querySelectorAll('[data-art]').forEach((item,i)=>item.setAttribute('aria-pressed',i===currentArt))
 }
 function openGallery(index=0){
   popup(`<div class="artstage"><img alt=""></div><div class="caption" aria-live="polite"></div>
-    <div class="film">${gallery.map(([id,name],i)=>`<button data-art="${i}" aria-label="${name}"><img src="${local[id]}" alt=""><span>${name}</span></button>`).join('')}</div>`,true)
+    <div class="film">${gallery.map((item,i)=>`<button data-art="${i}" aria-label="${thumbLabel(item)}"><img src="${local[item[0]]}" alt=""><span>${thumbLabel(item)}</span></button>`).join('')}</div>`,true)
   showArtwork(index)
 }
 modal.addEventListener('keydown',e=>{
@@ -160,7 +163,7 @@ const tail=()=>`<section id="patches" tabindex="-1"><div class="sectionHead"><h2
  <p id="dispute" tabindex="-1"><b>加护分歧</b>　${z.note}</p>
  ${[['形象与属性',z.refs.identity],['首次获得',z.refs.unlock],['召唤与共鸣',['beManual',...z.refs.summon]],['加护摘选',z.refs.favor],['神话原型',[z.book,'southSky']]].map(([s,keys])=>`<details><summary>${s}</summary>${keys.map(k=>`<div>${ref(k)} <small>${sources[k].language} · ${sources[k].edition}</small></div>`).join('')}</details>`).join('')}
  ${mode==='D'?'<details><summary>四象与汉代图像</summary><div>'+ext(four,'故宫博物院 · 四神')+'</div><div>'+ext(mansions,'故宫博物院 · 四神将')+'</div><div>'+ext(well,'北京警察博物馆 · 戒火东井陶井栏')+'</div></details>':''}
- ${mode==='D'&&localHero?`<details><summary>朱雀画集与立绘</summary>${local.backdrop?'<div><small>横幅以游戏立绘叠加画集城景（art_040.png）。背景仅作装饰，不指代获取战场。</small></div>':''}${gallery.map(([,name,source,file],i)=>`<div><button class="external" data-gallery="${i}">${source} · ${name}　⤢</button>　<small>${file}</small></div>`).join('')}</details>`:''}
+ ${mode==='D'&&localHero?`<details><summary>朱雀画集与立绘</summary>${local.backdrop?'<div><small>横幅以游戏立绘叠加画集城景（art_040.png）。背景仅作装饰，不指代获取战场。</small></div>':''}${gallery.map((item,i)=>`<div><button class="external" data-gallery="${i}">${artLabel(item)}　⤢</button>　<small>${item[3]}</small></div>`).join('')}</details>`:''}
  <p><small>玩法按社区资料整理，尚待实机验证。${mode==='D'&&localHero?'原画及立绘来自本机素材库，仅作本地预览。':'本站插画为 AI 神话示意。'}演示链接为玩家视频，版本未知。</small></p></section>
  <footer><button data-peek="xiezhi">同为火行 · 獬豸 →</button>${ext('http://127.0.0.1:4173/#view=beasts&compare=1&pick=zhuque,xiezhi','在原站对比两只神兽')}</footer>`
 function detail(){
