@@ -35,7 +35,12 @@ const base=process.argv[2]||'http://127.0.0.1:4174/'
      await l('dialog[open]').waitFor()
      if(m==='D'&&await l('.flight').count()){
        const photos=await l('.film button').count()
-       assert.ok(photos>=1)
+       const labels=await l('.film button').allTextContents()
+       assert.equal(labels[0],'游戏立绘')
+       assert.equal(new Set(labels).size,photos)
+       assert.ok(photos<=3)
+       assert.equal(await l('.film img[src="portrait.png"]').count(),0)
+       assert.equal(await l('.film button:first-child img').getAttribute('src'),await l('.flight .nativeCover').getAttribute('src'))
        for(let i=0;i<photos;i++){
          await l('[data-art]').nth(i).click()
          await l('.artstage img').evaluate(im=>im.decode())

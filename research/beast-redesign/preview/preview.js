@@ -68,15 +68,14 @@ function peek(b){
 }
 const local=window.localZhuque||{}
 const gallery=[
-  ['flight','展翼原画','数字画集','art_131.png'],
+  ['flight','游戏立绘','数字画集','art_131.png'],
   ['sketch','造型设定','数字画集','art_132.png'],
-  ['portrait','游戏立绘','神兽立绘','still_shinjyu_SUZAKU.png'],
   ['scene','场景原画','数字画集','art_005.png']
 ].filter(([id])=>local[id])
 const localHero=local.flight
 function cover(b){
   if(b!==z||!localHero)return img(b)
-  return `<img class="nativeCover" src="${localHero}" alt="朱雀 · 数字画集展翼原画">`
+  return `<img class="nativeCover" src="${localHero}" alt="朱雀 · 数字画集游戏立绘">`
 }
 function panorama(){
   const crest=local.crest?`<img class="crest" src="${local.crest}" alt="朱雀纹章">`:''
@@ -161,7 +160,7 @@ const tail=()=>`<section id="patches" tabindex="-1"><div class="sectionHead"><h2
  <p id="dispute" tabindex="-1"><b>加护分歧</b>　${z.note}</p>
  ${[['形象与属性',z.refs.identity],['首次获得',z.refs.unlock],['召唤与共鸣',['beManual',...z.refs.summon]],['加护摘选',z.refs.favor],['神话原型',[z.book,'southSky']]].map(([s,keys])=>`<details><summary>${s}</summary>${keys.map(k=>`<div>${ref(k)} <small>${sources[k].language} · ${sources[k].edition}</small></div>`).join('')}</details>`).join('')}
  ${mode==='D'?'<details><summary>四象与汉代图像</summary><div>'+ext(four,'故宫博物院 · 四神')+'</div><div>'+ext(mansions,'故宫博物院 · 四神将')+'</div><div>'+ext(well,'北京警察博物馆 · 戒火东井陶井栏')+'</div></details>':''}
- ${mode==='D'&&localHero?`<details><summary>朱雀画集与立绘</summary>${local.backdrop?'<div><small>横幅以展翼原画叠加画集城景（art_040.png）。背景仅作装饰，不指代获取战场。</small></div>':''}${gallery.map(([,name,source,file],i)=>`<div><button class="external" data-gallery="${i}">${source} · ${name}　⤢</button>　<small>${file}</small></div>`).join('')}</details>`:''}
+ ${mode==='D'&&localHero?`<details><summary>朱雀画集与立绘</summary>${local.backdrop?'<div><small>横幅以游戏立绘叠加画集城景（art_040.png）。背景仅作装饰，不指代获取战场。</small></div>':''}${gallery.map(([,name,source,file],i)=>`<div><button class="external" data-gallery="${i}">${source} · ${name}　⤢</button>　<small>${file}</small></div>`).join('')}</details>`:''}
  <p><small>玩法按社区资料整理，尚待实机验证。${mode==='D'&&localHero?'原画及立绘来自本机素材库，仅作本地预览。':'本站插画为 AI 神话示意。'}演示链接为玩家视频，版本未知。</small></p></section>
  <footer><button data-peek="xiezhi">同为火行 · 獬豸 →</button>${ext('http://127.0.0.1:4173/#view=beasts&compare=1&pick=zhuque,xiezhi','在原站对比两只神兽')}</footer>`
 function detail(){

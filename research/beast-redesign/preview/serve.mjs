@@ -18,7 +18,6 @@ const localArt={
   backdrop:['01_数字画集/art_040.png','17c08c2fb12e282012485ef48d0504954d2877d10eab71ac8aa2d9eef85fe8ba'],
   flight:['01_数字画集/art_131.png','09d86b1a910f2c345facbc08449471d8b502c9c80fdec26abdc93299f71fc4b5'],
   sketch:['01_数字画集/art_132.png','9afe550b5c06423fa5c79211acaa9a698e747d600fadf43aeec70368902d1039'],
-  portrait:['21_神兽立绘/still_shinjyu_SUZAKU.png','1c26b6033fe13b2eb354e440065f595e77b4afac0aaebdef7b21e13507d2ca85'],
   scene:['01_数字画集/art_005.png','673b0f8a9c52948293cdf02573c200a88da2bde3cbde6fb9c3fa2fd263f22dc4'],
   crest:['05_神兽/01_06_icon_shinjyu_04.png','36b72597c905d14fb9b3bac97180a8e4dbe29d0d70a0f21cebe13d71fbfe1505'],
   fire:['22_五行与参数/01_icon_element_0002.png','8061067d515e2cdff69865909b1aa790ce8f376c1a427b500b065c5d83ad38d8']
