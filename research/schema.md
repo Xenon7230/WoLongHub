@@ -6,7 +6,14 @@
 - combat、world、goals 为 UTF-8 竖线分隔文件。首行列名。每行一个实体，id 仅限小写英文起始的字母数字连字符，zh/en 为术语，scope 为本篇、DLC1–3 或进阶的索引分组，version 为证据版本，summary 为自写短释义，links 由逗号分开的“关系:目标ID”组成，sources 为空格分隔的来源键，note 为分歧和限制。禁用字段内换行、竖线和 HTML。反向引用按目标动态计算。部分收集目标沿用公告分组，不能据此推断购买资格。成就与相关人物分别计数。
 - spells 按中文目录、日语术名及效果、英语术名及效果三方定位。jp 与 pp 分开记录门槛，分别对应 Game8 与 PowerPyx，extra 补充资料键。role 是编辑按效果归纳的用途，非官方分类。检索中文名用 cn，门槛用 jp、pp，官方中英名补证见额外来源。两份相符的原始页面必须来自不同发布方，人工排除转载。若两数不一致，编译拒绝发布，原始分歧留在 research 复查。另有争议则填写 note，使 cost 为 null。严禁以空值代替 0。
 - scripts/compile.mjs 规范化空白与 NFC，核对列数、主键、双语来源、HTTPS、关系、属性和五行方向，将结果写到 dist/catalog.json。顶层 schema=1，game=wolong-1，sources、entities 供本地只读查询。输入包、产物与变动一起入 Git。改包后依次运行 npm run data:build、npm test、npm run data:check。核对差异后提交。规则无法证明原文真实性，仍需逐项打开证据。
-- official 表示官方明载。community-verified 表示日英两家独立编辑来源的资料复核，不能推断双方独立实测。community-pending 不参与求解。官方文本有出入时在 note 公开列出，不判断分歧字段。游戏内观察、控制实验 experiment、假设 hypothesis 和未审社区线索只在 research 保存，先增加平台、版本、步骤、样本、反例、审阅字段与 UI 再考虑上线。
+- official 表示官方明载。community-verified 表示不同发布主体的独立资料复核，不能推断双方独立实测。community-pending 不参与求解。官方文本有出入时在 note 公开列出，不判断分歧字段。游戏内观察、控制实验 experiment、假设 hypothesis 和未审社区线索只在 research 保存，先增加平台、版本、步骤、样本、反例、审阅字段与 UI 再考虑上线。
+
+## 神兽档案
+
+- `data/beast-sources.json` 与原来源表合并，重复键拒绝构建。先登记来源再写 `data/beasts.json`。一条神兽档案对应唯一 id，已有官方摘要照原样保留。附加档案按字段组列证据，原摘要的 official 限于摘要。新增本篇摘要取自两份独立攻略的共同记载。
+- refs.identity 核对名称与五行，refs.summon 核对召唤、士气变化和共鸣，refs.favor 核对加护摘选，refs.unlock 核对获取线索。每组至少两个不同发布方和网址。人工检查同源转载，独立性不能仅凭域名断定。待查项用 null 和 note，差异不参与判断。balance 只收录有明确版本的官方调整，中英双语互校属于同一来源。
+- field 指向已有同范围战场，按引用生成反向关系。book 指向古籍原文或类书的引文，story 是对读。tags 和 tip 是便于选择的归纳，均不参与数值计算。对比只展示玩家选择的两至四个不同神兽，可分享链接。
+- media 是外部参考网页列表。source 引用具有 mediaType 的已登记来源，视频的 start 为作者给出的章节起点秒数。展示页只渲染普通链接，且不将演示或画集作为玩法依据。beCn 原有的简中名称目录也用作麒麟图鉴入口。插画保留在 dist，素材来历及替换方式见[专题记录](beasts.md)。
 
 ## 一代规则
 
