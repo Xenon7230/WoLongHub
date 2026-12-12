@@ -24,16 +24,16 @@ function header(){
 function overview(){
   main.innerHTML=`<div class="wrap"><div class="overTitle"><div><div class="kicker">WOLONGHUB　 /　 设计评审</div>
   <h1>神兽图鉴 <span>·</span> ${page==='list'?'列表页':'朱雀篇'}</h1></div><p>选择一版进入体验，顶部可随时切换。</p></div>
-  <a class="feature" href="${route('D',page)}">${img(z)}<div><small>本轮方案</small><h2>D　暗金典藏</h2></div><span>暗金画面 · 图文并列 · 原型先总览后分述</span>${icon('go')}</a>
+  <a class="feature" href="${route('D',page)}">${cover(z)}<div><small>本轮方案</small><h2>D　暗金典藏</h2></div><span>暗金横幅 · 玩法速查 · 原型总览</span>${icon('go')}</a>
   <div class="overGrid">${Object.entries(schemes).filter(([m])=>m!=='D').map(([m,title])=>`<a class="sample" href="${route(m,page)}">
    <div><b>${m}</b><h2>${title}</h2>${icon('go')}</div><img src="${art(m+'-'+page+'.jpg')}" alt="${title}首屏预览">
    <p>${aim[m]}</p></a>`).join('')}</div>
-   <div class="overFoot"><span>四版共用现有 AI 示意插画与档案</span>${link('all',page==='list'?'zhuque':'list',page==='list'?'对照朱雀详情 →':'对照图鉴列表 →')}</div></div>`
+   <div class="overFoot"><span>${localHero?'D 版朱雀使用本机画集，其他预览保留 AI 示意插画':'四版共用现有 AI 示意插画与档案'}</span>${link('all',page==='list'?'zhuque':'list',page==='list'?'对照朱雀详情 →':'对照图鉴列表 →')}</div></div>`
 }
 function list(){
   main.innerHTML=`<div class="wrap library">
   <div class="shelf"><div><div class="kicker">WO LONG　 /　 DIVINE BEASTS</div><h1>神兽图鉴</h1></div>
-  <small>本篇与三部 DLC　 ·　 AI 神话示意插画</small></div>
+  <small>本篇与三部 DLC　 ·　 ${mode==='D'&&localHero?'朱雀为画集原画，其余为 AI 示意':'AI 神话示意插画'}</small></div>
   <div class="controls"><label>${icon('search')}<input aria-label="查找神兽" type="search" placeholder="查名称、特性或战场"></label>
   <div class="phases">${['',...Object.keys(phase),'unknown'].map(k=>`<button data-phase="${k}">${phase[k]||(!k?'全部':'待核')}</button>`).join('')}</div>
   <select aria-label="选择篇章"><option value="">全部篇章</option>${Object.entries(scope).map(([k,s])=>`<option value="${k}">${s}</option>`).join('')}</select>
@@ -52,7 +52,7 @@ function paint(){
   const cards=items.map(b=>{
     const name=`<div class="cardName"><h2>${b.zh}</h2><small>${b.en}</small></div>`
     const inner=mode==='B'?`<div class="rowTitle">${img(b)}${name}</div>${attr(b)}<span>${chap(b)}</span><span>${short[b.id]}</span><span>${b.resonate?.split(' · ')[0]||'待核'}</span><span>${b.favor.split('。')[0]}</span>`:
-    `${img(b)}<div class="cardText"><div>${name}${attr(b)}</div><p>${short[b.id]}</p><small>${scope[b.scope]}${b.scope==='本篇'?' · '+chap(b):''}</small>${icon('go')}</div>`
+    `${mode==='D'?cover(b):img(b)}<div class="cardText"><div>${name}${attr(b)}</div><p>${short[b.id]}</p><small>${scope[b.scope]}${b.scope==='本篇'?' · '+chap(b):''}</small>${icon('go')}</div>`
     return b===z?`<a class="entry" href="${route(mode,'zhuque')}">${inner}</a>`:`<button class="entry" data-peek="${b.id}" aria-label="速览${b.zh}">${inner}</button>`
   }).join('')
   $('#results').innerHTML=items.length?`${mode==='B'?'<div class="rowLabels"><span>神兽</span><span>五行</span><span>获取进度</span><span>召唤特性</span><span>共鸣</span><span>加护摘选</span></div>':''}<div class="cards">${cards}</div>`:
@@ -66,6 +66,53 @@ function popup(content,full=false){
 function peek(b){
   popup(`${img(b)}<div class="peek"><small>AI 神话示意插画</small><h2>${b.zh}　${attr(b)}</h2><p>${b.summon}</p><p>共鸣　${b.resonate||'效果待核'}</p><p>加护摘选　${b.favor}</p><details><summary>获取线索 · 含关卡信息</summary>${b.unlock}</details>${ext('http://127.0.0.1:4173/#view=beasts&id='+b.id,'打开现有完整档案')}</div>`)
 }
+const local=window.localZhuque||{}
+const gallery=[
+  ['flight','展翼原画','数字画集','art_131.png'],
+  ['sketch','造型设定','数字画集','art_132.png'],
+  ['portrait','游戏立绘','神兽立绘','still_shinjyu_SUZAKU.png'],
+  ['scene','场景原画','数字画集','art_005.png']
+].filter(([id])=>local[id])
+const localHero=local.flight
+function cover(b){
+  if(b!==z||!localHero)return img(b)
+  return `<img class="nativeCover" src="${localHero}" alt="朱雀 · 数字画集展翼原画">`
+}
+function panorama(){
+  const crest=local.crest?`<img class="crest" src="${local.crest}" alt="朱雀纹章">`:''
+  const fire=local.fire?`<img src="${local.fire}" alt="">`:''
+  const heading=`<div class="naming"><div class="kicker">卧龙　 /　 神兽</div>
+    <div class="calligraphy"><h1>朱雀</h1>${crest}</div><em>Zhuque</em>
+    <span class="element fire">${fire}火行</span></div>`
+  const layer=localHero?`<button class="plate flight" data-zoom aria-label="打开朱雀原画图集，共 ${gallery.length} 张">
+    ${local.backdrop?`<img class="mist" src="${local.backdrop}" alt="">`:''}${cover(z)}
+    <span>${icon('grid')} 画集原图 · ${gallery.length} 张</span><i>${icon('expand')}</i></button>`:picture
+  return `<div class="hero">${layer}
+    <div class="inscription">${heading}<p>${short.zhuque}</p><button data-jump="skills">查阅能力 ↓</button></div>
+    </div><div class="ribbon">${unlock}</div>`
+}
+let currentArt=0
+function showArtwork(index){
+  currentArt=(index+gallery.length)%gallery.length
+  const [id,name,source]=gallery[currentArt]
+  const photo=$('.artstage img')
+  photo.src=local[id]
+  photo.alt='朱雀 · '+name
+  photo.className=id
+  $('.caption').textContent=source+'　/　'+name+'　 '+(currentArt+1)+' / '+gallery.length
+  modal.querySelectorAll('[data-art]').forEach((item,i)=>item.setAttribute('aria-pressed',i===currentArt))
+}
+function openGallery(index=0){
+  popup(`<div class="artstage"><img alt=""></div><div class="caption" aria-live="polite"></div>
+    <div class="film">${gallery.map(([id,name],i)=>`<button data-art="${i}" aria-label="${name}"><img src="${local[id]}" alt=""><span>${name}</span></button>`).join('')}</div>`,true)
+  showArtwork(index)
+}
+modal.addEventListener('keydown',e=>{
+  if(!modal.querySelector('.film')||!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  showArtwork(currentArt+(e.key==='ArrowRight'?1:-1))
+  modal.querySelector('[aria-pressed="true"]').focus()
+})
 const picture=`<button class="plate" data-zoom aria-label="放大朱雀示意插画">${img(z)}<span>AI 神话示意插画</span><i>${icon('expand')}</i></button>`
 const title=`<div class="naming"><div class="kicker">卧龙　 /　 神兽</div><h1>朱雀</h1><em>Zhuque</em>${attr(z)}</div>`
 const summary=`<p class="summary">召唤时，火浪从你所在的位置向四周散开。共鸣时，为自己和同伴的攻击附加炎属性。</p>`
@@ -114,13 +161,15 @@ const tail=()=>`<section id="patches" tabindex="-1"><div class="sectionHead"><h2
  <p id="dispute" tabindex="-1"><b>加护分歧</b>　${z.note}</p>
  ${[['形象与属性',z.refs.identity],['首次获得',z.refs.unlock],['召唤与共鸣',['beManual',...z.refs.summon]],['加护摘选',z.refs.favor],['神话原型',[z.book,'southSky']]].map(([s,keys])=>`<details><summary>${s}</summary>${keys.map(k=>`<div>${ref(k)} <small>${sources[k].language} · ${sources[k].edition}</small></div>`).join('')}</details>`).join('')}
  ${mode==='D'?'<details><summary>四象与汉代图像</summary><div>'+ext(four,'故宫博物院 · 四神')+'</div><div>'+ext(mansions,'故宫博物院 · 四神将')+'</div><div>'+ext(well,'北京警察博物馆 · 戒火东井陶井栏')+'</div></details>':''}
- <p><small>玩法按社区资料整理，尚待实机验证。本站插画为 AI 神话示意。演示链接为玩家视频，版本未知。</small></p></section>
+ ${mode==='D'&&localHero?`<details><summary>朱雀画集与立绘</summary>${local.backdrop?'<div><small>横幅以展翼原画叠加画集城景（art_040.png）。背景仅作装饰，不指代获取战场。</small></div>':''}${gallery.map(([,name,source,file],i)=>`<div><button class="external" data-gallery="${i}">${source} · ${name}　⤢</button>　<small>${file}</small></div>`).join('')}</details>`:''}
+ <p><small>玩法按社区资料整理，尚待实机验证。${mode==='D'&&localHero?'原画及立绘来自本机素材库，仅作本地预览。':'本站插画为 AI 神话示意。'}演示链接为玩家视频，版本未知。</small></p></section>
  <footer><button data-peek="xiezhi">同为火行 · 獬豸 →</button>${ext('http://127.0.0.1:4173/#view=beasts&compare=1&pick=zhuque,xiezhi','在原站对比两只神兽')}</footer>`
 function detail(){
   const head=mode==='A'?`<div class="hero">${picture}<div class="inscription">${title}<p>${short.zhuque}</p><button data-jump="skills">查阅能力 ↓</button></div></div>
   <div class="ribbon">${unlock}</div>${myth}${abilities}`:mode==='B'?
   `<div class="spread"><aside>${picture}${title}${unlock}${mythLink}</aside><div class="quick">${abilities}<div class="decision"><b>实战选择</b><p>${z.tip}</p></div></div></div>${myth}`:
-  `<div class="folio">${picture}<div class="intro">${title}${summary}${unlock}${mode==='D'?'<button class="mythLink" data-jump="myth">神话原型 · 南方的守护神 '+icon('go')+'</button>':mythLink}</div></div>${abilities}${mode==='D'?expandedMyth:myth}`
+  mode==='D'?`${panorama()}${abilities}${expandedMyth}`:
+  `<div class="folio">${picture}<div class="intro">${title}${summary}${unlock}${mythLink}</div></div>${abilities}${myth}`
   main.innerHTML=`<div class="wrap dossier">${tinyNav.replace('#scheme/','#'+mode+'/')}${head}${tail()}</div>`
 }
 function render(){
@@ -148,6 +197,9 @@ document.addEventListener('click',e=>{
   if(e.target===modal||el?.classList.contains('close'))return modal.close()
   if(!el)return
   const d=el.dataset
+  if(d.art!==undefined)return showArtwork(Number(d.art))
+  if(d.gallery!==undefined)return openGallery(Number(d.gallery))
+  if(d.zoom!==undefined&&mode==='D'&&localHero)return openGallery()
   if(d.jump){
     if(mode==='D')history.replaceState(null,'',route(mode,page)+'/'+d.jump)
     const block=document.getElementById(d.jump)

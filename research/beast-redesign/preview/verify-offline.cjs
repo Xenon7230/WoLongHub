@@ -6,6 +6,7 @@ const assert=require('assert/strict')
  try{
  const p=await b.newPage({viewport:{width:1460,height:1010},offline:true})
  const problems=[]
+ assert.doesNotMatch(require('fs').readFileSync('offline.html','utf8'),/data:image\/png;base64,|卧龙素材_仅本机/)
  p.on('pageerror',e=>problems.push(e.message))
  p.on('request',r=>{if(r.url().startsWith('http'))problems.push(r.url())})
  p.setDefaultTimeout(4000)

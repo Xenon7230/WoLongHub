@@ -1,4 +1,5 @@
 // Run from any directory with Node 22.9+. This research preview is separate from dist.
+import {createHash} from 'node:crypto'
 import {createServer} from 'node:http'
 import {readFile,writeFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
@@ -12,10 +13,28 @@ const keys=new Set(['beManual','balancecn','southSky'])
 for(const b of rows){
   for(const key of [...Object.values(b.refs).flat(),b.book,...b.media.map(m=>m.source)])keys.add(key)
 }
-const records='const rows='+JSON.stringify(rows)+', sources='+JSON.stringify(Object.fromEntries(Array.from(keys,k=>[k,data.sources[k]])))+';'
+// Only these locally reviewed files may appear in the research preview.
+const localArt={
+  backdrop:['01_数字画集/art_040.png','17c08c2fb12e282012485ef48d0504954d2877d10eab71ac8aa2d9eef85fe8ba'],
+  flight:['01_数字画集/art_131.png','09d86b1a910f2c345facbc08449471d8b502c9c80fdec26abdc93299f71fc4b5'],
+  sketch:['01_数字画集/art_132.png','9afe550b5c06423fa5c79211acaa9a698e747d600fadf43aeec70368902d1039'],
+  portrait:['21_神兽立绘/still_shinjyu_SUZAKU.png','1c26b6033fe13b2eb354e440065f595e77b4afac0aaebdef7b21e13507d2ca85'],
+  scene:['01_数字画集/art_005.png','673b0f8a9c52948293cdf02573c200a88da2bde3cbde6fb9c3fa2fd263f22dc4'],
+  crest:['05_神兽/01_06_icon_shinjyu_04.png','36b72597c905d14fb9b3bac97180a8e4dbe29d0d70a0f21cebe13d71fbfe1505'],
+  fire:['22_五行与参数/01_icon_element_0002.png','8061067d515e2cdff69865909b1aa790ce8f376c1a427b500b065c5d83ad38d8']
+}
+const local=new Map()
+if(process.argv[2]!=='--offline'){
+  for(const [id,[file,sha]] of Object.entries(localArt)){
+    const bytes=await readFile(join(root,'research','卧龙素材_仅本机',file)).catch(()=>null)
+    if(bytes&&createHash('sha256').update(bytes).digest('hex')===sha)local.set(id+'.png',bytes)
+  }
+}
+const media=Object.fromEntries([...local.keys()].map(k=>[k.slice(0,-4),k]))
+const records='window.localZhuque='+JSON.stringify(media)+';const rows='+JSON.stringify(rows)+', sources='+JSON.stringify(Object.fromEntries(Array.from(keys,k=>[k,data.sources[k]])))+';'
 const assets=new Map(rows.map(b=>[b.id+'.webp',join(root,'dist',b.id+'.webp')]))
 for(const s of ['index.html','style.css','preview.js',...['A','B','C'].flatMap(m=>[m+'-list.jpg',m+'-zhuque.jpg'])])assets.set(s,join(here,s))
-const types={html:'text/html',css:'text/css',js:'text/javascript',jpg:'image/jpeg',webp:'image/webp'}
+const types={html:'text/html',css:'text/css',js:'text/javascript',jpg:'image/jpeg',webp:'image/webp',png:'image/png'}
 if(process.argv[2]==='--offline'){
   const uri={}
   for(const [k,path] of assets){
@@ -28,6 +47,12 @@ if(process.argv[2]==='--offline'){
 }else{
   const server=createServer(async(req,res)=>{
     const key=req.url.split('?')[0].slice(1)||'index.html'
+    if(local.has(key)){
+      if(!['GET','HEAD'].includes(req.method)||req.headers.host!=='127.0.0.1:'+server.address().port||
+        (req.headers['sec-fetch-site']&&!['same-origin','none'].includes(req.headers['sec-fetch-site'])))return res.writeHead(403).end()
+      res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'private, no-store','Cross-Origin-Resource-Policy':'same-origin','X-Content-Type-Options':'nosniff'})
+      return res.end(req.method==='HEAD'?undefined:local.get(key))
+    }
     if((key!=='records.js'&&!assets.has(key))||!['GET','HEAD'].includes(req.method))return res.writeHead(404).end()
     try{
       const content=key==='records.js'?records:await readFile(assets.get(key))

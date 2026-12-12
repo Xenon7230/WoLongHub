@@ -33,6 +33,19 @@ const base=process.argv[2]||'http://127.0.0.1:4174/'
     if(p==='zhuque'){
      await l('[data-zoom]').click()
      await l('dialog[open]').waitFor()
+     if(m==='D'&&await l('.flight').count()){
+       const photos=await l('.film button').count()
+       assert.ok(photos>=1)
+       for(let i=0;i<photos;i++){
+         await l('[data-art]').nth(i).click()
+         await l('.artstage img').evaluate(im=>im.decode())
+         assert.equal(await l('[data-art]').nth(i).getAttribute('aria-pressed'),'true')
+         if(i===1&&width===949)await page.screenshot({path:'D-gallery.jpg',quality:92})
+       }
+       await page.keyboard.press('ArrowRight')
+       assert.equal(await l('[data-art]').first().getAttribute('aria-pressed'),'true')
+       assert.ok(await l('dialog').evaluate(el=>el.scrollWidth<=el.clientWidth))
+     }
      await page.keyboard.press('Escape')
      await l('.unlock summary').click()
      assert.match(await l('.unlock').innerText(),/恶宦终伏诛/)

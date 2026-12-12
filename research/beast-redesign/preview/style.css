@@ -63,11 +63,11 @@ footer{border-top:1px solid var(--line);padding-top:20px;gap:20px}
 .C .skills h3:before{content:counter(item,decimal-leading-zero);font:italic 14px Georgia;color:var(--accent);margin-right:13px}
 .C .skills article{counter-increment:item}
 .A{--ink:#f8eedb;--white:#211f1a;--paper:#161512;--muted:#c5bca8;--accent:#edb977;--action:#eac489;--line:#514637;background:radial-gradient(circle at top,#34271c,#161512 760px)}
-.A .element{color:#f1cd92}.A .hero{position:relative;isolation:isolate}
-.A .plate{height:clamp(410px,43vw,560px);text-align:left}
-.A .plate img{object-position:60% 22%}
-.A .plate:after,.A .entry:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#100e0ae6,transparent 59%),linear-gradient(0deg,#100d099c,transparent 30%);pointer-events:none}
-.A .plate span,.A .plate i{z-index:1}.A .plate span{left:auto;right:56px}
+.A .element{color:#f1cd92}:is(.A,.D) .hero{position:relative;isolation:isolate}
+:is(.A,.D) .plate{height:clamp(410px,43vw,560px);text-align:left}
+:is(.A,.D) .plate img{object-position:60% 22%}
+:is(.A,.D) .plate:after,.A .entry:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#100e0ae6,transparent 59%),linear-gradient(0deg,#100d099c,transparent 30%);pointer-events:none}
+:is(.A,.D) .plate span,:is(.A,.D) .plate i{z-index:1}:is(.A,.D) .plate span{left:auto;right:56px}
 .inscription{position:absolute;top:50%;transform:translateY(-50%);left:6%;pointer-events:none}
 .inscription .naming{display:block}.inscription h1{font:clamp(78px,8.5vw,120px)/1.25 KaiTi,var(--serif);letter-spacing:12px;text-shadow:0 2px 15px #27010066}
 .inscription em{display:block;color:#f7dcae;font:16px Georgia;letter-spacing:6px;text-transform:uppercase;margin:6px 0 20px}
@@ -175,11 +175,11 @@ section{margin-top:24px}.sectionHead h2{font-size:20px}.sectionHead{padding-bott
 .essay,.B .essay{grid-template-columns:1fr;gap:20px}
 .essay h3,.A #myth .essay h3{font-size:19px}.essay p,.A .essay p{font-size:15px}
 .C #myth{padding:16px}.rule,.external,.mythLink,footer button{font-size:13px}
-.A .plate{height:clamp(360px,98vw,460px)}.A .plate img{object-position:50% top}
-.A .plate:after{background:linear-gradient(0deg,#100d09e6,transparent 70%)}
+:is(.A,.D) .plate{height:clamp(360px,98vw,460px)}:is(.A,.D) .plate img{object-position:50% top}
+:is(.A,.D) .plate:after{background:linear-gradient(0deg,#100d09e6,transparent 70%)}
 .inscription{top:auto;bottom:18px;transform:none}.inscription h1{font-size:56px}.inscription p{margin:6px 0;font-size:16px}
 .inscription em{font-size:12px;margin:4px 0}.inscription button{font-size:13px}.inscription .element{left:140px}.inscription .kicker{display:block;color:#f6dcaa}
-.A .plate span{top:8px;right:auto;left:8px;bottom:auto}
+:is(.A,.D) .plate span{top:8px;right:auto;left:8px;bottom:auto}
 .ribbon{display:block;padding:2px 12px}.ribbon .extra{border-left:0;border-top:1px solid var(--line);padding-left:0}
 .shelf{padding:20px 0 12px;display:block}.shelf h1{margin-bottom:2px}.shelf small{font-size:12px}
 .controls{gap:8px;margin-bottom:14px;padding:10px 0}
@@ -274,3 +274,55 @@ nav{gap:3px}nav a{font-size:11px;gap:3px}nav a b{font-size:13px}
 @media(max-width:358px){
 nav a{font-size:10px}nav a b{font-size:11px}.D .cardName h2{font-size:17px}
 }
+
+/* D: panoramic game artwork. Keep the image and the acquisition strip together. */
+.D .hero{border:1px solid #806040;border-bottom:0}
+.D .hero .plate{height:clamp(380px,43vw,550px)}
+.D .hero .plate:after{inset:0;border:0;background:linear-gradient(90deg,#100c09e6 0%,#170c077a 24%,transparent 51%),linear-gradient(0deg,#110b0782,transparent 24%)}
+.D .flight,.D .cards .nativeCover,.feature .nativeCover,.D .artstage{
+  background:radial-gradient(ellipse at 67% 32%,#ffda92 0%,#e69a52 14%,#af4a22 35%,#542718 61%,#1c130f 93%)}
+.D .flight .mist{width:108%;height:110%;inset:-5% -4%;filter:blur(1.1px);opacity:.67;mix-blend-mode:normal;object-position:center 34%}
+.D .flight:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 44% 61% at 69% 25%,#ffcd80a1,transparent)}
+.D .flight img.nativeCover{z-index:2;inset:0 0 auto auto;width:81%;height:auto;filter:drop-shadow(2px 9px 9px #210805b0);transform-origin:66% 36%}
+.D .hero .flight:after{z-index:3}
+.D .hero .flight span,.D .hero .flight i{z-index:4}
+.D .flight span{display:flex;align-items:center;gap:7px;padding:0 12px;height:32px}
+.D .flight span svg{width:15px;height:15px}
+.D .hero .inscription h1{font:clamp(78px,8.5vw,120px)/1.25 KaiTi,var(--serif);letter-spacing:9px}
+.D .hero .inscription em{font:16px Georgia;letter-spacing:6px;color:#f7dcae}
+.D .hero .element{display:flex;align-items:center;gap:5px;top:-5px;left:138px;background:#28131077;border:1px solid #ecae7f85;padding:2px 8px 2px 3px;color:#ffe5c2;font-size:14px}
+.D .hero .element img{width:26px;height:26px}
+.D .calligraphy{display:flex;align-items:center;gap:4px}
+.D .crest{width:clamp(52px,5vw,80px);filter:drop-shadow(1px 2px 3px #13070380)}
+.D .entry .nativeCover{object-fit:contain}
+.D .ribbon{border-color:#806040}
+.D dialog.full:has(.film){width:min(92vw,1180px);background:#211d16;border:1px solid #725438;max-height:96dvh}
+.D .artstage{height:min(65dvh,72vw);background:radial-gradient(ellipse at 58% 40%,#ac6c37,#502f1d 45%,#1f1612 90%)}
+.D .artstage img{height:100%;object-fit:contain}
+.D .artstage .sketch{background:#404040}
+.D .close{z-index:2}
+.D .caption{text-align:center;color:#f8deac;font-size:14px;margin:12px auto}
+.D .film{display:flex;justify-content:center;gap:10px;padding:0 8px 15px}
+.D .film button{width:min(20vw,110px);border:1px solid var(--line);font-size:13px;line-height:28px;color:#c3b6a2}
+.D .film button[aria-pressed=true]{border-color:#e3b168;color:#ffe3af}
+.D .film img{height:clamp(38px,7.5vh,72px);object-fit:contain;background:#3d3025}
+@media(min-width:721px) and (max-width:865px){
+  .D .flight img.nativeCover{width:90%;right:-5%;top:5%}
+}
+@media(max-width:720px){
+  .D .hero .plate{height:clamp(380px,100vw,460px)}
+  .D .hero .plate:after{background:linear-gradient(0deg,#160f0cfa 0%,#190e09bb 34%,transparent 66%)}
+  .D .hero .flight .mist{opacity:.54}
+  .D .hero .plate img.nativeCover{width:102%;right:-1%;top:1%}
+  .D .flight span{top:auto;bottom:10px;left:auto;right:48px;font-size:11px;height:26px;padding:0 6px;gap:4px}
+  .D .flight span svg{display:none}
+  .D .hero .inscription h1{font-size:51px}
+  .D .hero .inscription em{font-size:12px}
+  .D .hero .inscription .element{font-size:12px;top:-2px;left:135px}
+  .D .hero .element img{width:19px;height:19px}
+  .D .crest{width:38px}
+  .D .inscription{bottom:13px}
+  .D .inscription p{margin:6px 0 10px}
+  .D .film{gap:6px}.D .film button{font-size:12px}
+}
+@media(max-width:360px){.D .flight span{font-size:10px;right:44px;padding:0 3px}}
