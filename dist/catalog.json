@@ -133,7 +133,7 @@
       "language": "英语",
       "edition": "完全版",
       "url": "https://www.gamecity.ne.jp/manual/wolong/en/3000.html",
-      "locator": "Divine Beast Summons & Resonation，量表满时的两种行动与备战入口",
+      "locator": "Divine Beast Summons & Resonation，量表充满后的两种选择、消耗和共鸣的作用对象。",
       "publisher": "kt",
       "checked": "2026-12-12"
     },
@@ -395,7 +395,7 @@
       "language": "英语",
       "edition": "Ver1.200",
       "url": "https://teamninja-studio.com/wolong/us/update/",
-      "locator": "Ver1.200 神兽平衡调整，按中英文名称核对量表与召唤变化",
+      "locator": "Ver1.200 神兽平衡调整，按中英文名称核对量表与召唤变化 英文页日期为 09.27.2023。",
       "publisher": "kt",
       "checked": "2026-12-12"
     },
@@ -548,6 +548,33 @@
       "publisher": "gamersky",
       "checked": "2026-12-12",
       "mediaType": "图鉴"
+    },
+    "zhuqueGuide": {
+      "title": "Gamer Guides · Zhuque",
+      "language": "英语",
+      "edition": "本篇，补丁未标",
+      "url": "https://www.gamerguides.com/wo-long-fallen-dynasty/guide/reinforcements/divine-beasts/all-divine-beasts-in-wo-long",
+      "locator": "All Fire Divine Beasts 下的 Zhuque，守南方、火行、召唤及共鸣、四项加护与追加战场。",
+      "publisher": "gamerguides",
+      "checked": "2026-12-12"
+    },
+    "zhuqueCheck": {
+      "title": "游侠网 · 朱雀属性及技能",
+      "language": "简中",
+      "edition": "2023-03-04，补丁未标",
+      "url": "https://gl.ali213.net/html/2023-3/1019921.html",
+      "locator": "朱雀技能第 1 条，火羽与士气门槛。加护数字和减伤类型与日英资料有差异，保留争议。",
+      "publisher": "ali213",
+      "checked": "2026-12-12"
+    },
+    "southSky": {
+      "title": "《史记》卷二十七 · 天官书",
+      "language": "古汉语",
+      "edition": "维基文库点校本，含三家注",
+      "url": "https://zh.wikisource.org/zh-hant/史記/卷027",
+      "locator": "南宮朱鳥段与柳、七星、翼三处。柳宿指鸟喙取自《索隐》所引的解释，七星与翼见正文。",
+      "publisher": "wikisource",
+      "checked": "2026-12-12"
     }
   },
   "entities": [
@@ -983,7 +1010,8 @@
             "source": "videoBase",
             "start": 63
           }
-        ]
+        ],
+        "intro": "青龙能为整支队伍恢复体力。它会留在召唤地点继续治疗附近的人，士气达到 10 级时，还能让等待救援的同伴重新参战。"
       }
     },
     {
@@ -3012,13 +3040,15 @@
           "sources": [
             "balancecn",
             "balanceen"
-          ]
+          ],
+          "date": "2023-09-27"
         },
         "media": [
           {
             "source": "artWind"
           }
-        ]
+        ],
+        "intro": "飞廉用旋风把散开的敌人卷到一处，随后还能发动追击。它的加护兼顾气势伤害与装备的重量上限。"
       }
     },
     {
@@ -3089,7 +3119,8 @@
           {
             "source": "artWave"
           }
-        ]
+        ],
+        "intro": "鲲鹏先吸走周围敌人的气势，再掀起巨浪。近战与绝脉也能从它的加护中受益。"
       }
     },
     {
@@ -3160,7 +3191,8 @@
           {
             "source": "artRide"
           }
-        ]
+        ],
+        "intro": "召唤乘黄后，你可以骑着它疾驰，体力上限也会暂时提高。士气达到 10 级时，骑乘攻击更强，体力上限也会进一步提高。"
       }
     },
     {
@@ -4144,14 +4176,17 @@
       "scope": "本篇",
       "type": "beast",
       "version": "本篇攻略",
-      "summary": "向周身放出火浪，灼烧附近敌人。",
+      "summary": "以你所在的位置为中心，火浪向四周散开，攻击附近的敌人。",
       "links": [],
       "sources": [
         "beCn",
         "beEn",
         "beJa",
         "beList",
-        "bePhase"
+        "bePhase",
+        "zhuqueGuide",
+        "artzhuque",
+        "zhuqueCheck"
       ],
       "status": "community-verified",
       "beast": {
@@ -4162,51 +4197,60 @@
         "scope": "本篇",
         "phase": "fire",
         "tags": [
-          "范围",
-          "追击"
+          "范围攻击",
+          "火焰附魔"
         ],
-        "summon": "向周身放出火浪，灼烧附近敌人。",
-        "boost": "火浪之后追加攻击。",
-        "resonate": "炎 · 造成更多伤害，更快积累异常",
-        "favor": "普通攻击的气势收益提高",
+        "summon": "以你所在的位置为中心，火浪向四周散开，攻击附近的敌人。",
+        "boost": "朱雀会发动追加攻击。",
+        "resonate": "炎 · 提高造成的伤害，加快敌人的异常状态累积",
+        "favor": "普通攻击获得更多气势。解锁追加加护后，绝技命中可提升威力。",
         "unlock": "第三节 · 恶宦终伏诛",
         "field": "eunuch",
-        "tip": "敌人从几面逼近时可用火浪。需要持续积累异常时，留意共鸣的效果。",
+        "tip": "被围住时，召唤能同时打到身前和身后的敌人。若同伴正和你围攻同一个目标，选共鸣，让整队接下来的攻击都带上火焰。",
         "book": "sky",
-        "title": "朱鸟和朱雀，先看方位",
-        "story": "在《天文训》的五方次序里，南方配火，主管夏季，兽名用的是朱鸟。这里把它与火行朱雀并读，保留古籍的称谓，也不把所有火鸟都归作凤凰。",
-        "note": "神ゲー攻略总览首项写木术，日文攻略与 PowerPyx 写火术，该条加护暂缓。",
+        "title": "古人怎样在南方的天空看见一只鸟？",
+        "story": "在《淮南子·天文训》里，南方、夏天和火被写在一起，守在这一方的神兽叫作“朱鸟”。游戏里的朱雀也属火。要看清这只鸟的模样，还可以从古人给星空取的名字读起。",
+        "note": "日文攻略与 PowerPyx 把普通攻击的气势获得量记为增加 3.5%，游侠网记为增加 8% 至 16%。关于第一项加护影响的术系，神ゲー攻略列为木术，Game8 与 PowerPyx 列为火术。具体数值和术系待实机核对。",
         "refs": {
           "identity": [
             "beCn",
             "beEn",
             "beJa",
             "beList",
-            "bePhase"
+            "bePhase",
+            "zhuqueGuide",
+            "artzhuque"
           ],
           "summon": [
             "beJa",
-            "beEn"
+            "beEn",
+            "zhuqueGuide",
+            "zhuqueCheck"
           ],
           "favor": [
             "beJa",
             "beEn",
-            "beRoute"
+            "beRoute",
+            "zhuqueGuide",
+            "bePhase",
+            "zhuqueCheck"
           ],
           "unlock": [
             "beJa",
             "beRoute",
             "bePhase",
-            "beField"
+            "beField",
+            "zhuqueGuide"
           ]
         },
         "balance": {
           "version": "1.200",
-          "summary": "召唤时射出的羽毛增多。",
+          "summary": "增加神兽召唤时射出的火羽数量。",
           "sources": [
             "balancecn",
             "balanceen"
-          ]
+          ],
+          "date": "2023-09-27"
         },
         "media": [
           {
@@ -4215,6 +4259,14 @@
           {
             "source": "videoBase",
             "start": 224
+          }
+        ],
+        "intro": "朱雀是镇守南方、掌管夏季的四神之一，形似一只披火的凤鸟。同属火行的獬豸会跟随你追击敌人，朱雀则在现身时用火羽扫过四周。",
+        "moreLore": [
+          {
+            "source": "southSky",
+            "title": "从鸟喙到双翼",
+            "text": "《史记·天官书》把南方天区称为“南宫朱鸟”。按《索隐》引述的解释，柳宿所在之处是鸟喙。接着读正文，七星成了鸟颈，翼宿则是展开的飞羽。把几组星宿连在一起，南天就有了一只鸟的轮廓。"
           }
         ]
       }
@@ -4293,7 +4345,8 @@
             "source": "videoBase",
             "start": 115
           }
-        ]
+        ],
+        "intro": "白虎会跟着你一起追击敌人。士气达到 10 级后，它留在战场上的时间更长。若选择共鸣，队伍的攻击就能更快地累积异常状态。"
       }
     },
     {
@@ -4365,7 +4418,8 @@
           "sources": [
             "balancecn",
             "balanceen"
-          ]
+          ],
+          "date": "2023-09-27"
         },
         "media": [
           {
@@ -4375,7 +4429,8 @@
             "source": "videoBase",
             "start": 456
           }
-        ]
+        ],
+        "intro": "玄武留在召唤地点，以寒气持续覆盖周围，再向靠近的敌人发射冰弹。它的加护还能感知敌人，适合在探路时留意周围动静。"
       }
     },
     {
@@ -4447,7 +4502,8 @@
           "sources": [
             "balancecn",
             "balanceen"
-          ]
+          ],
+          "date": "2023-09-27"
         },
         "media": [
           {
@@ -4460,7 +4516,8 @@
             "source": "videoBase",
             "start": 0
           }
-        ]
+        ],
+        "intro": "麒麟的岩柱从你面前升起。它能同时威胁正面的多名敌人，共鸣时又能帮你分担伤害、恢复气势。"
       }
     },
     {
@@ -4532,7 +4589,8 @@
           "sources": [
             "balancecn",
             "balanceen"
-          ]
+          ],
+          "date": "2023-09-27"
         },
         "media": [
           {
@@ -4542,7 +4600,8 @@
             "source": "videoBase",
             "start": 170
           }
-        ]
+        ],
+        "intro": "白泽会找到藏在附近的敌人，向每个被探知的目标射出冰柱。被找出的敌人还会受到更多伤害。"
       }
     },
     {
@@ -4616,7 +4675,8 @@
             "source": "videoBase",
             "start": 273
           }
-        ]
+        ],
+        "intro": "腾蛇在周围散毒。面对已有不利效果的敌人，它的加护能让你打出更高的气势伤害。士气达到 10 级时，它能施加更多种异常状态。"
       }
     },
     {
@@ -4690,7 +4750,8 @@
             "source": "videoBase",
             "start": 333
           }
-        ]
+        ],
+        "intro": "獬豸会随你移动并短暂参战。它的加护同时提高绝技伤害、减少绝技消耗的气势，适合频繁使用绝技的打法。"
       }
     },
     {
@@ -4764,7 +4825,8 @@
             "source": "videoBase",
             "start": 385
           }
-        ]
+        ],
+        "intro": "辟邪会留在原地，让雷击反复落在附近敌人身上。它的加护还能提高附带属性的武器伤害。"
       }
     },
     {
@@ -4836,7 +4898,8 @@
           "sources": [
             "balancecn",
             "balanceen"
-          ]
+          ],
+          "date": "2023-09-27"
         },
         "media": [
           {
@@ -4846,7 +4909,8 @@
             "source": "videoBase",
             "start": 513
           }
-        ]
+        ],
+        "intro": "应龙有两种截然不同的出场方式。主动召唤时它会横扫周围。若一直保留满量表，它能在你阵亡时将你救回。"
       }
     }
   ]

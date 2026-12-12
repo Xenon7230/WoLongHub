@@ -36,7 +36,7 @@ test('reject missing evidence, inconsistent identity, unsafe content and broken 
   const base=structuredClone(data)
   base.entities=base.entities.filter(e=>e.type!=='beast'||e.status==='official')
   for(const e of base.entities)delete e.beast
-  for(const patch of [{media:[{source:'videoBase',start:-1}]},{media:[{source:'beJa'}]},{media:[{source:'artTiger',start:15}]},{media:[{source:'bad'}]},{field:'roar'},{zh:'假名'},{phase:'void'},{tags:['<i>']},{book:'beEn'},
+  for(const patch of [{intro:''},{moreLore:[{title:'原型',text:'内容',source:'beJa'}]},{media:[{source:'videoBase',start:-1}]},{media:[{source:'beJa'}]},{media:[{source:'artTiger',start:15}]},{media:[{source:'bad'}]},{field:'roar'},{zh:'假名'},{phase:'void'},{tags:['<i>']},{book:'beEn'},
     {balance:{version:'1.200',sources:['beEn','beJa'],summary:'错误'}},
     {refs:{...profiles[0].refs,summon:['beCn','beList']}}]){
     assert.throws(()=>attachBeasts(structuredClone(base),[{...profiles[0],...patch},...profiles.slice(1)]))
@@ -52,4 +52,12 @@ test('artist and gameplay references stay separate from game rules',()=>{
   assert.equal(new Set(video.map(m=>m.start)).size,10)
   assert.equal(by('qinglong').beast.media.find(m=>m.source==='videoBase').start,63)
   for(const b of profiles)assert.ok(!Object.values(b.refs).flat().includes('videoBase'))
+})
+test('Zhuque biography, celestial reading and recorded patch are separate',()=>{
+  const b=by('zhuque').beast
+  assert.notEqual(b.intro,b.summon)
+  assert.equal(b.balance.date,'2023-09-27')
+  assert.equal(b.moreLore[0].source,'southSky')
+  assert.match(b.note,/3.5%/)
+  assert.doesNotMatch(b.favor,/%/)
 })

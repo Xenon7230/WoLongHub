@@ -55,11 +55,13 @@ export function attachBeasts(data,profiles){
     const {id,zh,en,scope,refs,phase,field,book}=b
     insist(/^[a-z][a-z0-9-]*$/.test(id)&&!ids.has(id)&&scopes.includes(scope),'神兽 ID 或范围错误 '+id)
     ids.add(id)
-    insist(['zh','en','ja','summon','unlock','favor','tip','title','story'].every(k=>typeof b[k]==='string'&&b[k].trim()),'神兽缺项 '+id)
+    insist(['zh','en','ja','summon','unlock','favor','intro','tip','title','story'].every(k=>typeof b[k]==='string'&&b[k].trim()),'神兽缺项 '+id)
     insist(Array.isArray(b.tags)&&b.tags.length&&b.tags.every(t=>/^[一-龥]{2,6}$/.test(t)),'用途错误 '+id)
     insist(phase===null||phases.includes(phase),'行错误 '+id)
     insist(field===null||by(field)?.type==='field'&&by(field).scope===scope&&b.unlock.includes(by(field).zh),'战场错误 '+id)
     insist(sources[book]?.language==='古汉语'&&sources.beManual?.publisher==='kt','原典或手册缺失 '+id)
+    if(b.moreLore!==undefined)insist(Array.isArray(b.moreLore)&&b.moreLore.every(item=>
+      item.title?.trim()&&item.text?.trim()&&sources[item.source]?.language==='古汉语'),'附加原典错误 '+id)
     const seenMedia=new Set()
     insist(Array.isArray(b.media),'缺少媒体列表 '+id)
     for(const {source,start} of b.media){
@@ -70,7 +72,7 @@ export function attachBeasts(data,profiles){
     }
     for(const k of ['identity','summon','favor','unlock']){
       const keys=refs[k]
-      insist(Array.isArray(keys)&&keys.length&&keys.every(key=>Object.hasOwn(sources,key)&&sources[key].language!=='古汉语'&&(!sources[key].mediaType||key==='beCn')),'玩法来源错误 '+id)
+      insist(Array.isArray(keys)&&keys.length&&keys.every(key=>Object.hasOwn(sources,key)&&sources[key].language!=='古汉语'&&(!sources[key].mediaType||k==='identity'&&sources[key].mediaType==='图鉴')),'玩法来源错误 '+id)
       const independent=new Set(keys.map(key=>sources[key].publisher))
       insist(independent.size>=2&&new Set(keys.map(key=>sources[key].url)).size>=2,'来源不足 '+id)
     }
@@ -79,6 +81,7 @@ export function attachBeasts(data,profiles){
     insist([phase,b.boost,b.resonate].every(v=>typeof v==='string'&&v.trim()||v===null&&b.note),'未知项缺说明 '+id)
     if(b.balance){
       const {version,summary,sources:keys}=b.balance
+      insist(/^\d{4}-\d\d-\d\d$/.test(b.balance.date)&&!isNaN(Date.parse(b.balance.date)),'版本日期错误 '+id)
       insist(summary&&keys.length===2&&['简中','英语'].every(lang=>keys.some(k=>sources[k]?.publisher==='kt'&&sources[k].edition==='Ver'+version&&sources[k].language===lang)),'官方版本记录错误 '+id)
     }
     let e=by(id)

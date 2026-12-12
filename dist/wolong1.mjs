@@ -9,7 +9,7 @@ export function search(all,{type,scope,query='',tag,missing},done=new Set()){
   return all.filter(e=>{
     if(type && type!==e.type || scope && scope!==e.scope || tag && e.role!==tag && e.virtue!==tag || missing && done.has(e.id)) return false
     const b=e.beast
-    const hay=clean([e.zh,e.en,b?.ja,b?.tags.join(' '),b?.summon,b?.favor,b?.resonate,b?.unlock,b?.title,b?.phase&&all.find(x=>x.id===b.phase)?.zh,b?.id==='xiezhi'?'解豸':'',types[e.type],e.role,e.scope,e.summary,e.version,e.note,...e.links.map(([,id])=>all.find(x=>x.id===id)?.zh),e.virtue&&all.find(x=>x.id===e.virtue).zh].join(' '))
+    const hay=clean([e.zh,e.en,b?.ja,b?.intro,b?.tags.join(' '),b?.summon,b?.favor,b?.resonate,b?.unlock,b?.title,b?.phase&&all.find(x=>x.id===b.phase)?.zh,b?.id==='xiezhi'?'解豸':'',types[e.type],e.role,e.scope,e.summary,e.version,e.note,...e.links.map(([,id])=>all.find(x=>x.id===id)?.zh),e.virtue&&all.find(x=>x.id===e.virtue).zh].join(' '))
     return words.every(w=>hay.includes(w))
   })
 }

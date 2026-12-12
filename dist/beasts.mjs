@@ -98,9 +98,9 @@ export function showBeasts({app,rows,by,p,hash,esc,sources,copyLink,icon}){
   const pick=b=>`<button data-pick="${b.id}" aria-label="对比${b.zh}" aria-pressed="${picks.includes(b.id)}" ${!picks.includes(b.id)&&picks.length>=4?'disabled':''}>${picks.includes(b.id)?'✓ 已选':'＋ 对比'}</button>`
   const copy='<button id="copy">复制链接 ↗</button>'
   const target=by(p.id)?.beast
-  const details=b=>url({id:b.id,compare:''})
+  const details=b=>url({id:b.id,compare:'',panel:''})
   const link=b=>`<a href="${details(b)}">${b.zh} ↗</a>`
-  const back=()=>url({id:'',compare:''})
+  const back=()=>url({id:'',compare:'',panel:''})
   const sourceList=keys=>[...new Set(keys)].map(k=>`<li>${cite(k)} · ${sources[k].language} · ${sources[k].edition}<br><small>${sources[k].locator}</small></li>`).join('')
   const unknown='待复核'
   const names=b=>`<small lang="en">${b.en}　 /　 <span lang="ja">${b.ja}</span></small>`
@@ -116,7 +116,7 @@ export function showBeasts({app,rows,by,p,hash,esc,sources,copyLink,icon}){
   const list=()=>picks.map(id=>by(id).beast)
   function matrix(){
     const columns=list()
-    const specs=[['五行',b=>phaseIcon(b)],['用途',b=>b.tags.join(' · ')],['召唤',b=>b.summon],['士气 ≥ 10',b=>b.boost],['共鸣',b=>b.resonate],['加护摘选',b=>b.favor],['版本记录',b=>b.balance?'Ver'+b.balance.version+' · '+b.balance.summary:'未收录'],['获取线索',b=>`<details><summary>展开战场</summary>${b.unlock}</details>`],['核查备注',b=>b.note||'见档案来源']]
+    const specs=[['五行',b=>phaseIcon(b)],['用途',b=>b.tags.join(' · ')],['召唤',b=>b.summon],['士气 ≥ 10',b=>b.boost],['共鸣',b=>b.resonate],['加护摘选',b=>b.favor],['版本记录',b=>b.balance?'Ver'+b.balance.version+' · '+b.balance.summary:'未收录'],['获取线索',b=>`<details><summary>展开战场</summary>${b.unlock}</details>`],['核查备注',b=>b.note?`<a href="${url({id:b.id,compare:'',panel:'refs'})}">查看分歧 ↗</a>`:'见档案来源']]
     app.innerHTML=`<div class="viewbar"><a href="${back()}">← 返回画廊</a>${copy}</div>
       <div class="filters"><select id="addBeast" aria-label="添加神兽" ${picks.length>=4?'disabled':''}><option value="">选择神兽加入对比</option>${beasts.filter(b=>!picks.includes(b.id)).map(b=>`<option value="${b.id}">${b.zh} · ${phase(b)}</option>`).join('')}</select>
       <span>${picks.length} / 4　</span><a href="${url({pick:''})}">清空</a></div>
@@ -140,39 +140,120 @@ export function showBeasts({app,rows,by,p,hash,esc,sources,copyLink,icon}){
     })
     return `<div class="visualLinks"><b>游戏图像与资料</b><small>外部网页可能含剧透</small>${items.join('')}</div>`
   }
+  function choosePeers(b){
+    const dialog=$('#picker')
+    const candidates=beasts.filter(x=>x.id!==b.id)
+      .sort((a,c)=>Number(c.phase===b.phase)-Number(a.phase===b.phase))
+    dialog.innerHTML=`<div class="pickHead"><div><h2 id="pickerTitle">与${b.zh}对比</h2><p>再选 1–3 只，并排查看召唤、共鸣、加护与获取方式。</p></div><button type="button" aria-label="关闭对比选择">×</button></div>
+    <div class="pickList">${candidates.map(x=>`<label><input type="checkbox" value="${x.id}" aria-label="选择${x.zh}" ${picks.includes(x.id)?'checked':''}>${picture(x)}<span>${x.zh}<small>${phase(x)} · ${x.tags.join(' / ')}</small></span></label>`).join('')}</div>
+    <div class="pickFoot"><span aria-live="polite"></span><button type="button">查看对比 →</button></div>`
+    const boxes=all('#picker input')
+    const selected=()=>[b.id,...boxes.filter(box=>box.checked).map(box=>box.value)]
+    function refresh(){
+      const ids=selected()
+      for(const box of boxes)box.disabled=!box.checked&&ids.length>=4
+      $('.pickFoot span').textContent=ids.length>4?'对比最多 4 只，请取消一项':ids.map(id=>by(id).zh).join('、')+'  ('+ids.length+'/4)'
+      $('.pickFoot button').disabled=ids.length<2||ids.length>4
+    }
+    $('.pickHead button').onclick=()=>dialog.close()
+    $('.pickFoot button').onclick=()=>{
+      const ids=selected()
+      if(ids.length<2||ids.length>4)return
+      dialog.close()
+      history.replaceState(null,'',url({pick:ids.join(',')}))
+      location.hash=url({compare:1,id:'',panel:'',pick:ids.join(',')})
+    }
+    dialog.onchange=refresh
+    refresh()
+    dialog.showModal()
+  }
   function profile(b){
-    const e=by(b.id)
-    const links=relatives(e,rows).filter(([,x])=>x.type==='goal')
-    const refs=b.refs
-    const sourceGroup=(title,keys)=>`<h3>${title}</h3><ul>${sourceList(keys)}</ul>`
-    app.innerHTML=`<div class="viewbar"><a href="${back()}">← 神兽图鉴</a>${copy}</div>
-    <div class="bio"><div class="artPanel"><figure><button class="enlarge" aria-label="放大${b.zh}插画">${picture(b,'eager')}</button><figcaption>AI 神话示意插画　·　放大 ⤢</figcaption></figure>${visualLinks(b)}</div><dialog aria-label="神话示意插画"><form method="dialog"><button autofocus>关闭 ×</button></form>${picture(b)}<small>${b.zh}　/　AI 神话示意插画</small></dialog>
-    <section><div class="titleline">${phaseIcon(b)}${actions(b)}</div>
-      <h2>${b.zh}</h2>${names(b)}<p class="uses">${b.tags.join('　 /　 ')}</p>
-      <p>${b.summon}</p><div class="opinion"><b>使用情境</b>　${b.tip}</div>
-      <details><summary>获取方式 · 含战场进度</summary><p>${b.unlock}${b.field?`　<a href="#type=field&id=${b.field}">战场详情 ↗</a>`:''}</p>
-      <small>${b.id==='kunpeng'?'简中名称有异写，见依据与分歧。':'按攻略定位获取战场，具体触发时点待实机确认。'}</small></details>
-      <div class="related">${links.map(([,x])=>`<a href="#view=list&id=${x.id}">成就 · ${x.zh} ↗</a>`).join('')}<a href="#type=beast&id=${b.id}">图鉴速览 ↗</a></div></section></div>
-    <nav class="jump" aria-label="档案目录"><button data-go="skills">能力</button><button data-go="myth">神话原型</button><button data-go="refs">依据与分歧</button></nav>
-    <section id="skills"><h2>神兽能力</h2><p class="hint">量表满时，可选择召唤或共鸣。备战界面可查具体效果。　${cite('beManual')}</p>
-    <div class="skills"><section><h3>神兽召唤</h3><p>${b.summon}</p><small>士气等级 ≥ 10　${b.boost||unknown}</small></section>
-      <section><h3>神兽共鸣</h3><p>${b.resonate||unknown}</p><small>属性与增益按社区资料整理</small></section>
-      <section><h3>被动加护</h3><p>${b.favor}</p><small>仅列部分效果，数值与追加条件待核。</small></section></div></section>
-    ${b.balance?`<p class="update"><b>官方调整 · Ver${b.balance.version}</b>　${b.balance.summary}　${cite('balancecn')}</p>`:''}
-    <div id="myth">${story(b)}<p class="hint">以上为文本对读，开发者取材意图待考。　<a href="${b.book==='sky'?study:study+'&library=1'}">${b.book==='sky'?'四象与五行':'原型索引'} →</a></p></div>
-    <section id="refs"><h2>依据与分歧</h2>
-      <p>社区资料交叉核对，未完成实机验证。用途标签和使用情境为编辑归纳。</p>
-      ${b.note?`<p class="warning">${b.note}</p>`:''}
-      ${e.status==='official'?`<p>官方记录　${e.summary}</p><ul>${sourceList(e.sources)}</ul>`:''}
-      <details><summary>按字段查看出处与版本</summary>
-        ${b.balance?sourceGroup('官方更新',b.balance.sources):''}
-        ${sourceGroup('名称与五行',refs.identity)}${sourceGroup('召唤、士气和共鸣',refs.summon)}
-        ${sourceGroup('加护',refs.favor)}${sourceGroup('获取线索',refs.unlock)}</details>
-    </section><div id="tray"></div>`
+    const e=by(b.id),refs=b.refs
+    const goals=relatives(e,rows).filter(([,x])=>x.type==='goal')
+    const stamp=b.phase?`<span class="affinity ${b.phase}">${icon(b.phase)}${phase(b)}行</span>`:'五行待核'
+    const sections=[['skills','神兽能力'],['myth','神话原型'],...(b.balance?[['patches','官方调整']]:[]),['refs','资料来源']]
+    const sourceGroup=(title,keys)=>`<details><summary>${title}</summary><ul>${sourceList(keys)}</ul></details>`
+    const sourceGroups=[
+      ['神兽介绍与五行',refs.identity],['召唤、士气与共鸣',['beManual',...refs.summon]],['加护与分歧',refs.favor],
+      ['获取战场',refs.unlock],['神话与典籍',[b.book,...(b.moreLore||[]).map(x=>x.source)]]
+    ]
+    const tabs=sections.map(([key,title])=>`<button role="tab" id="tab-${key}" aria-controls="${key}" type="button">${title}</button>`).join('')
+    const panel=(key,content)=>`<section class="bookPanel" role="tabpanel" aria-labelledby="tab-${key}" id="${key}" tabindex="0" hidden>${content}</section>`
+    const [element,benefits]=b.resonate?.split(' · ')||[]
+    const skills=`<div class="skillHeader"><h2>能力详解</h2><span>量表蓄满后，召唤与共鸣二选一。发动后量表清空。</span></div>
+      <div class="skillList">
+        <div class="ability"><h3><span>${icon(b.phase||'beast')}</span>神兽召唤</h3><div><p>${b.summon}</p>
+          ${b.boost?`<p class="boost"><b>士气 ≥ 10</b>${b.boost}</p>`:'<small>士气强化效果待复核</small>'}</div></div>
+        <div class="ability"><h3><span>${icon('virtue')}</span>神兽共鸣</h3><div>${element?`<p>为自己和同伴的武器附加<b>${element}属性</b>。</p><p>${benefits}。</p>`:'<p>共鸣效果待复核。</p><button class="textAction" data-open="refs">查看资料分歧 →</button>'}</div></div>
+        <div class="ability"><h3><span>${icon('system')}</span>被动加护</h3><div><p>${b.favor.replace(/。$/,'')}。</p><small>加护效果摘选${b.note?' · <button class="textAction" data-open="refs">查看分歧</button>':''}</small></div></div>
+      </div>
+      <section class="tactics"><h3>实战选择</h3><p>${b.tip}</p></section>`
+    const myth=`<div class="mythBody">${story(b)}
+      ${(b.moreLore||[]).map(part=>`<section class="lore"><h3>${part.title}</h3><p>${part.text}</p><small>${cite(part.source)}</small></section>`).join('')}
+      <a class="readNext" href="${b.book==='sky'?study:study+'&library=1'}">${b.book==='sky'?'继续阅读「四象与五行」':'浏览其他神兽原型'}　→</a></div>`
+    const patch=b.balance?`<div class="update"><h2>官方调整记录</h2>
+      <div class="changeLog"><div><strong>Ver. ${b.balance.version}</strong><time datetime="${b.balance.date}">${b.balance.date}</time></div>
+      <div><h3>${b.zh}</h3><p>${b.balance.summary}</p>
+      <div class="patchLinks">${b.balance.sources.map(key=>`<a href="${esc(sources[key].url)}" target="_blank" rel="noopener noreferrer">官方公告（${sources[key].language}） ↗</a>`).join('')}</div></div></div></div>`:''
+    const references=`<div class="references">
+      <section>${visualLinks(b)}
+      ${b.note?`<section class="dispute"><h3>资料分歧与待查项</h3><p>${b.note}</p></section>`:''}</section>
+      <section><h2>查阅依据</h2><p class="hint">玩法整理自社区资料，尚待实机验证。实战选择是基于已知效果的建议。</p>
+      ${e.status==='official'?`<details><summary>官方记载</summary><p>${e.summary}</p><ul>${sourceList(e.sources)}</ul></details>`:''}
+      ${sourceGroups.map(([title,keys])=>sourceGroup(title,keys)).join('')}</section></div>`
+    const clip=b.media.find(m=>m.start!==undefined)
+    const footage=clip?`<a class="play" href="${esc(sources[clip.source].url)}&amp;t=${clip.start}s" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 查看${b.zh}玩家演示">▷　玩家演示 ↗</a>`:''
+    const origin=b.unlock.split(' · ')[0]
+    app.innerHTML=`<div class="dossier">
+    <div class="viewbar"><div><a href="${back()}">← 神兽图鉴</a><span> / </span>${b.zh}</div><button id="copy">${icon('link')}复制链接</button></div>
+    <div class="bio">
+      <figure><button class="enlarge" aria-label="放大${b.zh}插画">${picture(b,'eager')}<span>⤢</span></button><figcaption>AI 神话示意插画</figcaption></figure>
+      <section class="identity">
+        <div class="byline">${stamp}<span>${scope(b)}</span>${b.scope==='本篇'?`<span>${origin}</span>`:''}</div>
+        <div class="beastName"><h1>${b.zh}</h1><span lang="en">${b.en}</span>${b.zh!==b.ja?`<small lang="ja">日文　${b.ja}</small>`:''}</div>
+        <p>${b.intro}</p>
+        <details><summary>获取方式 <small>含关卡信息</small></summary><p>${b.unlock}${b.field?`　<a href="#type=field&id=${b.field}">战场详情 ↗</a>`:''}</p>
+        <small>${b.id==='kunpeng'?'战场名存在异写，详见资料来源。':'战场按攻略定位，确切触发时点待实机确认。'}</small></details>
+        <div class="bioActions"><button id="chooseCompetitors" aria-haspopup="dialog">${icon('compare')}与其他神兽对比</button>${footage}
+        ${goals.length?`<div class="related">${goals.map(([,x])=>`<a href="#view=list&id=${x.id}">成就 · ${x.zh} ↗</a>`).join('')}</div>`:''}</div>
+      </section>
+    </div>
+    <nav role="tablist" aria-label="神兽档案" class="bookTabs">${tabs}</nav>
+    ${panel('skills',skills)}${panel('myth',myth)}${patch?panel('patches',patch):''}${panel('refs',references)}
+    <dialog class="lightbox" aria-label="神话示意插画"><form method="dialog"><button autofocus>关闭 ×</button></form>${picture(b)}<small>${b.zh}　/　AI 神话示意插画</small></dialog>
+    <dialog id="picker" aria-labelledby="pickerTitle"></dialog>
+    </div>`
     copyLink()
-    $('.enlarge').onclick=()=>$('dialog').showModal()
-    all('[data-go]').forEach(el=>el.onclick=()=>document.getElementById(el.dataset.go).scrollIntoView())
-    tray()
+    $('.enlarge').onclick=()=>$('.lightbox').showModal()
+    $('#chooseCompetitors').onclick=()=>choosePeers(b)
+    const buttons=all('.bookTabs button')
+    function activate(key,navigate=false){
+      const selected=buttons.find(btn=>btn.getAttribute('aria-controls')===key)||buttons[0]
+      for(const btn of buttons){
+        const active=btn===selected
+        btn.setAttribute('aria-selected',String(active))
+        btn.tabIndex=active?0:-1
+        document.getElementById(btn.getAttribute('aria-controls')).hidden=!active
+      }
+      if(navigate){
+        p.panel=key==='skills'?'':key
+        history.replaceState(null,'',url({}))
+        selected.focus({preventScroll:true})
+        const strip=$('.bookTabs'),box=strip.getBoundingClientRect()
+        if(box.top<0||box.bottom>innerHeight-220)strip.scrollIntoView({block:'start'})
+      }
+    }
+    buttons.forEach((btn,i)=>{
+      btn.onclick=()=>activate(sections[i][0],true)
+      btn.onkeydown=ev=>{
+        const count=buttons.length
+        const index={ArrowLeft:(i+count-1)%count,ArrowRight:(i+1)%count,Home:0,End:count-1}[ev.key]
+        if(Number.isInteger(index)){ev.preventDefault();activate(sections[index][0],true)}
+      }
+    })
+    all('[data-open]').forEach(btn=>btn.onclick=()=>activate(btn.dataset.open,true))
+    activate(p.panel)
+    if(p.panel&&p.panel!=='skills'&&sections.some(([key])=>key===p.panel))$('.bookTabs').scrollIntoView()
   }
   function grid(){
     const options=(pairs,value)=>pairs.map(([k,v])=>`<option value="${k}" ${value===k?'selected':''}>${v}</option>`).join('')

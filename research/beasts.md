@@ -43,7 +43,17 @@
 
 [光荣特库摩投稿指引](https://www.gamecity.ne.jp/info/videopolicy.html)有平台、个人游玩及内容限制。当前未核实独立 Wiki 转载与自托管许可。网页仅链接原站，未下载或嵌入第三方图像、视频，未付费购买画集。以后更换展示图时记录对象、原作者、发布方、来源页、用途、授权依据、可裁切范围、版本和图注，经所有者决定后处理。私有原图不进 dist，不提交给外部服务。
 
+## 朱雀详情改版 · 2026-12-12
+
+首页与画廊保持原路由。详情页仅保留一处大标题，将原来并排的三张能力卡改为召唤、共鸣和加护三行。按「与其他神兽对比」时保留当前神兽，再选一至三只，优先列同一行的候选。画廊仍可跨筛选勾选。
+
+- [朱雀档案](http://127.0.0.1:4173/#view=beasts&id=zhuque)以同为火行的獬豸作对照，玩法参考 [Gamer Guides](https://www.gamerguides.com/wo-long-fallen-dynasty/guide/reinforcements/divine-beasts/all-divine-beasts-in-wo-long)。加护的攻略数字与术系有分歧，资料栏保留原说法，不把争议数字带入对比。
+- [神话原型](http://127.0.0.1:4173/#view=beasts&id=zhuque&panel=myth)以《淮南子》的方位时令与[《史记·天官书》](https://zh.wikisource.org/zh-hant/史記/卷027)的星宿叙述相互补充。把柳宿理解为鸟喙时标明《索隐》所引的解释。
+- [官方调整](http://127.0.0.1:4173/#view=beasts&id=zhuque&panel=patches)单独显示版本、日期与中英文官方出处。没有已登记版本记录时省略这个入口。
+- [资料来源](http://127.0.0.1:4173/#view=beasts&id=zhuque&panel=refs)收拢图像、视频和按字段折叠的证据。各页签能通过方向键切换，刷新或复制链接保留当前章节。
+- 验收截图涵盖[949 像素宽的详情](acceptance/zhuque.png)、[原型](acceptance/zhuque-myth.png)、[调整](acceptance/zhuque-patches.png)、[来源](acceptance/zhuque-refs.png)、[对比选择](acceptance/zhuque-picker.png)、[移动端](acceptance/mobile-zhuque.png)。
+
 ## 本地验收
 
-- 数据构建、13 项测试与产物一致性检查通过。148 个图鉴预览、13 个神兽详情均在 Edge 打开。检查外部链接协议、跳转属性和原图加载，页面加载及测试内导航不请求第三方资源。外站的地区可用性和播放状态不在本地自动测试范围。
-- 320、390、768、1024 与 1366 像素视口检查。验收样例含搜索、详情互链、刷新保留方案、奇术配点、成就进度、图库切换、放大、返回原滚动位置和对比。参见[桌面首页](acceptance/home.png)、[画廊](acceptance/gallery.png)、[青龙](acceptance/beast-detail.png)、[对比](acceptance/beast-compare.png)、[移动版](acceptance/mobile-beast.png)。
+- 数据构建、14 项测试与产物一致性检查通过。148 个图鉴预览、13 个神兽详情均在 Edge 打开。检查外部链接协议、跳转属性和原图加载，页面加载及测试内导航不请求第三方资源。外站的地区可用性和播放状态不在本地自动测试范围。
+- 320、390、768、949、1024 与 1366 像素视口检查。验收样例含搜索、详情互链、刷新保留方案、奇术配点、成就进度、图库切换、放大、返回原滚动位置和对比。参见[桌面首页](acceptance/home.png)、[画廊](acceptance/gallery.png)、[青龙](acceptance/beast-detail.png)、[对比](acceptance/beast-compare.png)、[移动版](acceptance/mobile-beast.png)。

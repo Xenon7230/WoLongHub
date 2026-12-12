@@ -4,7 +4,7 @@
     "language": "英语",
     "edition": "完全版",
     "url": "https://www.gamecity.ne.jp/manual/wolong/en/3000.html",
-    "locator": "Divine Beast Summons & Resonation，量表满时的两种行动与备战入口",
+    "locator": "Divine Beast Summons & Resonation，量表充满后的两种选择、消耗和共鸣的作用对象。",
     "publisher": "kt",
     "checked": "2026-12-12"
   },
@@ -266,7 +266,7 @@
     "language": "英语",
     "edition": "Ver1.200",
     "url": "https://teamninja-studio.com/wolong/us/update/",
-    "locator": "Ver1.200 神兽平衡调整，按中英文名称核对量表与召唤变化",
+    "locator": "Ver1.200 神兽平衡调整，按中英文名称核对量表与召唤变化 英文页日期为 09.27.2023。",
     "publisher": "kt",
     "checked": "2026-12-12"
   },
@@ -419,5 +419,32 @@
     "publisher": "gamersky",
     "checked": "2026-12-12",
     "mediaType": "图鉴"
+  },
+  "zhuqueGuide": {
+    "title": "Gamer Guides · Zhuque",
+    "language": "英语",
+    "edition": "本篇，补丁未标",
+    "url": "https://www.gamerguides.com/wo-long-fallen-dynasty/guide/reinforcements/divine-beasts/all-divine-beasts-in-wo-long",
+    "locator": "All Fire Divine Beasts 下的 Zhuque，守南方、火行、召唤及共鸣、四项加护与追加战场。",
+    "publisher": "gamerguides",
+    "checked": "2026-12-12"
+  },
+  "zhuqueCheck": {
+    "title": "游侠网 · 朱雀属性及技能",
+    "language": "简中",
+    "edition": "2023-03-04，补丁未标",
+    "url": "https://gl.ali213.net/html/2023-3/1019921.html",
+    "locator": "朱雀技能第 1 条，火羽与士气门槛。加护数字和减伤类型与日英资料有差异，保留争议。",
+    "publisher": "ali213",
+    "checked": "2026-12-12"
+  },
+  "southSky": {
+    "title": "《史记》卷二十七 · 天官书",
+    "language": "古汉语",
+    "edition": "维基文库点校本，含三家注",
+    "url": "https://zh.wikisource.org/zh-hant/史記/卷027",
+    "locator": "南宮朱鳥段与柳、七星、翼三处。柳宿指鸟喙取自《索隐》所引的解释，七星与翼见正文。",
+    "publisher": "wikisource",
+    "checked": "2026-12-12"
   }
 }
