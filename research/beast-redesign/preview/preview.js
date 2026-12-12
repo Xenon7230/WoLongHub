@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), main=$('main'), modal=$('dialog')
-const schemes={A:'艺术图鉴',B:'游戏速查',C:'综合典藏'}
+const schemes={A:'艺术图鉴',B:'游戏速查',C:'综合典藏',D:'暗金典藏'}
 const aim={A:'从形象与传说读起',B:'先查获取条件和能力',C:'看图辨认，查阅玩法与原型'}
 const phase={wood:'木',fire:'火',metal:'金',water:'水',earth:'土'}
 const scope={本篇:'本篇',DLC1:'逐鹿中原',DLC2:'称霸江东',DLC3:'风起荆襄'}
@@ -16,7 +16,7 @@ let mode,page,filter='',query='',chapter='',listScroll=0
 const route=(m,p)=>'#'+m+'/'+p
 const link=(m,p,text,active=false)=>`<a href="${route(m,p)}" ${active?'aria-current="page"':''}>${text}</a>`
 function header(){
-  const links=['A','B','C'].map(m=>link(m,page,`<b>${m}</b><span>${schemes[m]}</span>`,mode===m)).join('')
+  const links=Object.keys(schemes).map(m=>link(m,page,`<b>${m}</b><span>${schemes[m]}</span>`,mode===m)).join('')
   $('#bar').innerHTML=`<div class="nav"><a class="logo" href="${route('all',page)}"><i>卧</i><strong>WolongHub</strong></a>
     <nav>${link('all',page,icon('grid')+'总览',mode==='all')}${links}</nav>
     <div class="toggle">${link(mode,'list','图鉴列表',page==='list')}${link(mode,'zhuque','朱雀详情',page==='zhuque')}</div></div>`
@@ -24,10 +24,11 @@ function header(){
 function overview(){
   main.innerHTML=`<div class="wrap"><div class="overTitle"><div><div class="kicker">WOLONGHUB　 /　 设计评审</div>
   <h1>神兽图鉴 <span>·</span> ${page==='list'?'列表页':'朱雀篇'}</h1></div><p>选择一版进入体验，顶部可随时切换。</p></div>
-  <div class="overGrid">${Object.entries(schemes).map(([m,title])=>`<a class="sample" href="${route(m,page)}">
+  <a class="feature" href="${route('D',page)}">${img(z)}<div><small>本轮方案</small><h2>D　暗金典藏</h2></div><span>暗金画面 · 图文并列 · 原型先总览后分述</span>${icon('go')}</a>
+  <div class="overGrid">${Object.entries(schemes).filter(([m])=>m!=='D').map(([m,title])=>`<a class="sample" href="${route(m,page)}">
    <div><b>${m}</b><h2>${title}</h2>${icon('go')}</div><img src="${art(m+'-'+page+'.jpg')}" alt="${title}首屏预览">
    <p>${aim[m]}</p></a>`).join('')}</div>
-   <div class="overFoot"><span>三版共用现有 AI 示意插画与档案</span>${link('all',page==='list'?'zhuque':'list',page==='list'?'对照朱雀详情 →':'对照图鉴列表 →')}</div></div>`
+   <div class="overFoot"><span>四版共用现有 AI 示意插画与档案</span>${link('all',page==='list'?'zhuque':'list',page==='list'?'对照朱雀详情 →':'对照图鉴列表 →')}</div></div>`
 }
 function list(){
   main.innerHTML=`<div class="wrap library">
@@ -86,34 +87,61 @@ const myth=`<section id="myth" tabindex="-1"><div class="sectionHead"><h2>神话
  <div class="essay"><div><h3>${z.title}</h3><p>${z.story}</p>${ref(z.book)}</div>
  <div><h3>${z.moreLore[0].title}</h3><p>${z.moreLore[0].text}</p>${ref('southSky')}</div></div>
  <small>古籍与游戏形象对读　 ·　 ${ext('https://www.metmuseum.org/art/collection/search/49529','延伸图证 · 西汉四神纹瓦当')}</small></section>`
-const tail=`<section id="patches" tabindex="-1"><div class="sectionHead"><h2>官方调整</h2>${ref('balancecn','官方公告')}</div>
+// Research copy only. See README for editions and passage locators.
+const four='https://www.dpm.org.cn/lemmas/244012.html'
+const mansions='https://www.dpm.org.cn/lemmas/239601.html'
+const well='https://gaj.beijing.gov.cn/jcbwg/zgdc/gjdjc/202007/t20200710_1945169.html'
+const expandedMyth=`<section id="myth" tabindex="-1" aria-labelledby="mythTitle">
+ <div class="sectionHead"><h2 id="mythTitle">神话原型</h2><small>四象　 /　 南方</small></div>
+ <article class="lead">
+  <h3>朱雀，南方的守护神</h3>
+  <p>朱雀是中国古代四象之一，与青龙、白虎、玄武分守四方。古人把南方七宿想象成一只展翅的赤鸟。《淮南子·天文训》称它为「朱鸟」，将它与南方、夏季和火联系在一起。</p>
+  <div class="citations">${ext(four,'故宫博物院 · 四神')} ${ext(mansions,'故宫博物院 · 四神将')} ${ref('sky')}</div>
+ </article>
+ <div class="lodges"><span>南方七宿</span><ol aria-label="南方七宿">${[...'井鬼柳星张翼轸'].map(x=>`<li>${x}</li>`).join('')}</ol></div>
+ <div class="essay">
+  <article><small>星宿　 /　 天官书</small><h3>天上的朱雀，鸟喙在哪里？</h3>
+   <p>沿着七宿从井、鬼数到柳，就找到了朱雀的喙。《史记·天官书》的《索隐》引《尔雅》解释了这层联系。再往后读，正文里的「七星」是鸟颈，翼宿是飞羽。一只鸟的轮廓就这样显现出来。</p>
+   ${ref('southSky','《史记·天官书》及《索隐》')}</article>
+  <article><small>器物　 /　 东汉</small><h3>朱雀为何出现在救火图里？</h3>
+   <p>北京警察博物馆展出的一件东汉陶井栏复制品上，提水救火的人身旁站着朱雀。井栏上的「东井」指七宿之首的井宿。按馆方的解释，古人在属火的朱雀身上找到一口天井，寄托了以水制火的愿望。</p>
+   ${ext(well,'北京警察博物馆 · 戒火东井陶井栏')}</article>
+ </div>
+ </section>`
+const tail=()=>`<section id="patches" tabindex="-1"><div class="sectionHead"><h2>官方调整</h2>${ref('balancecn','官方公告')}</div>
  <p><b>Ver. ${z.balance.version}</b>　<small>${z.balance.date}</small>　${z.balance.summary}</p></section>
  <section id="refs" tabindex="-1"><div class="sectionHead"><h2>资料来源</h2></div>
  <p id="dispute" tabindex="-1"><b>加护分歧</b>　${z.note}</p>
  ${[['形象与属性',z.refs.identity],['首次获得',z.refs.unlock],['召唤与共鸣',['beManual',...z.refs.summon]],['加护摘选',z.refs.favor],['神话原型',[z.book,'southSky']]].map(([s,keys])=>`<details><summary>${s}</summary>${keys.map(k=>`<div>${ref(k)} <small>${sources[k].language} · ${sources[k].edition}</small></div>`).join('')}</details>`).join('')}
+ ${mode==='D'?'<details><summary>四象与汉代图像</summary><div>'+ext(four,'故宫博物院 · 四神')+'</div><div>'+ext(mansions,'故宫博物院 · 四神将')+'</div><div>'+ext(well,'北京警察博物馆 · 戒火东井陶井栏')+'</div></details>':''}
  <p><small>玩法按社区资料整理，尚待实机验证。本站插画为 AI 神话示意。演示链接为玩家视频，版本未知。</small></p></section>
  <footer><button data-peek="xiezhi">同为火行 · 獬豸 →</button>${ext('http://127.0.0.1:4173/#view=beasts&compare=1&pick=zhuque,xiezhi','在原站对比两只神兽')}</footer>`
 function detail(){
   const head=mode==='A'?`<div class="hero">${picture}<div class="inscription">${title}<p>${short.zhuque}</p><button data-jump="skills">查阅能力 ↓</button></div></div>
   <div class="ribbon">${unlock}</div>${myth}${abilities}`:mode==='B'?
   `<div class="spread"><aside>${picture}${title}${unlock}${mythLink}</aside><div class="quick">${abilities}<div class="decision"><b>实战选择</b><p>${z.tip}</p></div></div></div>${myth}`:
-  `<div class="folio">${picture}<div class="intro">${title}${summary}${unlock}${mythLink}</div></div>${abilities}${myth}`
-  main.innerHTML=`<div class="wrap dossier">${tinyNav.replace('#scheme/','#'+mode+'/')}${head}${tail}</div>`
+  `<div class="folio">${picture}<div class="intro">${title}${summary}${unlock}${mode==='D'?'<button class="mythLink" data-jump="myth">神话原型 · 南方的守护神 '+icon('go')+'</button>':mythLink}</div></div>${abilities}${mode==='D'?expandedMyth:myth}`
+  main.innerHTML=`<div class="wrap dossier">${tinyNav.replace('#scheme/','#'+mode+'/')}${head}${tail()}</div>`
 }
 function render(){
   if(modal.open)modal.close()
   if(page==='list'&&mode!=='all')listScroll=scrollY
-  const [a,b]=location.hash.slice(1).split('/')
+  const [a,b,anchor]=location.hash.slice(1).split('/')
   if(a!==mode)listScroll=0
   mode=Object.hasOwn(schemes,a)?a:'all'
   page=b==='list'?'list':'zhuque'
-  document.body.className=mode
-  document.title=(schemes[mode]||'三版总览')+' · '+(page==='list'?'神兽图鉴':'朱雀')+' · WolongHub'
+  document.body.className=mode==='D'?'D C':mode
+  document.title=(schemes[mode]||'四版总览')+' · '+(page==='list'?'神兽图鉴':'朱雀')+' · WolongHub'
   header()
   if(mode==='all')overview()
   else if(page==='list')list()
   else detail()
   window.scrollTo(0,page==='list'&&mode!=='all'?listScroll:0)
+  if(page==='zhuque'&&mode!=='all'&&['skills','myth','patches','refs','dispute'].includes(anchor)){
+    const section=document.getElementById(anchor)
+    section.focus({preventScroll:true})
+    section.scrollIntoView()
+  }
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button')
@@ -121,6 +149,7 @@ document.addEventListener('click',e=>{
   if(!el)return
   const d=el.dataset
   if(d.jump){
+    if(mode==='D')history.replaceState(null,'',route(mode,page)+'/'+d.jump)
     const block=document.getElementById(d.jump)
     block.focus({preventScroll:true})
     block.scrollIntoView({block:'start'})

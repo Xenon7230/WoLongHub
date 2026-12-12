@@ -206,3 +206,71 @@ section{margin-top:24px}.sectionHead h2{font-size:20px}.sectionHead{padding-bott
 
 .rule .external,.skills .external{display:inline-block;white-space:nowrap}
 @media(max-width:720px){.B .plate img{object-position:55% 12%}.rule .external{margin-top:3px}}
+
+/* D · dark gallery palette, C layout */
+.feature{display:flex;align-items:center;gap:22px;padding-right:24px;margin-bottom:24px;background:linear-gradient(105deg,#37251b,#191714);color:#ffefd8}
+.feature small,.feature svg{color:#efc487}.feature img{width:17%;height:100px;object-fit:cover;object-position:60% 18%;mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.feature span{color:#dbd0bc;font-size:14px;margin-left:auto}.feature h2{font-size:22px;margin-top:3px}.feature:hover h2{color:#ffd391}
+.D{--ink:#f5ecda;--white:#241f19;--paper:#161512;--muted:#c6bbaa;--accent:#edb977;--action:#eac489;--line:#514434;background:radial-gradient(ellipse 110% 640px at 34% 0,#3d281b,transparent),var(--paper);color-scheme:dark}
+.D #bar{background:#191713;color:#f4eada;box-shadow:0 1px #725632}
+.D .toggle a[aria-current]{background:#e7c18c;color:#201a11}
+.D nav a,.D .toggle a:not([aria-current]){color:#dacbb9}
+.D nav a[aria-current],.D nav a:hover,.D .kicker{color:var(--accent)}
+.D .folio{border-color:#765533;box-shadow:0 8px 26px #07050340;background:linear-gradient(105deg,#42251b,#221f19)}
+.D .intro{align-self:center}
+.D .naming h1{font:clamp(54px,5.8vw,77px)/1.16 KaiTi,var(--serif);letter-spacing:7px}
+.D .naming em{color:#eac489;font:15px Georgia;letter-spacing:3px;text-transform:uppercase}
+.D .element{color:#ebcf99;border-color:#ab8b55}
+.D .fire{background:#5c281c;border-color:#be7150;color:#ffc292}
+.D .water{color:#bcdbeb;border-color:#6f98ac}
+.D .wood{color:#c3ddba;border-color:#7d9e72}
+.D .earth{color:#efbd97;border-color:#ba8760}
+.D .summary{color:#e5d9c7}
+.D .mythLink{font-size:15px}
+.D .plate:after{content:'';position:absolute;inset:7px;pointer-events:none;border:1px solid #ffdcb350}
+.D .sectionHead h2{font:normal 29px KaiTi,var(--serif);color:#f8e8cb}
+.D .skills h3{font-weight:500;color:#f3d29f}
+.D .boost b{background:#9f402c3d;color:#ffc391}
+.D #myth{background:radial-gradient(ellipse at 95% 0,#36291d,transparent 60%),#201d18;border:1px solid var(--line);padding:26px 34px}
+.D .lead{padding:24px 0 22px}
+.D .lead h3{font:normal 30px/1.45 KaiTi,var(--serif);color:#f2cd95}
+.D .lead p{text-wrap:balance;margin:12px 0 18px;max-width:56em;font:18px/2 var(--serif);letter-spacing:.035em}
+.citations{display:flex;gap:5px 21px;flex-wrap:wrap}
+.citations a,.D .essay a{font-size:13px}
+.lodges{padding:12px 0;border-block:1px solid var(--line);display:flex;align-items:center;gap:32px;color:var(--accent)}
+.lodges span{letter-spacing:3px;font-size:13px}
+.lodges ol,.lodges li{display:flex;align-items:center;padding:0;margin:0;font:21px/1.5 KaiTi,var(--serif)}
+.lodges ol{flex:1;color:#f1dec2}
+.lodges li:not(:last-child){flex:1}
+.lodges li:not(:last-child):after{content:'';margin:0 16%;flex:1;height:1px;background:linear-gradient(90deg,transparent,#b78b4c,transparent)}
+.D .essay{padding:26px 0 8px}
+.D .essay small{color:var(--muted);letter-spacing:1px}
+.D .essay h3{color:#f2cd95;font-weight:500;margin-top:10px;font-size:21px}
+.D .essay p{color:#e3d9cb;font:16px/1.95 "Microsoft YaHei",sans-serif}
+.D .entry{background:linear-gradient(140deg,#2c241b,#201c17)}
+.D .cardName h2,.D .shelf h1{font-family:KaiTi,var(--serif);font-weight:400}
+.D .cardName h2{font-size:28px}
+.D .cardText p{color:#e5d7c4}
+@media(max-width:929px) and (min-width:721px){
+.logo strong{display:none}nav{gap:12px}nav a{font-size:12px}
+}
+@media(max-width:780px) and (min-width:721px){nav svg{display:none}nav a{gap:4px}nav{gap:10px}.nav{width:96%;gap:8px}}
+@media(max-width:720px){
+.feature{gap:14px;padding-right:14px;margin-bottom:15px}.feature img{width:27%;height:82px}
+.feature h2{font-size:18px}.feature span{display:none}.feature svg{margin-left:auto}
+.D .naming h1{font-size:40px}.D .naming em{font-size:12px}
+.D .sectionHead h2{font-size:23px}
+.D .cardName h2{font-size:20px}
+.D #myth{padding:18px 15px}.D .lead{padding:17px 0}.D .lead h3{font-size:23px}
+.D .lead p{font:16px/1.9 "Microsoft YaHei",sans-serif;letter-spacing:0;margin:9px 0 12px}
+.D .citations{gap:6px 13px}.D .citations a{font-size:12px}
+.lodges{display:block;padding:9px 0}.lodges ol{margin-top:5px}
+.D .essay{padding:18px 0 4px}.D .essay p{font-size:15px;margin:9px 0}
+.D .essay h3{font-size:19px;margin-top:6px}
+}
+@media(max-width:420px){
+nav{gap:3px}nav a{font-size:11px;gap:3px}nav a b{font-size:13px}
+}
+@media(max-width:358px){
+nav a{font-size:10px}nav a b{font-size:11px}.D .cardName h2{font-size:17px}
+}

@@ -18,9 +18,9 @@ const base=process.argv[2]||'http://127.0.0.1:4174/'
   await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()))})
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),m+p+' overflow '+page.viewportSize().width)
  }
- for(const width of [949,390,320,720,768,1024,1366]){
+ for(const width of [949,390,320,720,721,768,861,981,1024,1366]){
   await page.setViewportSize({width,height:width===949?930:844})
-  for(const m of ['A','B','C'])for(const p of ['zhuque','list']){
+  for(const m of ['A','B','C','D'])for(const p of ['zhuque','list']){
     await visit(m,p)
     if(width===949){
      const height=990
@@ -38,6 +38,15 @@ const base=process.argv[2]||'http://127.0.0.1:4174/'
      assert.match(await l('.unlock').innerText(),/恶宦终伏诛/)
      await l('.path [data-jump=myth]').click()
      assert.equal(await page.evaluate(()=>document.activeElement.id),'myth')
+     if(m==='D'){
+       assert.equal(await l('.lodges li').count(),7)
+       assert.match(await l('.lead').innerText(),/古代四象/)
+       assert.ok(await page.evaluate(()=>document.querySelector('.lead').getBoundingClientRect().bottom<=document.querySelector('.essay').getBoundingClientRect().top))
+       await page.reload()
+       await l('#myth').waitFor()
+       assert.ok(await l('#myth').evaluate(el=>el.getBoundingClientRect().top>=60&&el.getBoundingClientRect().top<140))
+       if([390,949].includes(width))await page.screenshot({path:width+'D-myth.jpg',quality:93})
+     }
      await l('[data-jump=dispute]').click()
      assert.equal(await page.evaluate(()=>document.activeElement.id),'dispute')
     }else{

@@ -16,8 +16,8 @@ const assert=require('assert/strict')
   await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))
   await p.mouse.move(0,0)
   await p.screenshot({path:'compare-'+name+'.jpg',type:'jpeg',quality:94,clip:{x:0,y:0,width:1460,height:948}})
-  for(const m of ['A','B','C']){
-   await p.locator('.sample[href="#'+m+'/'+name+'"]').click()
+  for(const m of ['A','B','C','D']){
+   await p.locator('main a[href="#'+m+'/'+name+'"]').click()
    await p.locator(name==='list'?'.shelf':'.dossier').waitFor()
    await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))
    await p.locator('nav a[href="#all/'+name+'"]').click()
