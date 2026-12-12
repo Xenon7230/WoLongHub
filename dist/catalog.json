@@ -1,0 +1,3505 @@
+{
+  "schema": 1,
+  "game": "wolong-1",
+  "sources": {
+    "patchcn": {
+      "title": "Team NINJA · 更新公告",
+      "language": "简中",
+      "edition": "按条目版本",
+      "url": "https://teamninja-studio.com/wolong/sch/update/",
+      "locator": "搜索双语条目名。1.306 限 Xbox 三平台，成就采用原始达成栏",
+      "publisher": "kt",
+      "checked": "2026-12-12"
+    },
+    "dlccn": {
+      "title": "Team NINJA · 追加内容",
+      "language": "简中",
+      "edition": "季票三章",
+      "url": "https://teamninja-studio.com/wolong/sch/dlc/",
+      "locator": "各章的武器与武将清单",
+      "publisher": "kt",
+      "checked": "2026-12-12"
+    },
+    "systemcn": {
+      "title": "Team NINJA · 系统介绍",
+      "language": "简中",
+      "edition": "官网介绍",
+      "url": "https://teamninja-studio.com/wolong/sch/system/",
+      "locator": "Action · Playstyle · Online",
+      "publisher": "kt",
+      "checked": "2026-12-12"
+    },
+    "democn": {
+      "title": "Team NINJA · 体验版攻略",
+      "language": "简中",
+      "edition": "2023-02-24",
+      "url": "https://teamninja-studio.com/wolong/sch/news/20230224.html",
+      "locator": "推荐奇术，仅用于核对名称与德值",
+      "publisher": "kt",
+      "checked": "2026-12-12"
+    },
+    "patchen": {
+      "title": "Team NINJA · 更新公告",
+      "language": "英语",
+      "edition": "按条目版本",
+      "url": "https://teamninja-studio.com/wolong/us/update/",
+      "locator": "搜索双语条目名。1.306 限 Xbox 三平台，成就采用原始达成栏",
+      "publisher": "kt",
+      "checked": "2026-12-12"
+    },
+    "dlcen": {
+      "title": "Team NINJA · 追加内容",
+      "language": "英语",
+      "edition": "季票三章",
+      "url": "https://teamninja-studio.com/wolong/us/dlc/",
+      "locator": "各章的武器与武将清单",
+      "publisher": "kt",
+      "checked": "2026-12-12"
+    },
+    "systemen": {
+      "title": "Team NINJA · 系统介绍",
+      "language": "英语",
+      "edition": "官网介绍",
+      "url": "https://teamninja-studio.com/wolong/us/system/",
+      "locator": "Action · Playstyle · Online",
+      "publisher": "kt",
+      "checked": "2026-12-12"
+    },
+    "demoen": {
+      "title": "Team NINJA · 体验版攻略",
+      "language": "英语",
+      "edition": "2023-02-24",
+      "url": "https://teamninja-studio.com/wolong/us/news/20230224.html",
+      "locator": "推荐奇术，仅用于核对名称与德值",
+      "publisher": "kt",
+      "checked": "2026-12-12"
+    },
+    "combat": {
+      "title": "完全版说明书 · 战斗",
+      "language": "英语",
+      "edition": "完全版",
+      "url": "https://www.gamecity.ne.jp/manual/wolong/en/3000.html",
+      "locator": "Wizardry Spells → Five Phases Affinities、Deflect、Fatal Strikes",
+      "publisher": "kt",
+      "checked": "2026-12-12"
+    },
+    "growth": {
+      "title": "完全版说明书 · 成长",
+      "language": "英语",
+      "edition": "完全版",
+      "url": "https://www.koeitecmoamerica.com/manual/wolong/en/6000.html",
+      "locator": "Level Up、Learn Wizardry Spells（八槽）、Embedment",
+      "publisher": "kt",
+      "checked": "2026-12-12"
+    },
+    "cn": {
+      "title": "游侠网 · 奇术目录",
+      "language": "简中",
+      "edition": "本篇索引，补丁未标",
+      "url": "https://gl.ali213.net/z/68039/",
+      "locator": "奇术大全 → 分行检索中文名",
+      "publisher": "ali",
+      "checked": "2026-12-12"
+    },
+    "jp": {
+      "title": "Game8 · 仙術の一覧",
+      "language": "日语",
+      "edition": "本篇，补丁未标",
+      "url": "https://game8.jp/wolong/515318",
+      "locator": "令木／火／土／金／水，核对必要徳値和效果",
+      "publisher": "game8",
+      "checked": "2026-12-12"
+    },
+    "pp": {
+      "title": "PowerPyx · Wizardry Spells",
+      "language": "英语",
+      "edition": "2023 年发售期",
+      "url": "https://www.powerpyx.com/wo-long-fallen-dynasty-all-wizardry-spells/",
+      "locator": "按英文术名核对效果与 Virtue level，不沿用旧士气限制",
+      "publisher": "powerpyx",
+      "checked": "2026-12-12"
+    },
+    "thread": {
+      "title": "Reddit · 雷仗术争议",
+      "language": "英语",
+      "edition": "2024 讨论",
+      "url": "https://www.reddit.com/r/wolongfallendynasty/comments/1btinnm",
+      "locator": "仅检索摘要可读，原帖直访受限。Lightning Weapon 回帖提及 1 与 12 的差异，仅作线索",
+      "publisher": "reddit",
+      "checked": "2026-12-12"
+    }
+  },
+  "entities": [
+    {
+      "id": "wood",
+      "type": "virtue",
+      "zh": "木德",
+      "en": "Wood Virtue",
+      "scope": "本篇",
+      "version": "完全版",
+      "summary": "关乎体力和受击损失的气势。相克时，木行可抵消土行。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "克制",
+          "earth"
+        ],
+        [
+          "影响",
+          "spirit"
+        ]
+      ],
+      "sources": [
+        "growth",
+        "combat",
+        "democn",
+        "demoen"
+      ]
+    },
+    {
+      "id": "fire",
+      "type": "virtue",
+      "zh": "火德",
+      "en": "Fire Virtue",
+      "scope": "本篇",
+      "version": "完全版",
+      "summary": "影响攻击所得气势和绝技耗气。火行可抵消金行。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "克制",
+          "metal"
+        ],
+        [
+          "影响",
+          "arts"
+        ]
+      ],
+      "sources": [
+        "growth",
+        "combat",
+        "democn",
+        "demoen"
+      ]
+    },
+    {
+      "id": "earth",
+      "type": "virtue",
+      "zh": "土德",
+      "en": "Earth Virtue",
+      "scope": "本篇",
+      "version": "完全版",
+      "summary": "影响装备重量上限以及化解时获得的气势。土行可抵消水行。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "克制",
+          "water"
+        ],
+        [
+          "影响",
+          "deflect"
+        ]
+      ],
+      "sources": [
+        "growth",
+        "combat",
+        "democn",
+        "demoen"
+      ]
+    },
+    {
+      "id": "metal",
+      "type": "virtue",
+      "zh": "金德",
+      "en": "Metal Virtue",
+      "scope": "本篇",
+      "version": "完全版",
+      "summary": "影响高气势的维持时间与奇术消耗。金行可抵消木行。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "克制",
+          "wood"
+        ],
+        [
+          "影响",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "growth",
+        "combat",
+        "democn",
+        "demoen"
+      ]
+    },
+    {
+      "id": "water",
+      "type": "virtue",
+      "zh": "水德",
+      "en": "Water Virtue",
+      "scope": "本篇",
+      "version": "完全版",
+      "summary": "影响隐蔽性与化解所需的气势。水行可抵消火行。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "克制",
+          "fire"
+        ],
+        [
+          "影响",
+          "deflect"
+        ]
+      ],
+      "sources": [
+        "growth",
+        "combat",
+        "democn",
+        "demoen"
+      ]
+    },
+    {
+      "id": "spirit",
+      "type": "system",
+      "zh": "气势",
+      "en": "Spirit",
+      "scope": "本篇",
+      "version": "完全版",
+      "summary": "普通攻击命中能恢复气势。绝技与奇术都会消耗这一战斗资源。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "消耗方式",
+          "arts"
+        ],
+        [
+          "消耗方式",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "systemcn",
+        "systemen",
+        "combat"
+      ]
+    },
+    {
+      "id": "deflect",
+      "type": "system",
+      "zh": "化解",
+      "en": "Deflect",
+      "scope": "本篇",
+      "version": "完全版",
+      "summary": "成功化解可削弱敌方气势，同时提升自身气势。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "改变",
+          "spirit"
+        ]
+      ],
+      "sources": [
+        "systemcn",
+        "systemen",
+        "combat"
+      ]
+    },
+    {
+      "id": "fatal",
+      "type": "system",
+      "zh": "绝脉",
+      "en": "Fatal Strike",
+      "scope": "本篇",
+      "version": "完全版",
+      "summary": "敌人气势受挫或未察觉时可施展，命中可削减对方士气。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "时机",
+          "spirit"
+        ],
+        [
+          "降低",
+          "morale"
+        ]
+      ],
+      "sources": [
+        "systemcn",
+        "systemen",
+        "combat"
+      ]
+    },
+    {
+      "id": "morale",
+      "type": "system",
+      "zh": "士气级别",
+      "en": "Morale Rank",
+      "scope": "本篇",
+      "version": "完全版",
+      "summary": "影响奇术的强化表现。完全版手册将士气列作强化要求，不能照搬早期攻略的施放限制。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "强化",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "combat",
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "arts",
+      "type": "system",
+      "zh": "绝技",
+      "en": "Martial Arts",
+      "scope": "本篇",
+      "version": "官网介绍",
+      "summary": "不同武器对应不同绝技，施展消耗气势。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "资源",
+          "spirit"
+        ]
+      ],
+      "sources": [
+        "systemcn",
+        "systemen",
+        "growth"
+      ]
+    },
+    {
+      "id": "wizardry",
+      "type": "system",
+      "zh": "奇术",
+      "en": "Wizardry Spells",
+      "scope": "本篇",
+      "version": "完全版",
+      "summary": "在牙旗处消耗对应行的修习点学习，最多同时设置八种。士气影响强化。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "设置",
+          "flag"
+        ],
+        [
+          "相性",
+          "affinity"
+        ]
+      ],
+      "sources": [
+        "combat",
+        "growth",
+        "systemcn",
+        "systemen",
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "affinity",
+      "type": "system",
+      "zh": "五行相克",
+      "en": "Five Phases Affinities",
+      "scope": "本篇",
+      "version": "完全版",
+      "summary": "用相克属性的术抵消敌方术式、有利效果或自身受到的不利效果。敌人也能抵消你的术。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "五行",
+          "wood"
+        ],
+        [
+          "五行",
+          "fire"
+        ],
+        [
+          "五行",
+          "earth"
+        ],
+        [
+          "五行",
+          "metal"
+        ],
+        [
+          "五行",
+          "water"
+        ]
+      ],
+      "sources": [
+        "combat",
+        "growth",
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "flag",
+      "type": "system",
+      "zh": "牙旗",
+      "en": "Battle Flag",
+      "scope": "本篇",
+      "version": "完全版",
+      "summary": "可在牙旗菜单中学习并调整出战奇术。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "功能",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "growth",
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "embed",
+      "type": "system",
+      "zh": "镶嵌",
+      "en": "Embedment",
+      "scope": "本篇",
+      "version": "完全版",
+      "summary": "宝珠能为装备增加特殊效果。槽位数与稀有度有关，取出宝珠可获得碎片。",
+      "note": "",
+      "status": "official",
+      "links": [],
+      "sources": [
+        "growth",
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "qinglong",
+      "type": "beast",
+      "zh": "青龙",
+      "en": "Qinglong",
+      "scope": "本篇",
+      "version": "官网介绍",
+      "summary": "召唤时为同伴恢复体力并强化附近同伴，适合协作支援。",
+      "note": "",
+      "status": "official",
+      "links": [],
+      "sources": [
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "straight",
+      "type": "weapon",
+      "zh": "直刀",
+      "en": "Straight Sabre",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 缩短了普通攻击连段首击的准备时间。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "系统",
+          "arts"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "blade",
+      "type": "weapon",
+      "zh": "剑",
+      "en": "Sword",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 缩短了普通攻击连段首击的准备时间。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "系统",
+          "arts"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "curve",
+      "type": "weapon",
+      "zh": "曲刀",
+      "en": "Curved Sabre",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 缩短了普通攻击连段首击的准备时间。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "系统",
+          "arts"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "glaive",
+      "type": "weapon",
+      "zh": "大刀",
+      "en": "Glaive",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 调整了冲刺普攻后的普攻与气势攻击衔接时间。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "系统",
+          "arts"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "halberd",
+      "type": "weapon",
+      "zh": "戟",
+      "en": "Halberd",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 更换了冲刺普攻的后续普通攻击，并调整衔接时间。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "系统",
+          "arts"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "spear",
+      "type": "weapon",
+      "zh": "枪",
+      "en": "Spear",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 更换了冲刺普攻的后续普通攻击，并调整衔接时间。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "系统",
+          "arts"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "slash",
+      "type": "weapon",
+      "zh": "矛",
+      "en": "Slashing Spear",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 更换了冲刺普攻的后续普通攻击，并调整衔接时间。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "系统",
+          "arts"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "staff",
+      "type": "weapon",
+      "zh": "棍杖",
+      "en": "Staff",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 提前了冲刺普攻衔接下一次普攻的时间。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "系统",
+          "arts"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "hammer",
+      "type": "weapon",
+      "zh": "大槌",
+      "en": "Hammer",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 调整了冲刺普攻后的气势攻击衔接时间。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "系统",
+          "arts"
+        ],
+        [
+          "可能附带",
+          "stream"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "axe",
+      "type": "weapon",
+      "zh": "斧钺",
+      "en": "Poleaxe",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 调整了冲刺普攻后的气势攻击衔接时间。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "系统",
+          "arts"
+        ],
+        [
+          "可能附带",
+          "stream"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "dual",
+      "type": "weapon",
+      "zh": "双剑",
+      "en": "Dual Swords",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 调整了冲刺普攻后的气势攻击衔接时间。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "系统",
+          "arts"
+        ],
+        [
+          "可能附带",
+          "entwined"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "sabres",
+      "type": "weapon",
+      "zh": "双刀",
+      "en": "Dual Sabres",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 调整了冲刺普攻后的气势攻击衔接时间。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "系统",
+          "arts"
+        ],
+        [
+          "可能附带",
+          "entwined"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "halberds",
+      "type": "weapon",
+      "zh": "双戟",
+      "en": "Dual Halberds",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 调整了冲刺普攻后的气势攻击衔接时间。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "系统",
+          "arts"
+        ],
+        [
+          "可能附带",
+          "entwined"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "stream",
+      "type": "art",
+      "zh": "堙江河",
+      "en": "Suffocating Stream",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 新增绝技。获得大槌或斧钺时可能随机附带。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "适配",
+          "hammer"
+        ],
+        [
+          "适配",
+          "axe"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "entwined",
+      "type": "art",
+      "zh": "同气连枝",
+      "en": "Entwined Blades",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "1.300 新增绝技。双剑、双刀和双戟有概率在取得时附带此技。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "适配",
+          "dual"
+        ],
+        [
+          "适配",
+          "sabres"
+        ],
+        [
+          "适配",
+          "halberds"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "tomes",
+      "type": "item",
+      "zh": "秘卷",
+      "en": "Hidden Tomes",
+      "scope": "进阶",
+      "version": "1.300",
+      "summary": "此版本追加的 15 种奇术需先取得对应秘卷。升龙之道起击败头目有机会获得。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "用途",
+          "wizardry"
+        ],
+        [
+          "起始难度",
+          "rising"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "rising",
+      "type": "difficulty",
+      "zh": "升龙之道",
+      "en": "Path of the Rising Dragon",
+      "scope": "进阶",
+      "version": "1.300",
+      "summary": "1.300 的新增奇术秘卷从此难度开始进入头目掉落范围。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "掉落",
+          "tomes"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "zhongyuan",
+      "type": "dlc",
+      "zh": "逐鹿中原",
+      "en": "Battle of Zhongyuan",
+      "scope": "DLC1",
+      "version": "1.10",
+      "summary": "曹操势力在中原扩张。取得扩展后，需先完成贼臣夜笙歌才能进入追加剧情。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "剧情前置",
+          "banquet"
+        ],
+        [
+          "新类别",
+          "cestus"
+        ],
+        [
+          "武将",
+          "dian"
+        ]
+      ],
+      "sources": [
+        "dlccn",
+        "dlcen",
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "jiangdong",
+      "type": "dlc",
+      "zh": "称霸江东",
+      "en": "Conqueror of Jiangdong",
+      "scope": "DLC2",
+      "version": "1.200",
+      "summary": "孙坚去世后的孙家故事。取得扩展并完成襄樊黑云乱后开放剧情。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "剧情前置",
+          "river"
+        ],
+        [
+          "新类别",
+          "sword"
+        ],
+        [
+          "武将",
+          "gan"
+        ],
+        [
+          "武将",
+          "taishi"
+        ]
+      ],
+      "sources": [
+        "dlccn",
+        "dlcen",
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "jingxiang",
+      "type": "dlc",
+      "zh": "风起荆襄",
+      "en": "Upheaval in Jingxiang",
+      "scope": "DLC3",
+      "version": "1.300",
+      "summary": "刘备军对抗荆州丹药之祸。取得扩展并通关碧空卧龙吟后开放剧情。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "剧情前置",
+          "roar"
+        ],
+        [
+          "新类别",
+          "whip"
+        ],
+        [
+          "武将",
+          "ping"
+        ],
+        [
+          "武将",
+          "mi"
+        ],
+        [
+          "装备",
+          "stratagem"
+        ]
+      ],
+      "sources": [
+        "dlccn",
+        "dlcen",
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "stratagem",
+      "type": "system",
+      "zh": "机略",
+      "en": "Stratagem",
+      "scope": "DLC3",
+      "version": "DLC3",
+      "summary": "追加的装备系统，达成特定条件时可发动效果。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "资料片",
+          "jingxiang"
+        ]
+      ],
+      "sources": [
+        "dlccn",
+        "dlcen"
+      ]
+    },
+    {
+      "id": "banquet",
+      "type": "field",
+      "zh": "贼臣夜笙歌",
+      "en": "Tyrant's Final Banquet",
+      "scope": "本篇",
+      "version": "1.10",
+      "summary": "逐鹿中原要求先攻克的本篇主战场。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "解锁剧情",
+          "zhongyuan"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "river",
+      "type": "field",
+      "zh": "襄樊黑云乱",
+      "en": "Darkness over the Hanshui River",
+      "scope": "本篇",
+      "version": "1.200",
+      "summary": "称霸江东的本篇主战场前置，长剑可早于剧情使用。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "解锁剧情",
+          "jiangdong"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "roar",
+      "type": "field",
+      "zh": "碧空卧龙吟",
+      "en": "The Crouching Dragon Roars",
+      "scope": "本篇",
+      "version": "1.300",
+      "summary": "风起荆襄的本篇主战场前置，不限制已生效扩展的长鞭领取。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "解锁剧情",
+          "jingxiang"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "village",
+      "type": "field",
+      "zh": "山村遇劫难",
+      "en": "Village of Calamity",
+      "scope": "本篇",
+      "version": "1.305",
+      "summary": "首次攻略时，张梁战神兽量表更易积累。战后回满体力和龙愈之壶。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "头目",
+          "liang"
+        ],
+        [
+          "补给",
+          "pot"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "liang",
+      "type": "boss",
+      "zh": "张梁",
+      "en": "Zhang Liang",
+      "scope": "本篇",
+      "version": "1.305",
+      "summary": "首战调整覆盖普通与妖魔形态。两种形态受到的气势伤害提高，造成的气势伤害降低。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "战场",
+          "village"
+        ],
+        [
+          "调整",
+          "spirit"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "systemcn",
+        "systemen"
+      ]
+    },
+    {
+      "id": "pot",
+      "type": "item",
+      "zh": "龙愈之壶",
+      "en": "Dragon's Cure Pot",
+      "scope": "本篇",
+      "version": "1.305",
+      "summary": "初次攻略山村遇劫难时，张梁战后使用次数会恢复至持有上限。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "战场",
+          "village"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "soar",
+      "type": "difficulty",
+      "zh": "飞龙之道",
+      "en": "Path of the Soaring Dragon",
+      "scope": "进阶",
+      "version": "1.10",
+      "summary": "升龙之道的战场通关达到一定次数后可解锁。具体次数未标明。",
+      "note": "另见 1.200 对天龙之道的前置说明。",
+      "status": "official",
+      "links": [
+        [
+          "前置",
+          "rising"
+        ],
+        [
+          "后续",
+          "heaven"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "heaven",
+      "type": "difficulty",
+      "zh": "天龙之道",
+      "en": "Path of the Heavenly Dragon",
+      "scope": "进阶",
+      "version": "1.200",
+      "summary": "需至少两部付费 DLC 或季票，且飞龙之道战场通关达一定次数。装备稀有度和强化上限继续提高。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "前置",
+          "soar"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "king",
+      "type": "difficulty",
+      "zh": "龙王之道",
+      "en": "Path of the Dragon King",
+      "scope": "进阶",
+      "version": "1.300",
+      "summary": "三部付费 DLC 或季票，加上天龙之道战场通关达到一定次数。补丁未给具体次数。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "前置",
+          "heaven"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "journey",
+      "type": "system",
+      "zh": "千里走单骑",
+      "en": "The Thousand-Mile Journey",
+      "scope": "进阶",
+      "version": "1.200 / 1.300",
+      "summary": "入口要求至少两部付费 DLC 或季票，飞龙战场通关达一定次数。101 里起要求三部或季票。",
+      "note": "1.300 的 101 里条件有分歧，简中列飞龙，英文列天龙。暂不判定。",
+      "status": "official",
+      "links": [
+        [
+          "入口难度",
+          "soar"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "cestus",
+      "type": "weapon",
+      "zh": "拳套",
+      "en": "Cestus",
+      "scope": "DLC1",
+      "version": "1.10",
+      "summary": "资料片生效后从初期即可用，可在牙旗的寄赠中领取。也进入掉落和报酬池。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "来自",
+          "zhongyuan"
+        ],
+        [
+          "领取",
+          "flag"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "dlccn",
+        "dlcen"
+      ]
+    },
+    {
+      "id": "sword",
+      "type": "weapon",
+      "zh": "长剑",
+      "en": "Long Sword",
+      "scope": "DLC2",
+      "version": "1.200",
+      "summary": "资料片生效后从初期即可用，可在牙旗的寄赠中领取。也进入掉落和报酬池。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "来自",
+          "jiangdong"
+        ],
+        [
+          "领取",
+          "flag"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "dlccn",
+        "dlcen"
+      ]
+    },
+    {
+      "id": "whip",
+      "type": "weapon",
+      "zh": "长鞭",
+      "en": "Whip",
+      "scope": "DLC3",
+      "version": "1.300",
+      "summary": "资料片生效后从初期即可用，可在牙旗的寄赠中领取。也进入掉落和报酬池。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "来自",
+          "jingxiang"
+        ],
+        [
+          "领取",
+          "flag"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen",
+        "dlccn",
+        "dlcen"
+      ]
+    },
+    {
+      "id": "goal-zhao",
+      "type": "goal",
+      "zh": "肝胆相照",
+      "en": "Vow of the Stalwart",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "与赵云结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "zhao"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-brothers",
+      "type": "goal",
+      "zh": "万人之敌",
+      "en": "Will of the Loyal",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "与关羽和张飞都结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "guan"
+        ],
+        [
+          "涉及",
+          "zhang"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-sun",
+      "type": "goal",
+      "zh": "猛虎霸气",
+      "en": "Ambition of the Tiger",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "与孙坚结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "sun"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-cao",
+      "type": "goal",
+      "zh": "奸雄腾飞",
+      "en": "Awakening of the Unscrupulous Hero",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "与曹操结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "cao"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-hong",
+      "type": "goal",
+      "zh": "天柱之红",
+      "en": "Familial Ties",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "与红晶结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "hong"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-liao",
+      "type": "goal",
+      "zh": "登锋陷阵",
+      "en": "Fearless Warrior",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "与张辽结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "liao"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-lu",
+      "type": "goal",
+      "zh": "托付重任",
+      "en": "Entrusted Legacy",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "与吕布结义。仅击退他是另一项目标。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "lu"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-liu",
+      "type": "goal",
+      "zh": "青云之志",
+      "en": "Aspiration and Amity",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "与刘备结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "liu"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-jewel",
+      "type": "goal",
+      "zh": "宝玉珠玑",
+      "en": "All That Glitters",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "在铁匠铺初次镶嵌宝珠。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "embed"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-learn",
+      "type": "goal",
+      "zh": "奇术入门",
+      "en": "Wizardry Beginner",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "第一次习得奇术。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-phase",
+      "type": "goal",
+      "zh": "五徳终始",
+      "en": "First Phase",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "触发一次五行相克。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "affinity"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-morale",
+      "type": "goal",
+      "zh": "锐不可当",
+      "en": "Unstoppable",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "首次将士气升到 20。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "morale"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-heal",
+      "type": "goal",
+      "zh": "药到病除",
+      "en": "Pots and Potions",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "将龙愈之壶的效果与次数都强化到顶。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "pot"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-flag",
+      "type": "goal",
+      "zh": "旗开得胜",
+      "en": "Best Flag Forward",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "首次立起牙旗。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "flag"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-deflect",
+      "type": "goal",
+      "zh": "见招拆招",
+      "en": "Sharp Reflexes",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "累计成功化解 10 次杀招。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "deflect"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-fatal",
+      "type": "goal",
+      "zh": "攻其不备",
+      "en": "Vulnerable Moments",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "完成 50 次绝脉。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "fatal"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-glory",
+      "type": "goal",
+      "zh": "云蒸龙变",
+      "en": "Heroes Will Rise",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "在荣华付一炬击退邪龙。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "glory"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-valley",
+      "type": "goal",
+      "zh": "邪门歪道",
+      "en": "Staunching Heresy",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "清除暗渡鬼哭谷所有正在施术的巫士。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "valley"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-eunuch",
+      "type": "goal",
+      "zh": "义无反顾",
+      "en": "Dogged Justice",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "在恶宦终伏诛救出遭囚禁的天柱门人。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "eunuch"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-pass",
+      "type": "goal",
+      "zh": "拔刃张弩",
+      "en": "Strung Bow",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "在虎牢众鏖战用床弩累计击败 5 名敌人。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "pass"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-dian",
+      "type": "goal",
+      "zh": "恶来之死",
+      "en": "Death of Elai",
+      "scope": "DLC1",
+      "version": "1.306",
+      "summary": "与典韦结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "dian"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-ambition",
+      "type": "goal",
+      "zh": "乱世奸雄",
+      "en": "The Unscrupulous Hero",
+      "scope": "DLC1",
+      "version": "1.306",
+      "summary": "两种语言列出的逐鹿中原战场要求不一致。",
+      "note": "简中为完成全部主副战场，英文写 5 个。请在游戏中核对。",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "zhongyuan"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-cestus",
+      "type": "goal",
+      "zh": "拳与意合",
+      "en": "Don't Think, Feel",
+      "scope": "DLC1",
+      "version": "1.306",
+      "summary": "用拳套累计击败 100 名敌人。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "cestus"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-wind",
+      "type": "goal",
+      "zh": "飞廉追风",
+      "en": "Chasing the Wind",
+      "scope": "DLC1",
+      "version": "1.306",
+      "summary": "完成飞廉的第一次召唤。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "feilian"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-gan",
+      "type": "goal",
+      "zh": "锦帆水贼",
+      "en": "Avast Ye!",
+      "scope": "DLC2",
+      "version": "1.306",
+      "summary": "击退甘宁。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "gan"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-taishi",
+      "type": "goal",
+      "zh": "志存高远",
+      "en": "Ambition of the Brave",
+      "scope": "DLC2",
+      "version": "1.306",
+      "summary": "与太史慈结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "taishi"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-jiangdong",
+      "type": "goal",
+      "zh": "王霸之业",
+      "en": "Overlord's Achievement",
+      "scope": "DLC2",
+      "version": "1.306",
+      "summary": "在称霸江东立起全部牙旗。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "jiangdong"
+        ],
+        [
+          "涉及",
+          "flag"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-sword",
+      "type": "goal",
+      "zh": "一剑之任",
+      "en": "Art of Swordsmanship",
+      "scope": "DLC2",
+      "version": "1.306",
+      "summary": "用长剑累计击败 100 名敌人。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "sword"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-wings",
+      "type": "goal",
+      "zh": "扶摇直上",
+      "en": "Kunpeng's Flight",
+      "scope": "DLC2",
+      "version": "1.306",
+      "summary": "完成鲲鹏的第一次召唤。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "kunpeng"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-tide",
+      "type": "goal",
+      "zh": "焚舟燃舰",
+      "en": "Fireship Attack",
+      "scope": "DLC2",
+      "version": "1.306",
+      "summary": "在碧波卷暗潮用火船击沉全部敌船。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "tide"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-ping",
+      "type": "goal",
+      "zh": "血气方刚",
+      "en": "Full of Youthful Vigor",
+      "scope": "DLC3",
+      "version": "1.306",
+      "summary": "与关平并肩作战。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "ping"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-mi",
+      "type": "goal",
+      "zh": "刁蛮千金",
+      "en": "Once an Unruly Girl",
+      "scope": "DLC3",
+      "version": "1.306",
+      "summary": "安抚麋氏。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "mi"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-guan",
+      "type": "goal",
+      "zh": "超群绝伦",
+      "en": "The Preeminent Warrior",
+      "scope": "DLC3",
+      "version": "1.306",
+      "summary": "在切磋中胜过关羽。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "guan"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-jingxiang",
+      "type": "goal",
+      "zh": "荆州恩人",
+      "en": "Benefactor of Jing Province",
+      "scope": "DLC3",
+      "version": "1.306",
+      "summary": "在风起荆襄立起全部牙旗。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "jingxiang"
+        ],
+        [
+          "涉及",
+          "flag"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-whip",
+      "type": "goal",
+      "zh": "鞭笞天下",
+      "en": "Whip of the Heaven",
+      "scope": "DLC3",
+      "version": "1.306",
+      "summary": "用长鞭累计击败 100 名敌人。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "whip"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-rise",
+      "type": "goal",
+      "zh": "飞黄腾达",
+      "en": "A Meteoric Rise",
+      "scope": "DLC3",
+      "version": "1.306",
+      "summary": "完成乘黄的第一次召唤。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "cheng"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-waterside",
+      "type": "goal",
+      "zh": "虾荒蟹乱",
+      "en": "Premonition of War",
+      "scope": "DLC3",
+      "version": "1.306",
+      "summary": "在水畔空然村击败所有污染水源的虾兵。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "waterside"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "goal-emperor",
+      "type": "goal",
+      "zh": "拨云见日",
+      "en": "The Dark Clouds Part",
+      "scope": "DLC3",
+      "version": "1.306",
+      "summary": "在魔殿悍鬼狂破坏全部共鸣结晶。",
+      "note": "官方补获说明附有不继承压制状况的限制。",
+      "status": "official",
+      "links": [
+        [
+          "涉及",
+          "emperor"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "zhao",
+      "type": "person",
+      "zh": "赵云",
+      "en": "Zhao Yun",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "「肝胆相照」与赵云结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-zhao"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "guan",
+      "type": "person",
+      "zh": "关羽",
+      "en": "Guan Yu",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "「万人之敌」与关羽和张飞都结义。 「超群绝伦」在切磋中胜过关羽。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-brothers"
+        ],
+        [
+          "关联成就",
+          "goal-guan"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "zhang",
+      "type": "person",
+      "zh": "张飞",
+      "en": "Zhang Fei",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "「万人之敌」与关羽和张飞都结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-brothers"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "sun",
+      "type": "person",
+      "zh": "孙坚",
+      "en": "Sun Jian",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "「猛虎霸气」与孙坚结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-sun"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "cao",
+      "type": "person",
+      "zh": "曹操",
+      "en": "Cao Cao",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "「奸雄腾飞」与曹操结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-cao"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "hong",
+      "type": "person",
+      "zh": "红晶",
+      "en": "Hong Jing",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "「天柱之红」与红晶结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-hong"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "liao",
+      "type": "person",
+      "zh": "张辽",
+      "en": "Zhang Liao",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "「登锋陷阵」与张辽结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-liao"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "lu",
+      "type": "person",
+      "zh": "吕布",
+      "en": "Lu Bu",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "「托付重任」与吕布结义。仅击退他是另一项目标。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-lu"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "liu",
+      "type": "person",
+      "zh": "刘备",
+      "en": "Liu Bei",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "「青云之志」与刘备结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-liu"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "dian",
+      "type": "person",
+      "zh": "典韦",
+      "en": "Dian Wei",
+      "scope": "DLC1",
+      "version": "1.306",
+      "summary": "「恶来之死」与典韦结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-dian"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "gan",
+      "type": "person",
+      "zh": "甘宁",
+      "en": "Gan Ning",
+      "scope": "DLC2",
+      "version": "1.306",
+      "summary": "「锦帆水贼」击退甘宁。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-gan"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "taishi",
+      "type": "person",
+      "zh": "太史慈",
+      "en": "Taishi Ci",
+      "scope": "DLC2",
+      "version": "1.306",
+      "summary": "「志存高远」与太史慈结义。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-taishi"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "ping",
+      "type": "person",
+      "zh": "关平",
+      "en": "Guan Ping",
+      "scope": "DLC3",
+      "version": "1.306",
+      "summary": "「血气方刚」与关平并肩作战。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-ping"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "mi",
+      "type": "person",
+      "zh": "麋氏",
+      "en": "Lady Mi",
+      "scope": "DLC3",
+      "version": "1.306",
+      "summary": "「刁蛮千金」安抚麋氏。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-mi"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "feilian",
+      "type": "beast",
+      "zh": "飞廉",
+      "en": "Feilian",
+      "scope": "DLC1",
+      "version": "1.306",
+      "summary": "「飞廉追风」完成飞廉的第一次召唤。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-wind"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "kunpeng",
+      "type": "beast",
+      "zh": "鲲鹏",
+      "en": "Kunpeng",
+      "scope": "DLC2",
+      "version": "1.306",
+      "summary": "「扶摇直上」完成鲲鹏的第一次召唤。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-wings"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "cheng",
+      "type": "beast",
+      "zh": "乘黄",
+      "en": "Chenghuang",
+      "scope": "DLC3",
+      "version": "1.306",
+      "summary": "「飞黄腾达」完成乘黄的第一次召唤。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-rise"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "glory",
+      "type": "field",
+      "zh": "荣华付一炬",
+      "en": "Centuries of Glory Burned Away",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "「云蒸龙变」在荣华付一炬击退邪龙。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-glory"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "valley",
+      "type": "field",
+      "zh": "暗渡鬼哭谷",
+      "en": "The Valley of Crying Wraiths",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "「邪门歪道」清除暗渡鬼哭谷所有正在施术的巫士。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-valley"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "eunuch",
+      "type": "field",
+      "zh": "恶宦终伏诛",
+      "en": "Fall of the Corrupted Eunuch",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "「义无反顾」在恶宦终伏诛救出遭囚禁的天柱门人。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-eunuch"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "pass",
+      "type": "field",
+      "zh": "虎牢众鏖战",
+      "en": "The Battle of Hulaoguan Pass",
+      "scope": "本篇",
+      "version": "1.306",
+      "summary": "「拔刃张弩」在虎牢众鏖战用床弩累计击败 5 名敌人。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-pass"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "tide",
+      "type": "field",
+      "zh": "碧波卷暗潮",
+      "en": "A Dark Tide Rolls In",
+      "scope": "DLC2",
+      "version": "1.306",
+      "summary": "「焚舟燃舰」在碧波卷暗潮用火船击沉全部敌船。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-tide"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "waterside",
+      "type": "field",
+      "zh": "水畔空然村",
+      "en": "Desolate Waterside Village",
+      "scope": "DLC3",
+      "version": "1.306",
+      "summary": "「虾荒蟹乱」在水畔空然村击败所有污染水源的虾兵。",
+      "note": "",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-waterside"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "emperor",
+      "type": "field",
+      "zh": "魔殿悍鬼狂",
+      "en": "The Rampant Demon Emperor",
+      "scope": "DLC3",
+      "version": "1.306",
+      "summary": "「拨云见日」在魔殿悍鬼狂破坏全部共鸣结晶。",
+      "note": "官方补获说明附有不继承压制状况的限制。",
+      "status": "official",
+      "links": [
+        [
+          "关联成就",
+          "goal-emperor"
+        ]
+      ],
+      "sources": [
+        "patchcn",
+        "patchen"
+      ]
+    },
+    {
+      "id": "absorb",
+      "zh": "摄活术",
+      "en": "Absorb Vitality",
+      "virtue": "wood",
+      "role": "回复",
+      "summary": "造成伤害时，自己和附近同伴可恢复体力。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "wood"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp",
+        "democn",
+        "demoen"
+      ],
+      "status": "community-verified",
+      "cost": 3
+    },
+    {
+      "id": "breath",
+      "zh": "灵息术",
+      "en": "Inner Breath",
+      "virtue": "wood",
+      "role": "增益",
+      "summary": "加快神兽量表的积累，适合准备召唤时使用。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "wood"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 4
+    },
+    {
+      "id": "fervor",
+      "zh": "昂势法术",
+      "en": "Spirit Fervor",
+      "virtue": "wood",
+      "role": "增益",
+      "summary": "提升自己与同伴攻击时取得的气势。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "wood"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 6
+    },
+    {
+      "id": "guard",
+      "zh": "护体法阵",
+      "en": "Guard Formation",
+      "virtue": "wood",
+      "role": "防护",
+      "summary": "布下区域，阵内友方承受的伤害降低。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "wood"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 10
+    },
+    {
+      "id": "lightning",
+      "zh": "雷仗术",
+      "en": "Lightning Weapon",
+      "virtue": "wood",
+      "role": "附魔",
+      "summary": "暂时为当前近战武器附加雷属性。",
+      "note": "两份攻略写 12，社区指出另有 1 的说法。暂不计入配点。",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "wood"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp",
+        "thread"
+      ],
+      "status": "community-pending",
+      "cost": null
+    },
+    {
+      "id": "rage",
+      "zh": "九天怒雷咒",
+      "en": "Heaven's Rage",
+      "virtue": "wood",
+      "role": "攻击",
+      "summary": "在前方引下多道雷电，打击范围内目标。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "wood"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp",
+        "systemcn",
+        "systemen"
+      ],
+      "status": "community-verified",
+      "cost": 25
+    },
+    {
+      "id": "restore",
+      "zh": "完璧归元术",
+      "en": "Perfect Restoral",
+      "virtue": "wood",
+      "role": "防护",
+      "summary": "自己与附近同伴可抵挡一次敌方攻击。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "wood"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 30
+    },
+    {
+      "id": "flare",
+      "zh": "烈焰咒",
+      "en": "Blasting Flare",
+      "virtue": "fire",
+      "role": "攻击",
+      "summary": "在面前爆发火焰，攻击前方敌人。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "fire"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp",
+        "systemcn",
+        "systemen"
+      ],
+      "status": "community-verified",
+      "cost": 1
+    },
+    {
+      "id": "bolt",
+      "zh": "飞炎咒",
+      "en": "Fire Bolt",
+      "virtue": "fire",
+      "role": "攻击",
+      "summary": "向前方抛射一团火焰。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "fire"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 2
+    },
+    {
+      "id": "amplify",
+      "zh": "火炼七伤术",
+      "en": "Amplify Damage",
+      "virtue": "fire",
+      "role": "增益",
+      "summary": "提高输出的同时也会增加自身受到的伤害。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "fire"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 8
+    },
+    {
+      "id": "flame",
+      "zh": "炎仗术",
+      "en": "Flame Weapon",
+      "virtue": "fire",
+      "role": "附魔",
+      "summary": "暂时为当前近战武器附加炎属性。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "fire"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 12
+    },
+    {
+      "id": "inferno",
+      "zh": "崩炎柱咒",
+      "en": "Engulfing Inferno",
+      "virtue": "fire",
+      "role": "攻击",
+      "summary": "召出多道火柱打击敌人。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "fire"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 25
+    },
+    {
+      "id": "rock",
+      "zh": "突岩咒",
+      "en": "Rock Spike",
+      "virtue": "earth",
+      "role": "攻击",
+      "summary": "前方岩柱接触敌人后炸开并击退目标。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "earth"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 1
+    },
+    {
+      "id": "defense",
+      "zh": "强防术",
+      "en": "Enhanced Defense",
+      "virtue": "earth",
+      "role": "防护",
+      "summary": "暂时减轻所受伤害，并抵抗部分攻击造成的硬直。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "earth"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp",
+        "democn",
+        "demoen"
+      ],
+      "status": "community-verified",
+      "cost": 2
+    },
+    {
+      "id": "stone",
+      "zh": "岩仗术",
+      "en": "Stone Weapon",
+      "virtue": "earth",
+      "role": "附魔",
+      "summary": "暂时为当前近战武器附加岩属性。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "earth"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 12
+    },
+    {
+      "id": "bog",
+      "zh": "冥沼阵",
+      "en": "Deathly Bog",
+      "virtue": "earth",
+      "role": "牵制",
+      "summary": "在附近铺设沼泽，使接触者持续受伤并减速。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "earth"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 15
+    },
+    {
+      "id": "sand",
+      "zh": "流沙涡咒",
+      "en": "Sandsink",
+      "virtue": "earth",
+      "role": "牵制",
+      "summary": "生成沙涡，把敌人往中心牵引。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "earth"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 15
+    },
+    {
+      "id": "poison",
+      "zh": "毒沫咒",
+      "en": "Poison Bubbles",
+      "virtue": "metal",
+      "role": "攻击",
+      "summary": "毒泡碰到地形或敌人后形成持续造成伤害的毒沼。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "metal"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 1
+    },
+    {
+      "id": "crush",
+      "zh": "衰势诀",
+      "en": "Repression Crush",
+      "virtue": "metal",
+      "role": "牵制",
+      "summary": "命中后干扰敌人的气势恢复。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "metal"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp",
+        "democn",
+        "demoen"
+      ],
+      "status": "community-verified",
+      "cost": 2
+    },
+    {
+      "id": "corrosion",
+      "zh": "蚀毒咒",
+      "en": "Poison Corrosion",
+      "virtue": "metal",
+      "role": "攻击",
+      "summary": "释放毒雾，接触雾气的敌人持续受到伤害。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "metal"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 3
+    },
+    {
+      "id": "toxin",
+      "zh": "毒仗术",
+      "en": "Toxin Weapon",
+      "virtue": "metal",
+      "role": "附魔",
+      "summary": "暂时为当前近战武器附加毒属性。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "metal"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 12
+    },
+    {
+      "id": "thorn",
+      "zh": "大蒺藜阵",
+      "en": "Thorny Ground",
+      "virtue": "metal",
+      "role": "牵制",
+      "summary": "在地面布下尖刺，减慢踩中它们的敌人。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "metal"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 20
+    },
+    {
+      "id": "lance",
+      "zh": "冰枪咒",
+      "en": "Frost Lance",
+      "virtue": "water",
+      "role": "攻击",
+      "summary": "发出尖冰，可射向施术前锁定的目标。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "water"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp",
+        "democn",
+        "demoen"
+      ],
+      "status": "community-verified",
+      "cost": 1
+    },
+    {
+      "id": "cloud",
+      "zh": "云体术",
+      "en": "Cloud Stance",
+      "virtue": "water",
+      "role": "增益",
+      "summary": "暂时减少化解时的气势消耗。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "water"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 2
+    },
+    {
+      "id": "trap",
+      "zh": "伏冰枪阵",
+      "en": "Frozen Spear Trap",
+      "virtue": "water",
+      "role": "牵制",
+      "summary": "脚下布置寒冰陷阱，踩中者受到冰刺攻击。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "water"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 3
+    },
+    {
+      "id": "unseen",
+      "zh": "幻身隐雾术",
+      "en": "Unseeable Form",
+      "virtue": "water",
+      "role": "增益",
+      "summary": "短时间隐去身形，避开敌人的侦察。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "water"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 8
+    },
+    {
+      "id": "ice",
+      "zh": "冰仗术",
+      "en": "Ice Weapon",
+      "virtue": "water",
+      "role": "附魔",
+      "summary": "暂时为当前近战武器附加冰属性。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "water"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp",
+        "systemcn",
+        "systemen"
+      ],
+      "status": "community-verified",
+      "cost": 12
+    },
+    {
+      "id": "chill",
+      "zh": "漫天冰雨咒",
+      "en": "Ominous Chill",
+      "virtue": "water",
+      "role": "攻击",
+      "summary": "锁定目标或朝前方指定区域降下连续冰锥。",
+      "note": "",
+      "type": "spell",
+      "scope": "本篇",
+      "version": "发售期资料",
+      "links": [
+        [
+          "所属",
+          "water"
+        ],
+        [
+          "系统",
+          "wizardry"
+        ]
+      ],
+      "sources": [
+        "cn",
+        "jp",
+        "pp"
+      ],
+      "status": "community-verified",
+      "cost": 40
+    }
+  ]
+}

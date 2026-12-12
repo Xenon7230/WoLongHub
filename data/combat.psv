@@ -14,6 +14,20 @@ affinity|system|五行相克|Five Phases Affinities|本篇|完全版|用相克�
 flag|system|牙旗|Battle Flag|本篇|完全版|可在牙旗菜单中学习并调整出战奇术。|功能:wizardry|growth patchcn patchen|
 embed|system|镶嵌|Embedment|本篇|完全版|宝珠能为装备增加特殊效果。槽位数与稀有度有关，取出宝珠可获得碎片。||growth patchcn patchen|
 qinglong|beast|青龙|Qinglong|本篇|官网介绍|召唤时为同伴恢复体力并强化附近同伴，适合协作支援。||systemcn systemen|
-straight|weapon|直刀|Straight Sabre|本篇|官网介绍|官网展示的武器类型之一。绝技因武器而异，尚未收录具体型号面板。|系统:arts|systemcn systemen|
-glaive|weapon|大刀|Glaive|本篇|官网介绍|官网以大刀展示近战类别。可与直刀、双剑对照中英文分类。|系统:arts|systemcn systemen|
-dual|weapon|双剑|Dual Swords|本篇|官网介绍|系统页列出的双持类别，检索英文攻略时可用 Dual Swords。|系统:arts|systemcn systemen|
+straight|weapon|直刀|Straight Sabre|本篇|1.300|1.300 缩短了普通攻击连段首击的准备时间。|系统:arts|patchcn patchen systemcn systemen|
+blade|weapon|剑|Sword|本篇|1.300|1.300 缩短了普通攻击连段首击的准备时间。|系统:arts|patchcn patchen systemcn systemen|
+curve|weapon|曲刀|Curved Sabre|本篇|1.300|1.300 缩短了普通攻击连段首击的准备时间。|系统:arts|patchcn patchen systemcn systemen|
+glaive|weapon|大刀|Glaive|本篇|1.300|1.300 调整了冲刺普攻后的普攻与气势攻击衔接时间。|系统:arts|patchcn patchen systemcn systemen|
+halberd|weapon|戟|Halberd|本篇|1.300|1.300 更换了冲刺普攻的后续普通攻击，并调整衔接时间。|系统:arts|patchcn patchen systemcn systemen|
+spear|weapon|枪|Spear|本篇|1.300|1.300 更换了冲刺普攻的后续普通攻击，并调整衔接时间。|系统:arts|patchcn patchen systemcn systemen|
+slash|weapon|矛|Slashing Spear|本篇|1.300|1.300 更换了冲刺普攻的后续普通攻击，并调整衔接时间。|系统:arts|patchcn patchen systemcn systemen|
+staff|weapon|棍杖|Staff|本篇|1.300|1.300 提前了冲刺普攻衔接下一次普攻的时间。|系统:arts|patchcn patchen systemcn systemen|
+hammer|weapon|大槌|Hammer|本篇|1.300|1.300 调整了冲刺普攻后的气势攻击衔接时间。|系统:arts,可能附带:stream|patchcn patchen systemcn systemen|
+axe|weapon|斧钺|Poleaxe|本篇|1.300|1.300 调整了冲刺普攻后的气势攻击衔接时间。|系统:arts,可能附带:stream|patchcn patchen systemcn systemen|
+dual|weapon|双剑|Dual Swords|本篇|1.300|1.300 调整了冲刺普攻后的气势攻击衔接时间。|系统:arts,可能附带:entwined|patchcn patchen systemcn systemen|
+sabres|weapon|双刀|Dual Sabres|本篇|1.300|1.300 调整了冲刺普攻后的气势攻击衔接时间。|系统:arts,可能附带:entwined|patchcn patchen systemcn systemen|
+halberds|weapon|双戟|Dual Halberds|本篇|1.300|1.300 调整了冲刺普攻后的气势攻击衔接时间。|系统:arts,可能附带:entwined|patchcn patchen systemcn systemen|
+stream|art|堙江河|Suffocating Stream|本篇|1.300|1.300 新增绝技。获得大槌或斧钺时可能随机附带。|适配:hammer,适配:axe|patchcn patchen|
+entwined|art|同气连枝|Entwined Blades|本篇|1.300|1.300 新增绝技。双剑、双刀和双戟有概率在取得时附带此技。|适配:dual,适配:sabres,适配:halberds|patchcn patchen|
+tomes|item|秘卷|Hidden Tomes|进阶|1.300|此版本追加的 15 种奇术需先取得对应秘卷。升龙之道起击败头目有机会获得。|用途:wizardry,起始难度:rising|patchcn patchen|
+rising|difficulty|升龙之道|Path of the Rising Dragon|进阶|1.300|1.300 的新增奇术秘卷从此难度开始进入头目掉落范围。|掉落:tomes|patchcn patchen|
