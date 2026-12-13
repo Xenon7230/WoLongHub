@@ -15,6 +15,14 @@ for(const b of rows){
 }
 // Only these locally reviewed files may appear in the research preview.
 const localArt={
+  dragon:['01_数字画集/art_129.png','86fa8d05dc564a49c041268d40c167a9f928cdff427348e9792108f1308273ce'],
+  dragonSketch:['01_数字画集/art_130.png','203be51a449eb70a7bcdd2d4b2664293d7aaeef7074c7aacd2bedeaa3dd2a452'],
+  grove:['01_数字画集/art_034.png','f9eb7e243c3c47284c53c5d934d81814294ddbb1ed36a7d28576e9fb60c741c1'],
+  dragonCrest:['05_神兽/01_06_icon_shinjyu_03.png','ff6793fe5187a26a55cf384797b682f27aaa998c9496fad4b2aaff63683d4c6f'],
+  guan:['01_数字画集/art_121.png','1a4b5b5db0f904b6553790182a4154a51cc74e6321b0342605758ab3deecd149'],
+  zhang:['01_数字画集/art_042.png','6478b868105263c90b77747bff3eeb9013e0d13ba7f99a142258f01a6d696bc6'],
+  liu:['01_数字画集/art_118.png','73aaf58f5c98bfb2a4f43ad446b3750cb32e491cb7d6afdb42e2f55cb53204cf'],
+  liuStudy:['01_数字画集/art_120.png','45f53fd57a73f130fa5b4fcf658382c06382b74d3c7dff4017cc63e9b5c15fce'],
   cao:['01_数字画集/art_045.png','51f5cc8c4a3a41a97d7c1e9586d97c1319a37a31efad91b5520ca6f157ff2d2a'],
   dun:['01_数字画集/art_048.png','5b9a9620396c00c93b9b21c446bae798f9b3073b53681e69e8b49ce6fcb129a7'],
   yuan:['01_数字画集/art_051.png','2eb09066c5b40913396b038f1c5d7d11cbd683a63f38b0db909c389384788d1f'],

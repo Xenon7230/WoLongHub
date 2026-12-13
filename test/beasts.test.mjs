@@ -3,7 +3,6 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {build,attachBeasts} from '../scripts/compile.mjs'
 import {search,eligible,relatives} from '../dist/wolong1.mjs'
-import {selection} from '../dist/beasts.mjs'
 const data=build(),rows=data.entities,by=id=>rows.find(e=>e.id===id)
 const profiles=JSON.parse(readFileSync('data/beasts.json','utf8'))
 test('13 unique illustrated profiles and 6 separately sourced changes',()=>{
@@ -27,10 +26,6 @@ test('search across names, applications and battlefields',()=>{
   for(const [query,id] of [['青龍','qinglong'],['解豸','xiezhi'],['探知','baize'],['骑乘','cheng'],['鬼哭谷','qinglong'],['Zhuque','zhuque']]){
     assert.ok(search(rows,{type:'beast',query}).includes(by(id)))
   }
-})
-test('comparison sanitizes unknown, duplicate and excess IDs',()=>{
-  assert.deepEqual(selection('cheng,cheng,absorb,unknown,qilin,bixie,baize,kunpeng',rows),['cheng','qilin','bixie','baize'])
-  assert.deepEqual(selection('',rows),[])
 })
 test('reject missing evidence, inconsistent identity, unsafe content and broken reverse links',()=>{
   const base=structuredClone(data)

@@ -3,3 +3,8 @@ node_modules/
 *.log
 .cache/
 playwright-report/
+
+# 本机原画、游戏提取素材与私有原图
+/research/卧龙素材_仅本机/
+**/01_数字画集/
+**/art_*.png

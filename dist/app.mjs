@@ -29,11 +29,11 @@ function copyLink(){
 function detail(e,p){
   if(!e)return '<h2>暂未找到资料</h2><p>试试其他关键词或移除筛选。</p><a href="#view=atlas">清空筛选</a>'
   const related=relatives(e,rows)
-  const refs=e.sources.map(k=>{
+  const refs=e.beast?[]:e.sources.map(k=>{
     const s=sources[k]
     return `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${s.title} ↗</a> · ${s.language}<small>${s.edition} · ${s.locator}</small></li>`
   }).join('')
-  const peers=rows.filter(x=>x.type===e.type&&x!==e)
+  const peers=e.beast?[]:rows.filter(x=>x.type===e.type&&x!==e)
   const extras=x=>x.type==='spell'?[by(x.virtue).zh,x.role,x.cost??'待核']: [x.scope,x.version]
   return `<div class="titleline"><span class="eyebrow">${types[e.type]}　/　${e.scope}</span>${button(icon('link')+'复制链接','copy')}</div>
     <div class="profile">${sign(e)}<div><h2>${e.zh}</h2><small>${e.en}</small></div></div>
@@ -43,7 +43,7 @@ function detail(e,p){
     ${e.type==='spell'&&eligible(e)||['virtue'].includes(e.type)||e.id==='affinity'?`<a class="primary" href="${hash({view:'plan',sp:e.type==='spell'?e.id:'',target:e.links.find(([k])=>k==='克制')?.[1]})}">进入奇术配点　→</a>`:''}
     ${e.type==='goal'?`<p class="hint">按 Xbox 系列、One 与 Xbox on PC 1.306 公告的原始达成条件整理。</p>${p.view==='list'?`<button class="primary" id="toggleDone">${done.has(e.id)?'取消勾选':'标记已完成'}</button>`:`<a class="primary" href="${hash({view:'list',id:e.id})}">打开成就清单　→</a>`}`:''}
     <h3>关联图鉴</h3><div class="related">${related.map(([rel,x])=>`<a href="${hash({type:x.type,id:x.id})}"><span>${rel}</span>${x.zh} ↗</a>`).join('')||'暂无已核实的关联'}</div>
-    <details><summary>${labels[e.status]} · ${e.version} · ${e.sources.length} 份资料</summary><ul>${refs}</ul></details>
+    ${e.beast?'':`<details><summary>${labels[e.status]} · ${e.version} · ${e.sources.length} 份资料</summary><ul>${refs}</ul></details>`}
     ${peers.length?`<label class="compare">同类对照<select id="peer"><option value="">选择另一项</option>${peers.map(x=>`<option value="${x.id}">${x.zh}</option>`).join('')}</select></label><div id="comparison"></div>`:''}`
 }
 function catalog(p){
@@ -173,12 +173,19 @@ function render(){
   const p=params()
   if(!Object.hasOwn(types,p.type))delete p.type
   const view=['plan','list','beasts','study','home'].includes(p.view)?p.view:location.hash?'atlas':'home'
+  // Retired beast links retain the requested profile and gallery filters.
+  if(view==='beasts'&&('compare' in p||'pick' in p||p.panel==='refs')){
+    delete p.compare
+    delete p.pick
+    if(p.panel==='refs')delete p.panel
+    history.replaceState(null,'',hash(p))
+  }
   document.body.dataset.view=view
   for(const a of document.querySelectorAll('header [data-section]')){
-    a.classList.toggle('active',a.dataset.section===(view==='beasts'&&p.compare?'plan':view==='beasts'?'atlas':view))
+    a.classList.toggle('active',a.dataset.section===(view==='beasts'?'atlas':view))
   }
   for(const a of document.querySelectorAll('header nav a'))a.classList.toggle('active',a.id===view)
-  $('h1').textContent={home:'卧龙图鉴',beasts:p.compare?'神兽对比':by(p.id)?.beast?by(p.id).zh+' · 神兽':'神兽图鉴',study:p.library?'神兽原型索引':'四象与五行',atlas:'全部图鉴',plan:'奇术配点',list:'成就清单'}[view]
+  $('h1').textContent={home:'卧龙图鉴',beasts:by(p.id)?.beast?by(p.id).zh+' · 神兽':'神兽图鉴',study:p.library?'神兽原型索引':'四象与五行',atlas:'全部图鉴',plan:'奇术配点',list:'成就清单'}[view]
   document.title=$('h1').textContent+' · WolongHub'
   $('#subtitle').textContent={home:'苍天陨落　 /　 本篇与三部 DLC',beasts:p.id?'神兽档案　 /　 玩法与传说':'苍天陨落　 /　 本篇与三部 DLC　 ·　 '+rows.filter(e=>e.beast).length+' 只神兽',study:p.library?'典籍对读　 /　 神兽传说':'典籍对读　 /　 天文训',atlas:'苍天陨落　 /　 本篇与三部 DLC　 ·　 '+rows.length+' 条资料',plan:'五行反查　 /　 计算所选奇术的最低德值',list:'成就与战场　 /　 进度仅保存在当前浏览器'}[view]
   const ctx={app,rows,by,sources,p,icon,esc,hash,copyLink}

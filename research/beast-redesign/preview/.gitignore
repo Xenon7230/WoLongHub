@@ -5,3 +5,15 @@ check-*.jpg
 390*.jpg
 overview.jpg
 *D-*.jpg
+
+# 含本机原画的预览截图仅供本地检查
+*.jpg
+*.jpeg
+*.png
+*.webp
+!A-list.jpg
+!A-zhuque.jpg
+!B-list.jpg
+!B-zhuque.jpg
+!C-list.jpg
+!C-zhuque.jpg
