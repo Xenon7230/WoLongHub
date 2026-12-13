@@ -47,7 +47,7 @@ section{margin-top:38px}
 .sectionHead h2:before{content:'';width:9px;height:9px;transform:rotate(45deg);background:var(--accent);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--accent);margin:0 5px}
 .rule{font-size:14px;padding:14px 0;color:var(--muted)}
 .skills article{padding:19px 0;display:grid;align-items:start;grid-template-columns:17% 1fr auto;gap:10px;border-bottom:1px solid var(--line);line-height:1.8}
-.skills h3{padding-top:2px}.skills strong,.boost b,#dispute b{color:var(--accent)}
+.skills h3{padding-top:2px}.skills strong,.boost b{color:var(--accent)}
 .skills small button{text-decoration:underline;text-underline-offset:3px;color:var(--action)}
 .boost{margin-top:6px}.boost b{display:inline-block;background:#ba532414;padding:1px 9px;font-size:13px;margin-right:12px}
 .essay{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:24px 0}.essay p{line-height:2;margin:12px 0;font-size:16px}.essay h3{font-size:21px}
@@ -337,7 +337,7 @@ nav a{font-size:10px}nav a b{font-size:11px}.D .cardName h2{font-size:17px}
 .D [tabindex="-1"]{scroll-margin-top:calc(var(--bar-height,64px) + 68px)}
 .D .ribbon{grid-template-columns:1fr 1fr;gap:24px}
 .D .unlock+.unlock{border-left:1px solid var(--line);padding-left:24px}
-.D .unlock p,.D .mechanics p,.D .favorLine p{color:#dbd2c6;font-size:14px;line-height:1.9}
+.D .unlock p,.D .mechanics p{color:#dbd2c6;font-size:14px;line-height:1.9}
 .D .unlock div{display:flex;gap:15px;margin-top:4px}
 .D summary:hover,.D details[open]>summary{color:#ffda9a}
 .D .inputs,.D .meter,.D .choices article>div,.D .patchRow{display:flex;align-items:center;gap:10px}
@@ -364,17 +364,6 @@ nav a{font-size:10px}nav a b{font-size:11px}.D .cardName h2{font-size:17px}
 .D .mechanics summary{color:var(--action);font-size:14px}
 .D .mechanics p,.D .mechanics .citations{margin-top:8px}
 .D .hint,.D #refs .hint{margin:15px 0;font-size:14px;color:#dbd1c1}
-.D .favorLine{border-bottom:1px solid var(--line)}
-.D .favorLine summary{display:grid;align-items:center;grid-template-columns:26% 1fr auto 22px;gap:8px;padding:14px 6px}
-.D .favorLine span,.D .chronicle b{color:#eac489;font-weight:500}
-.D .favorLine i{font:italic 15px Georgia;color:#ae8b61;margin-right:18px}
-.D .favorLine strong{font-weight:400}
-.D .favorLine small{color:#ccbaa1}
-.D .favorLine .external{display:inline-block;white-space:nowrap}
-.D .favorLine p{padding:0 25px 15px 39px;max-width:60em}
-.D .favorLine:last-child{background:linear-gradient(90deg,#67401c45,transparent)}
-.D .caveat{display:block;margin-top:12px}
-.D .caveat button{color:var(--action)}
 .D .chronicle,.D .feathers{display:grid;align-items:start;grid-template-columns:34% minmax(0,1fr);gap:4%;padding-top:23px}
 .D .chronicle>div:only-child,.D .feathers article:only-child{grid-column:1/-1}
 .D .insetArt{position:relative;cursor:zoom-in;background:#211c16;overflow:hidden}
@@ -384,7 +373,7 @@ nav a{font-size:10px}nav a b{font-size:11px}.D .cardName h2{font-size:17px}
 .D .insetArt svg{margin-left:5px;width:14px}
 .D .chronicle p,.D .feathers p{margin:10px 0 13px}
 .D .chronicle details{border-top:1px solid var(--line);border-bottom:none}
-.D .chronicle b{margin-right:18px}
+.D .chronicle b{color:var(--action);font-weight:500;margin-right:18px}
 .D .chronicle aside{padding:4px 15px;border-left:2px solid #a27746;color:var(--muted);font-size:14px;line-height:1.9;margin-bottom:13px}
 .D .feathers{align-items:center;padding:21px 0 26px;border-top:1px solid var(--line);grid-template-columns:minmax(0,1fr) 29%}
 .D .feathers .insetArt{grid-area:1/2}
@@ -418,11 +407,7 @@ nav a{font-size:10px}nav a b{font-size:11px}.D .cardName h2{font-size:17px}
  .D .choices,.D .chronicle,.D .feathers{grid-template-columns:1fr;gap:14px}
  .D .choices h3,.D .chronicle h3,.D .feathers h3{font-size:22px}
  .D .choices h4{margin-top:12px;font-size:15px}
- .D .choices p,.D .chronicle p,.D .feathers p,.D .favorLine summary{font-size:14px}
- .D .favorLine summary{grid-template-columns:1fr auto 16px;gap:4px;padding:11px 3px}
- .D .favorLine strong{grid-area:2/1/3/4;padding-left:29px}
- .D .favorLine i{margin-right:11px}
- .D .favorLine p{padding:0 10px 12px 32px}
+ .D .choices p,.D .chronicle p,.D .feathers p{font-size:14px}
  .D .chronicle,.D .feathers{padding-top:15px}
  .D .insetArt img{aspect-ratio:2.05}
  .D .feathers .insetArt{grid-area:auto;max-width:245px;justify-self:center}
@@ -442,4 +427,74 @@ nav a{font-size:10px}nav a b{font-size:11px}.D .cardName h2{font-size:17px}
  .D .chapters div{gap:6px}
  .D .chapters a svg{display:none}
  .D .inputs button{padding-inline:4px}
+}
+
+/* D · single reference for passive effects */
+.D .favorList{margin:0;padding:0;list-style:none}
+.D .favorLine{display:grid;grid-template-columns:32% 1fr auto;align-items:center;gap:8px;padding:13px 14px;border-bottom:1px solid var(--line)}
+.D .favorLine i{display:inline-block;width:34px;font:italic 15px Georgia;color:#b9976c}
+.D .favorLine span+span{color:var(--muted)}
+.D .favorLine strong{font-weight:500;color:#f7d49e;font-variant-numeric:tabular-nums}
+.D .favorLine:last-child{background:linear-gradient(90deg,#67401c45,transparent)}
+/* The story images and pendant insets reference the same original PNGs. */
+.D .jadeLead{display:flex;align-items:center;gap:23px;margin:22px 0}
+.D .jadeLead img{width:clamp(76px,9vw,106px);flex:none}
+.D .jadeLead h3,.D .jadeInfo h3{font:normal 27px/1.4 KaiTi,var(--serif);color:#f7d49e}
+.D .jadeLead p,.D .jadeInfo p{color:#e0d6c7;line-height:1.85;margin-top:7px}
+.D .wearers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.D .wearers button{text-align:left;cursor:zoom-in}
+.D .j-figure{display:block;position:relative;overflow:hidden;background:radial-gradient(ellipse at 47% 64%,#9d6943 0%,#473124 58%,#241c16 94%);border-bottom:1px solid #90643c}
+.D .wearers button:nth-child(2) .j-figure{background:radial-gradient(ellipse at 42% 64%,#7c7470,#3d3632 54%,#221e1d)}
+.D .wearers button:nth-child(3) .j-figure{background:radial-gradient(ellipse at 49% 56%,#737784,#363641 60%,#1c1c21)}
+.D .j-face,.D .j-detail,.D .j-full{display:block;width:100%;overflow:hidden}
+.D .j-face{aspect-ratio:1.6}
+.D .j-detail{border-radius:50%;aspect-ratio:1;border:1px solid #d2ab70}
+.D .j-figure .j-detail{position:absolute;width:28%;right:5%;bottom:7%;box-shadow:0 0 0 4px #20160ed4,0 0 0 5px #d2ab706e;transition:transform .2s}
+.D .wearers button:is(:hover,:focus-visible) .j-detail{transform:scale(1.1)}
+.D .j-name{display:flex;align-items:center;justify-content:space-between;color:var(--action);font:normal 23px/1.45 KaiTi,var(--serif);margin:10px 0 1px}
+.D .j-name svg{width:15px}
+.D .chronicle{border-top:1px solid var(--line);margin-top:23px}
+.D .chronicle h3+small{display:block;margin:6px 0 16px}
+.D dialog:has(.jadeInspect){width:min(94vw,960px);max-height:94dvh;background:#211c17;border:1px solid #735333}
+.D .jadeInspect{display:grid;grid-template-columns:55% 1fr}
+.D .jadeOriginal{display:grid;place-items:center;min-height:360px;background:radial-gradient(ellipse at 52% 49%,#62422c,#1c1714)}
+.D .j-full{max-height:80dvh}
+.D .jadeInfo{padding:48px 8% 30px;align-self:center}
+.D .jadeInfo h3{margin-top:8px}
+.D .jadePair,.D .jadeSwitch{display:flex;justify-content:center;align-items:center}
+.D .jadePair{margin:25px 0;gap:12%}
+.D .jadePair div{width:min(40%,132px);text-align:center;font-size:13px;color:#cebb9e}
+.D .jadePair img,.D .jadePair svg{aspect-ratio:1;object-fit:contain;margin-bottom:8px}
+.D .jadeSwitch{border-top:1px solid var(--line);padding-top:16px}
+.D .jadeSwitch button{flex:1;padding:7px 0;color:#cfc1ac}
+.D .jadeSwitch [aria-pressed=true]{background:#493324;color:#ffdb9e}
+@media(max-width:720px){
+ .D .favorLine{grid-template-columns:1fr auto;font-size:14px;padding:10px 7px;gap:1px}
+ .D .favorLine i{width:26px}
+ .D .favorLine span+span{grid-area:2/1;padding-left:26px;font-size:13px}
+ .D .favorLine strong{grid-area:1/2/3/3}
+ .D .jadeLead{display:block;margin:16px 0}
+ .D .jadeLead img{float:right;width:61px;margin:0 0 8px 12px}
+ .D .jadeLead h3,.D .jadeInfo h3{font-size:22px}
+ .D .jadeLead p,.D .jadeInfo p{font-size:14px}
+ .D .wearers{gap:9px}
+ .D .j-name{font-size:20px}
+ .D .j-face{aspect-ratio:1.18}
+ .D .j-figure .j-detail{width:35%;right:7%;bottom:9%}
+ .D .jadeInspect{display:block}
+ .D .jadeOriginal{min-height:0}
+ .D .j-full{height:clamp(170px,36dvh,355px)}
+ .D .jadeInfo{padding:15px 6%}
+ .D .jadePair{margin:12px 0}
+ .D .jadePair div{width:min(32%,93px)}
+ .D .jadeSwitch{padding-top:10px}
+}
+@media(max-width:550px){
+ .D .wearers{grid-template-columns:1fr}
+ .D .wearers button{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:2px 14px}
+ .D .j-figure{grid-row:span 2}
+ .D .j-face{aspect-ratio:1.45}
+ .D .j-name{margin:0;align-self:end}
+ .D .wearers small{align-self:start}
+ .D .j-figure .j-detail{width:32%}
 }

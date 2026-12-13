@@ -15,6 +15,10 @@ for(const b of rows){
 }
 // Only these locally reviewed files may appear in the research preview.
 const localArt={
+  cao:['01_数字画集/art_045.png','51f5cc8c4a3a41a97d7c1e9586d97c1319a37a31efad91b5520ca6f157ff2d2a'],
+  dun:['01_数字画集/art_048.png','5b9a9620396c00c93b9b21c446bae798f9b3073b53681e69e8b49ce6fcb129a7'],
+  yuan:['01_数字画集/art_051.png','2eb09066c5b40913396b038f1c5d7d11cbd683a63f38b0db909c389384788d1f'],
+  yuanStudy:['01_数字画集/art_053.png','d092f2e737ab6bb182b55bc48c2388ab88d957b746f6f62a756163be05af7edb'],
   backdrop:['01_数字画集/art_040.png','17c08c2fb12e282012485ef48d0504954d2877d10eab71ac8aa2d9eef85fe8ba'],
   flight:['01_数字画集/art_131.png','09d86b1a910f2c345facbc08449471d8b502c9c80fdec26abdc93299f71fc4b5'],
   sketch:['01_数字画集/art_132.png','9afe550b5c06423fa5c79211acaa9a698e747d600fadf43aeec70368902d1039'],

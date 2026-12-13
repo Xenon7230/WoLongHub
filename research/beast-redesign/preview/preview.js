@@ -109,6 +109,12 @@ function openGallery(index=0){
   showArtwork(index)
 }
 modal.addEventListener('keydown',e=>{
+  if(modal.querySelector('.jadeSwitch')&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault()
+    const current=Number($('.jadeSwitch [aria-pressed=true]').dataset.jade)
+    openJade((current+wearers.length+(e.key==='ArrowRight'?1:-1))%wearers.length)
+    return
+  }
   if(!modal.querySelector('.film')||!['ArrowLeft','ArrowRight'].includes(e.key))return
   e.preventDefault()
   showArtwork(currentArt+(e.key==='ArrowRight'?1:-1))
@@ -117,7 +123,7 @@ modal.addEventListener('keydown',e=>{
 const picture=`<button class="plate" data-zoom aria-label="放大朱雀示意插画">${img(z)}<span>AI 神话示意插画</span><i>${icon('expand')}</i></button>`
 const title=`<div class="naming"><div class="kicker">卧龙　 /　 神兽</div><h1>朱雀</h1><em>Zhuque</em>${attr(z)}</div>`
 const summary=`<p class="summary">召唤时，火浪从你所在的位置向四周散开。共鸣时，为自己和同伴的攻击附加炎属性。</p>`
-const unlock=`<details class="unlock"><summary>首次获得 <b>本篇 · 第三节</b><span>查看战场</span></summary><p>${z.unlock}　${ext('http://127.0.0.1:4173/#type=field&id=eunuch','战场详情')}<br>具体触发时点待实机确认。 ${ref('beJa','获取依据')}</p></details><div class="extra">追加加护 <b>解锁条件待核</b></div>`
+const unlock=`<details class="unlock"><summary>首次获得 <b>本篇 · 第三节</b><span>查看战场</span></summary><p>${z.unlock}　${ext('http://127.0.0.1:4173/#type=field&id=eunuch','战场详情')}<br>具体触发时点待实机确认。 ${ref('beJa','获取依据')}</p></details><div class="extra">追加加护 <b>第五节 · 濮水烽烟起</b></div>`
 const mythLink=`<button class="mythLink" data-jump="myth">朱鸟与朱雀，有何渊源？ ${icon('go')}</button>`
 const tinyNav=`<div class="path"><a href="#scheme/list">${icon('back')} 神兽图鉴</a><div>
   <button data-jump="skills">战斗能力</button><button data-jump="myth">神话原型</button><button data-jump="patches">官方调整</button><button data-jump="refs">资料来源</button></div></div>`
@@ -129,7 +135,7 @@ const abilities=`<section id="skills" tabindex="-1">
  <div class="skills">
  <article><h3>神兽召唤</h3><div><p>${z.summon}</p><p class="boost"><b>士气 ≥ 10</b>${z.boost}</p></div>${ref('beEn','依据')}</article>
  <article><h3>神兽共鸣</h3><div><p>为自己与同伴的武器附加<strong>炎属性</strong>。</p><p>提高造成的伤害，加快敌人的异常状态累积。</p></div>${ref('beJa','依据')}</article>
- <article><h3>被动加护</h3><div><p>${z.favor}</p><small>效果摘选　·　<button data-jump="dispute">数值和术系有分歧</button></small></div>${ref('bePhase','依据')}</article>
+ <article><h3>被动加护</h3><div><p>${z.favor}</p><small>效果摘选</small></div>${ref('bePhase','依据')}</article>
  </div></section>`
 const myth=`<section id="myth" tabindex="-1"><div class="sectionHead"><h2>神话原型</h2><small>南方　 /　 朱鸟</small></div>
  <div class="essay"><div><h3>${z.title}</h3><p>${z.story}</p>${ref(z.book)}</div>
@@ -148,7 +154,8 @@ const extraDocs={
  meter:['官方说明书 · 游戏系统',manualCN+'4000.html','简中 · 完全版','战斗画面中的神兽量表，四种累积方式'],
  flag:['官方说明书 · 牙旗选单',manualCN+'5000.html','简中 · 完全版','备战中的变更神兽与结义'],
  specs:['Game8 · 朱雀', 'https://game8.jp/wolong/516142','日语 · 2025-11-21','性能と効果、解放条件と加護追加'],
- variant:['神ゲー攻略 · 朱雀','https://kamigame.jp/wo-long/page/255871929905338927.html','日语 · 2025-03-06','朱雀の性能と解放条件，第一项术系异文'],
+ jadeBook:['GAMECITY · 卧龙美术设定集','https://shop.gamecity.ne.jp/sp/goods/305425313600003001.htm','日语 · 2023-07-13','第二章「神獣・妖魔目録」简介，朱雀寄宿于玉'],
+ bonds:['Team NINJA · 游戏系统','https://teamninja-studio.com/wolong/sch/system/','简中 · 本篇官网','神兽一节，与武将结义获得神兽'],
  journey:['游民星空 · 同行',guideCN+'22.shtml','简中 · 2023-03-02','第三节，救出甄宓后的同行者'],
  first:['游民星空 · 第三节',guideCN+'23.shtml','简中 · 2023-03-02','恶宦终伏诛，首领战末尾的解锁提示'],
  rescue:['游民星空 · 濮阳救援',guideCN+'52.shtml','简中 · 2023-03-02','濮水烽烟起开场，援救被困的夏侯惇'],
@@ -176,10 +183,10 @@ const dNav=`<div class="path chapters" role="navigation" aria-label="朱雀章�
  <a href="#D/list">${icon('back')}神兽图鉴</a>
  <div>${dChapters.map(([id,label,short])=>`<button data-jump="${id}" aria-label="${label}"><span>${label}</span><i>${short}</i></button>`).join('')}</div></div>`
 const dUnlock=`<details class="unlock"><summary>首次获得 <b>第三节 · 恶宦终伏诛</b></summary>
- <p>击败张让后获得朱雀。在牙旗选择「备战 → 变更神兽」即可装备。</p>
+ <p>击败张让，与曹操结义后获得朱雀。在牙旗选择「备战 → 变更神兽」即可装备。</p>
  <div>${ext('http://127.0.0.1:4173/#type=field&id='+z.field,'战场详情')} ${cite('first','流程攻略')}</div></details>
  <details class="unlock"><summary>追加加护 <b>第五节 · 濮水烽烟起</b></summary>
- <p>击败夏侯惇后解锁第四项加护。绝技命中时获得威力提升。</p>
+ <p>唤醒夏侯惇，与夏侯兄弟结义后解锁第四项加护。绝技命中时获得威力提升。</p>
  <div><button class="external" data-jump="favor">查看加护 ↓</button> ${cite('fourth','流程攻略')}</div></details>`
 const pads={'键鼠':['Z','X'],'PS':['△ + ○','□ + ×'],'Xbox':['Y + B','X + A']}
 let controller='键鼠'
@@ -192,47 +199,83 @@ function combatGuide(){
  <article><div><h3>神兽召唤</h3><kbd aria-live="polite">${pads[controller][0]}</kbd></div>
  <h4>陷入包围时，用火浪扫过四周</h4>
  <p>火浪从你所在的位置向外扩散，能同时打到身前和身后的敌人。</p>
- <p class="effect"><b>士气 ≥ 10</b>追加攻击。低于 10 级仍可召唤。</p></article>
+ <p class="effect"><b>士气 ≥ 10</b>触发追加攻击。低士气也能召唤。</p></article>
  <article><div><h3>神兽共鸣</h3><kbd aria-live="polite">${pads[controller][1]}</kbd></div>
  <h4>准备连续进攻时，为全队附炎</h4>
- <p>你和友军武将的武器获得炎属性。等敌人露出破绽、同伴能一起出手时再发动。</p>
- <p class="effect"><b>共鸣期间</b>提高造成的伤害，加快异常状态累积。</p></article>
+ <p>你和友军武将的武器获得炎属性。趁敌人露出破绽时发动，接下来的连续攻击都能受益。</p>
+ <p class="effect"><b>共鸣期间</b>提高对敌人的体力伤害，加快异常状态累积。</p></article>
  </div>
  <details class="mechanics"><summary>怎么装备朱雀、积累神兽量表？</summary>
  <p>在牙旗打开「备战 → 变更神兽」，选择朱雀。攻击命中、被击中、击败敌人或成功发动绝脉都能积累神兽量表。</p>
- <p>士气影响朱雀的追加攻击。据社区资料，朱雀的召唤与共鸣不会被五行相克抵消。若改过键位，以游戏内设置为准。</p>
+ <p>朱雀的召唤与共鸣均不会被五行相克抵消。</p>
  <div class="citations">${cite('flag','变更神兽')} ${cite('meter','量表规则')} ${cite('controls','操作说明')} ${cite('specs','士气与共鸣')} ${ref('beEn','五行相克')}</div></details></section>`
 }
+// Display a single set of community values. Research comparisons stay in zhuque-review.md.
 const favors=[
- ['施放奇术','火术耗气降低，另有木术一说','术系分歧',`${cite('specs','Game8')}、${ref('beEn','PowerPyx')} 和 ${ref('beJa','攻略データ')} 记为火术，消耗减少 3% 至 6%。${ref('zhuqueCheck','游侠网')} 记为火术减少 20%。${cite('variant','神ゲー攻略')} 记为木术。`],
- ['普通攻击命中','获得更多气势','增幅分歧',`${ref('beEn','PowerPyx')} 和 ${cite('specs','Game8')} 记为增加 3.5%，${ref('zhuqueCheck','游侠网')} 记为增加 8% 至 16%。`],
- ['攻击动作中','所受气势伤害降低','减伤类型有分歧',`${cite('specs','Game8')} 和 ${ref('beEn','PowerPyx')} 记为所受气势伤害减少 3.5%。${ref('zhuqueCheck','游侠网')} 写作所受伤害减少 10%，不能据此认定体力伤害也会降低。`],
- ['绝技命中','触发威力上升','第五节追加',`通关第五节「濮水烽烟起」后追加。${ref('beJa','攻略データ')} 和 ${cite('specs','Game8')} 都把它列为第四项。${ref('zhuqueCheck','游侠网')} 另列绝技伤害增加 8%，两种效果的触发条件不能等同。`]
+ ['施放火行奇术','气势消耗','−3% 至 −6%'],
+ ['普通攻击命中','气势获得量','+3.5%'],
+ ['攻击动作中','承受的气势伤害','−3.5%'],
+ ['绝技命中','第五节追加','威力上升']
 ]
 const dFavor=`<section id="favor" tabindex="-1">
- <div class="sectionHead"><h2>神兽加护</h2>${cite('specs','社区资料')}</div>
- <p class="hint">装备朱雀后，加护随对应动作生效，无需发动召唤或共鸣。前三项为初始加护，第四项随主线解锁。</p>
- <div id="dispute" tabindex="-1">${favors.map(([when,effect,note,detail],i)=>`<details class="favorLine"><summary><span><i>0${i+1}</i>${when}</span><strong>${effect}</strong><small>${note}</small></summary><p>${detail}</p></details>`).join('')}</div>
- <small class="caveat"><button data-jump="dispute">展开全部加护说明</button>　各攻略的测试版本与条件不完整。配装前可在「变更神兽」中核对当前数值。</small></section>`
+ <div class="sectionHead"><h2>神兽加护</h2>${cite('specs','Game8 · 加护数据')}</div>
+ <p class="hint">装备朱雀即可获得前三项加护。通关第五节「濮水烽烟起」后，绝技命中还能触发威力上升。</p>
+ <ul class="favorList">${favors.map(([when,effect,value],i)=>`<li class="favorLine"><span><i>0${i+1}</i>${when}</span><span>${effect}</span><strong>${value}</strong></li>`).join('')}</ul></section>`
+// Portrait window and pendant centre are in the original artbook pixel coordinates.
+const wearers=[
+ {id:'cao',name:'曹操',file:'045',frame:[198,56,600,415],point:[506,605,90],place:'白珠串下，垂在衣摆前',desc:'顺着腰带上的红绳往下看，白珠串下方悬着一枚朱红色玉佩。'},
+ {id:'dun',name:'夏侯惇',file:'048',frame:[261,47,580,401],point:[553,457,77],place:'腰带交叠处，红绳上方',desc:'两条腰带在身前交叠，玉佩贴在腰带上，红绳从下方垂落。'},
+ {id:'yuan',name:'夏侯渊',file:'051',study:'yuanStudy',frame:[197,52,600,415],point:[209,497,62],place:'正面设定图中，系在腰侧',desc:'立绘中手臂遮住了腰间。看设定图左侧的正面造型，红绳系着玉佩，旁边垂着蓝色的绳结。'}
+].filter(p=>local[p.id]&&local[p.study||p.id])
+function jadeView(p,type){
+ const [x,y,size]=p.point
+ const portrait=type==='face',study=!portrait&&p.study
+ const [w,h]=study?[1600,900]:[1024,1080]
+ const box=portrait?p.frame:type==='detail'?[x-size/2,y-size/2,size,size]:[0,0,w,h]
+ const pointer=type==='full'?`<circle cx="${x}" cy="${y}" r="${size*.52}" fill="none" stroke="#ffdb8c" stroke-width="3"/>`:''
+ return `<svg class="j-${type}" aria-hidden="true" viewBox="${box.join(' ')}" preserveAspectRatio="xMidYMid ${type==='full'?'meet':'slice'}"><image width="${w}" height="${h}" href="${local[study||p.id]}"/>${pointer}</svg>`
+}
+const jadeCrest=local.crest?`<img src="${local.crest}" alt="朱雀纹章">`:''
+const jadeStudy=wearers.length?`<div class="wearers">${wearers.map((p,i)=>`<button data-jade="${i}" aria-label="查看${p.name}的玉佩位置"><span class="j-figure">${jadeView(p,'face')}${jadeView(p,'detail')}</span>
+ <span class="j-name">${p.name} ${icon('expand')}</span><small>${p.place}</small></button>`).join('')}</div>`:''
+function openJade(index){
+ const p=wearers[index]
+ const title=p.name+' · '+(p.study?'造型设定':'游戏立绘')
+ const content=`<div class="jadeInspect">
+ <div class="jadeOriginal">${jadeView(p,'full')}</div>
+ <div class="jadeInfo"><small>数字画集 / ${title}</small><h3>${p.name}的佩玉</h3>
+ <p>${p.desc}</p>
+ <div class="jadePair"><div>${jadeView(p,'detail')}佩玉局部</div>${jadeCrest?`<div>${jadeCrest}朱雀纹章</div>`:''}</div>
+ <div class="jadeSwitch">${wearers.map((other,i)=>`<button data-jade="${i}" aria-pressed="${i===index}">${other.name}</button>`).join('')}</div></div></div>`
+ if(modal.open){
+   $('dialog article').innerHTML=content
+   $('.jadeSwitch [aria-pressed=true]').focus({preventScroll:true})
+ }else popup(content)
+ modal.setAttribute('aria-label',p.name+'的佩玉与朱雀纹章')
+}
+modal.addEventListener('close',()=>modal.setAttribute('aria-label','图像与档案预览'))
 function artInset(id,caption){
  const index=gallery.findIndex(row=>row[0]===id)
  if(!localHero||index<0)return ''
  return `<button class="insetArt" data-gallery="${index}" aria-label="放大朱雀${gallery[index][1]}"><img src="${local[id]}" alt="朱雀 · ${gallery[index][1]}"><span>${caption} ${icon('expand')}</span></button>`
 }
 const dStory=`<section id="story" tabindex="-1">
- <div class="sectionHead"><h2>故事背景</h2><small>展开含剧情细节</small></div>
+ <div class="sectionHead"><h2>故事背景</h2>${cite('jadeBook','美术设定集')}</div>
+ <div class="jadeLead">${jadeCrest}<div><h3>曹操腰间的朱雀</h3>
+ <p>《卧龙》里的神兽寄宿在玉中。曹操腰间的白珠串下，悬着一枚朱雀玉佩。与他结义后，你便能召唤朱雀。</p>
+ <p>夏侯惇、夏侯渊的佩玉也有同样的展翅鸟纹。与两人结义后，朱雀会赋予你新的加护。${jadeStudy?'点开人物，查看佩玉的位置与纹样。':''}</p></div></div>
+ ${jadeStudy}
  <div class="chronicle">
  ${artInset('scene','场景原画')}
- <div><h3>从曹操到夏侯兄弟</h3>
- <p>在《卧龙》里，与武将结义能让你获得神兽相助。朱雀初次助战与曹操有关，新的加护则要等到濮阳之战。</p>
+ <div><h3>两次结义</h3><small>展开查看关卡剧情与史书记载</small>
  <details><summary><b>第三节</b>追查妖丹，与曹操结义</summary>
  <p>救出甄宓后，袁绍护送她离开。你与曹操继续追查妖丹，深入张让府邸。击败张让后，你与曹操结义，朱雀也从此能为你助战。</p>
  <aside><b>史书里的「朱雀」</b>《后汉书·何进传》写到何苗、袁绍领兵讨伐宦官，曾在朱雀阙下驻军。这里的「朱雀」是宫阙名，和游戏中出现的神兽同名。</aside>
  <div class="citations">${ext('http://127.0.0.1:4173/#type=person&id=cao','曹操档案')} ${cite('oath','结义与朱雀')} ${cite('palace')}</div></details>
  <details><summary><b>第五节</b>濮阳城中的一箭</summary>
- <p>夏侯惇孤军深入，被困濮阳。你和夏侯渊进城救他，却发现他被带有魔气的箭射中眼睛，已经失去神志。你不得不与他交手，击败他后才将他唤醒。朱雀也在此时多了一项加护，让绝技命中后能提升威力。</p>
+ <p>夏侯惇孤军深入，被困濮阳。你和夏侯渊进城救他，却发现他被带有魔气的箭射中眼睛，已经失去神志。你不得不与他交手，击败他后才将他唤醒。战后，你与夏侯惇、夏侯渊结义，朱雀的第四项加护随之开启。</p>
  <aside><b>史书里的眼伤</b>《三国志》记载，夏侯惇跟随曹操征讨吕布时，被流矢射伤左眼。游戏保留了这处眼伤，又让箭上的魔气引出了这场战斗。</aside>
- <div class="citations">${cite('rescue','入城救援')} ${cite('fourth','夏侯惇之战')} ${cite('eye')}</div></details></div>
+ <div class="citations">${cite('rescue','入城救援')} ${cite('oath2','结义与加护')} ${cite('eye')}</div></details></div>
  </div></section>`
 const dMyth=`<section id="myth" tabindex="-1">
  <div class="sectionHead"><h2>神话原型</h2><small>四象　 /　 南方</small></div>
@@ -253,18 +296,19 @@ const dMyth=`<section id="myth" tabindex="-1">
  <p>北京警察博物馆展出的一件东汉陶井栏复制品上，朱雀站在提水救火的人身旁。七宿之首的井宿又叫「东井」。按馆方的解释，人们在属火的朱雀身上找到一口天井，寄托了以水制火的愿望。</p>${cite('well')}</article>
  </div></section>`
 const books=[
- ['操作与战斗',['controls','meter','flag','specs','beEn','videoBase']],
- ['加护与分歧',['beJa','bePhase','variant','zhuqueCheck']],
+ ['操作与战斗',['controls','meter','flag','beEn','videoBase']],
+ ['神兽加护',['specs']],
+ ['神兽与佩玉',['jadeBook','bonds','beJa']],
  ['战场与结义',['journey','first','oath','rescue','fourth','oath2']],
  ['史书与神话',['palace','eye','sky','southSky','tailFeathers','four','stars','well']],
- ['形象与属性',z.refs.identity.filter(k=>!['beJa','beEn','bePhase'].includes(k))]
+ ['形象与属性',['beCn','artzhuque']]
 ]
 const dEnd=`<section id="patches" tabindex="-1"><div class="sectionHead"><h2>官方调整</h2>${ref('balancecn','Team NINJA 公告')}</div>
  <div class="patchRow"><b>Ver. ${z.balance.version}</b><time>${z.balance.date}</time><span>神兽召唤释放的羽毛数量增加。</span></div></section>
  <section id="refs" tabindex="-1"><div class="sectionHead"><h2>资料来源</h2><small>按主题查阅</small></div>
  <p class="hint">操作依据完全版官方说明书。关卡与加护参考玩家攻略，尚未实机复核。攻略日期为文章发布或更新日期。</p>
  ${books.map(([name,keys])=>`<details><summary>${name}</summary>${keys.map(key=>`<div class="record">${cite(key)} <small>${doc(key)[2]}<br>${doc(key)[3]}</small></div>`).join('')}</details>`).join('')}
- ${localHero?`<details><summary>朱雀画集与立绘</summary>${gallery.map((item,i)=>`<div class="record"><button class="external" data-gallery="${i}">${artLabel(item)} ⤢</button><small>${item[3]}</small></div>`).join('')}<p><small>原画仅供本机预览。${local.backdrop?'横幅的城景来自 art_040.png，仅作装饰。':''}场景原画不对应特定剧情节点。</small></p></details>`:'<small>本站插画为 AI 神话示意。</small>'}
+ ${localHero?`<details><summary>朱雀画集与立绘</summary>${gallery.map((item,i)=>`<div class="record"><button class="external" data-gallery="${i}">${artLabel(item)} ⤢</button><small>${item[3]}</small></div>`).join('')}${wearers.map((p,i)=>`<div class="record"><button class="external" data-jade="${i}">${p.name} · 佩玉对照 ⤢</button><small>art_${p.file}.png${p.study?'、art_053.png':''}</small></div>`).join('')}<p><small>原画仅供本机预览。${local.backdrop?'横幅的城景来自 art_040.png，仅作装饰。':''}场景原画不对应特定剧情节点。</small></p></details>`:'<small>本站插画为 AI 神话示意。</small>'}
  </section>
  <footer><button data-peek="xiezhi">同为火行 · 獬豸 →</button>${ext('http://127.0.0.1:4173/#view=beasts&compare=1&pick=zhuque,xiezhi','对比朱雀与獬豸')}</footer>`
 function highlightChapter(){
@@ -286,8 +330,8 @@ new ResizeObserver(([entry])=>{
 const comparisonTail=()=>`<section id="patches" tabindex="-1"><div class="sectionHead"><h2>官方调整</h2>${ref('balancecn','官方公告')}</div>
  <p><b>Ver. ${z.balance.version}</b>　<small>${z.balance.date}</small>　${z.balance.summary}</p></section>
  <section id="refs" tabindex="-1"><div class="sectionHead"><h2>资料来源</h2></div>
- <p id="dispute" tabindex="-1"><b>加护分歧</b>　${z.note}</p>
- ${[['形象与属性',z.refs.identity],['首次获得',z.refs.unlock],['召唤与共鸣',['beManual',...z.refs.summon]],['加护摘选',z.refs.favor],['神话原型',[z.book,'southSky']]].map(([s,keys])=>`<details><summary>${s}</summary>${keys.map(k=>`<div>${ref(k)} <small>${sources[k].language} · ${sources[k].edition}</small></div>`).join('')}</details>`).join('')}
+
+ ${[['形象与属性',z.refs.identity],['首次获得',z.refs.unlock],['召唤与共鸣',['beManual','beEn']],['加护摘选',['beJa']],['神话原型',[z.book,'southSky']]].map(([s,keys])=>`<details><summary>${s}</summary>${keys.map(k=>`<div>${ref(k)} <small>${sources[k].language} · ${sources[k].edition}</small></div>`).join('')}</details>`).join('')}
  <p><small>玩法按社区资料整理，尚待实机验证。本站插画为 AI 神话示意。演示链接为玩家视频，版本未知。</small></p></section>
  <footer><button data-peek="xiezhi">同为火行 · 獬豸 →</button>${ext('http://127.0.0.1:4173/#view=beasts&compare=1&pick=zhuque,xiezhi','在原站对比两只神兽')}</footer>`
 function detail(){
@@ -304,7 +348,8 @@ function detail(){
 function render(){
   if(modal.open)modal.close()
   if(page==='list'&&mode!=='all')listScroll=scrollY
-  const [a,b,anchor]=location.hash.slice(1).split('/')
+  const [a,b,requested]=location.hash.slice(1).split('/')
+  const anchor=requested==='dispute'?(a==='D'?'favor':'refs'):requested
   if(a!==mode)listScroll=0
   mode=Object.hasOwn(schemes,a)?a:'all'
   page=b==='list'?'list':'zhuque'
@@ -315,9 +360,8 @@ function render(){
   else if(page==='list')list()
   else detail()
   window.scrollTo(0,page==='list'&&mode!=='all'?listScroll:0)
-  if(page==='zhuque'&&mode!=='all'&&['skills','myth','patches','refs','dispute',...(mode==='D'?['story','favor','obtain']:[])].includes(anchor)){
+  if(page==='zhuque'&&mode!=='all'&&['skills','myth','patches','refs',...(mode==='D'?['story','favor','obtain']:[])].includes(anchor)){
     const section=document.getElementById(anchor)
-    if(mode==='D'&&anchor==='dispute')section.querySelectorAll('details').forEach(row=>row.open=true)
     section.focus({preventScroll:true})
     section.scrollIntoView()
   }
@@ -328,6 +372,7 @@ document.addEventListener('click',e=>{
   if(e.target===modal||el?.classList.contains('close'))return modal.close()
   if(!el)return
   const d=el.dataset
+  if(d.jade!==undefined)return openJade(Number(d.jade))
   if(d.art!==undefined)return showArtwork(Number(d.art))
   if(d.gallery!==undefined)return openGallery(Number(d.gallery))
   if(d.zoom!==undefined&&mode==='D'&&localHero)return openGallery()
@@ -340,7 +385,6 @@ document.addEventListener('click',e=>{
   if(d.jump){
     if(mode==='D')history.replaceState(null,'',route(mode,page)+'/'+d.jump)
     const block=document.getElementById(d.jump)
-    if(mode==='D'&&d.jump==='dispute')block.querySelectorAll('details').forEach(row=>row.open=true)
     block.focus({preventScroll:true})
     block.scrollIntoView({block:'start'})
     highlightChapter()

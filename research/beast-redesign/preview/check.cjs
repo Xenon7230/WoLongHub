@@ -84,7 +84,23 @@ const base=process.argv[2]||'http://127.0.0.1:4174/'
        assert.match(await l('.mechanics').innerText(),/变更神兽/)
        await jump('favor')
        assert.equal(await l('.favorLine').count(),4)
+       assert.deepEqual(await l('.favorLine strong').allTextContents(),['−3% 至 −6%','+3.5%','−3.5%','威力上升'])
+       assert.doesNotMatch(await l('.dossier').textContent(),/分歧|另有木术|神ゲー攻略|争议/)
        await jump('story')
+       assert.match(await l('.jadeLead').innerText(),/玉中[\s\S]*曹操[\s\S]*夏侯惇、夏侯渊/)
+       const portraits=l('.wearers button')
+       if(process.env.CHECK_JADE==='1')assert.equal(await portraits.count(),3)
+       if(await portraits.count()===3){
+         await portraits.first().click()
+         for(const [name,id] of [['曹操','cao'],['夏侯惇','dun'],['夏侯渊','yuanStudy']]){
+           assert.equal(await l('.jadeInfo h3').innerText(),name+'的佩玉')
+           assert.equal(await l('.j-full image').getAttribute('href'),id+'.png')
+           assert.equal(await l('.jadePair image').getAttribute('href'),id+'.png')
+           assert.ok(await l('dialog').evaluate(el=>el.scrollWidth<=el.clientWidth))
+           await page.keyboard.press('ArrowRight')
+         }
+         await page.keyboard.press('Escape')
+       }
        assert.equal(await l('.chronicle details[open]').count(),0)
        for(const item of await l('.chronicle summary').all())await item.click()
        assert.match(await l('.chronicle').innerText(),/朱雀阙[\s\S]*夏侯渊[\s\S]*左眼/)
@@ -109,9 +125,7 @@ const base=process.argv[2]||'http://127.0.0.1:4174/'
        assert.ok(await l('#myth').evaluate(el=>Math.abs(el.getBoundingClientRect().top-document.querySelector('.chapters').getBoundingClientRect().bottom)<=16))
        if([390,949].includes(width))await page.screenshot({path:width+'D-myth.jpg',quality:93})
      }
-     await l('[data-jump=dispute]').click()
-     assert.equal(await page.evaluate(()=>document.activeElement.id),'dispute')
-     if(m==='D')assert.equal(await l('.favorLine[open]').count(),4)
+     assert.doesNotMatch(await l('main').innerText(),/分歧/)
     }else{
      assert.equal(await l('.entry').count(),13)
      await l('[data-phase=fire]').click()
